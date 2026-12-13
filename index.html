@@ -4060,7 +4060,7 @@ table.tbl thead th{border-bottom:1px solid var(--line);box-shadow:0 1px 0 var(--
         if (!pack || !pack.b64) return { ok: false, kind: 'error' };
         if (pack.b64.length > OCR_MAX_B64) return { ok: false, kind: 'too_large' };
         var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
-        var timer = setTimeout(function () { if (ctrl) { try { ctrl.abort(); } catch (e) {} } }, 90000);
+        var timer = setTimeout(function () { if (ctrl) { try { ctrl.abort(); } catch (e) {} } }, 70000);
         var opts = {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -4193,8 +4193,10 @@ table.tbl thead th{border-bottom:1px solid var(--line);box-shadow:0 1px 0 var(--
   }
 
   /* 사진·스캔 PDF → 서버 AI OCR. 실패해도 기존 직접 입력 안내가 그대로 남는다. */
-  function ctAiRead(file, seq) {
-    ctSetMsg('loading', '<span class="sp"></span><b>🤖 AI가 스캔 계약서를 읽는 중...</b><br>사진·스캔 PDF는 10~20초 걸립니다. 창을 닫지 말아 주세요.');
+  function ctAiRead(file, seq, attempt) {
+    attempt = attempt || 1;
+    ctSetMsg('loading', '<span class="sp"></span><b>🤖 AI가 스캔 계약서를 읽는 중...</b><br>' +
+      (attempt > 1 ? 'AI가 붐벼서 다시 읽는 중입니다. ' : '') + '사진·스캔 PDF는 보통 10~30초 걸립니다. 창을 닫지 말아 주세요.');
     CT.ocr(file).then(function (r) {
       if (seq !== ctSeq) return;
       if (r && r.ok) {
@@ -4204,6 +4206,11 @@ table.tbl thead th{border-bottom:1px solid var(--line);box-shadow:0 1px 0 var(--
         return;
       }
       var kind = (r && r.kind) || 'error';
+      /* AI가 붐빔/오류로 한 번 실패하면 한 번 더 (사람이 다시 올리는 수고를 줄인다) */
+      if (kind === 'failed' && attempt < 2) {
+        setTimeout(function () { if (seq === ctSeq) ctAiRead(file, seq, attempt + 1); }, 1500);
+        return;
+      }
       if (kind === 'network') {
         ctSetMsg('warn', 'AI 서버에 연결하지 못했습니다. 스캔 파일은 PC 웹 버전에서 AI로 읽을 수 있습니다.<br>아래 칸에 직접 입력하거나 계약서 내용을 복사해 붙여넣어 주세요.');
       } else if (kind === 'too_large') {
@@ -4286,7 +4293,7 @@ table.tbl thead th{border-bottom:1px solid var(--line);box-shadow:0 1px 0 var(--
     if (mode === 'yes') {
       var hasFile = !!state.newFile;
       html += '<section class="sec ct-step"><div class="sec-head"><h3>② 계약서 올리고 자동 읽기</h3>' +
-        '<span class="sum">PDF · TXT · JSON · 이미지</span></div>' +
+        '<span class="sum">PDF · TXT · JSON · 사진·스캔 AI</span></div>' +
         '<div class="ct-drop">' +
         '<div class="filebox" style="margin-top:0">' +
         '<span id="n-file-name">' + (hasFile ? '📄 ' + esc(state.newFile.name) : '계약서 파일을 고르면 글자를 읽어 아래 칸을 채웁니다.') + '</span>' +
