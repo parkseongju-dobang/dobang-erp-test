@@ -1,7 +1,7 @@
 # 도방 ERP v2 — 빈 상태(0건) 테스트 페이지
 
 도방건설 공사 ERP v2 화면을 PC·모바일 브라우저에서 직접 눌러보고, **공사부터 하나씩 등록하며** 입력·수정을 시험하는 페이지입니다.
-빌드 결과물은 `index.html` 한 파일이며, 외부 라이브러리나 서버 없이 동작합니다.
+빌드 결과물은 `index.html` 한 파일이며, 바깥에서 받아오는 라이브러리·글꼴·이미지는 없습니다(엑셀 읽기용 SheetJS도 파일 안에 들어 있습니다).
 
 - 주소: https://parkseongju-dobang.github.io/dobang-erp-test/
 
@@ -19,13 +19,29 @@
 실제 계약·거래처·일보 자료는 물론 가명 샘플도 넣지 않았습니다. 화면은 「아직 등록된 공사가 없습니다 + 새 공사 등록」 빈 상태로 시작합니다.
 
 - **`+ 새 공사 등록` 순서**: ① **계약서 유무**(계약서 있음 / 없음)를 먼저 고르고,
-  ② **계약서 있음**이면 계약서 파일(PDF·TXT·JSON·이미지)을 올리거나 내용을 붙여넣어 **공사명·발주처·관급/사급·계약금액·계약일·착공일·준공일**을 자동으로 채웁니다(채운 칸에는 「자동」 배지).
+  ② **계약서 있음**이면 계약서 파일(PDF · **엑셀(.xlsx/.xls)** · CSV · TXT · JSON · 이미지)을 올리거나 내용을 붙여넣어 **공사명·발주처·관급/사급·계약금액·계약일·착공일·준공일**을 자동으로 채웁니다(채운 칸에는 「자동」 배지).
   **사진(jpg·png)·글자 없는 스캔 PDF**는 Supabase 서버의 AI(Gemini)가 읽습니다 — 「🤖 AI가 스캔 계약서를 읽는 중...」 표시 뒤 10~20초면 7개 칸이 채워집니다.
   바깥 네트워크가 막힌 환경에서 AI 호출이 실패하면 「스캔 파일은 PC 웹 버전에서 AI로 읽을 수 있습니다」 안내가 뜨고 직접 입력하면 됩니다.
   ③ 자동으로 채운 값을 눈으로 확인·수정하고 **등록**하면 끝. **계약서 없음(단기·무계약)** 은 공사명·발주처·총액·기간만 입력합니다.
+- **② 착공세팅 — 착공서류 자동 읽기**: 원가계산서·내역서뿐 아니라 **착공계·현장대리인계·하도급계약서를 한 묶음으로(여러 파일·여러 장, 큰 PDF까지)** 올릴 수 있습니다.
+  엑셀·글자 PDF는 브라우저에서 바로, 사진·스캔 PDF는 AI가 읽어 **법정관리비 4종(산업안전보건·환경보전·안전·품질관리비) · 보험료(산재·고용·퇴직공제 등) · 낙찰률 · 폐기물 구분(관급/사급/해당없음) · 현장대리인 성명·연락처 · 하도급/직영 · 협력사명**을 채우고 **공사실행금액(공급가)을 바로 다시 계산**합니다.
+  올린 파일명은 공사에 기록되고, 같은 서류를 다시 올려도 값이 겹치지 않습니다.
+- **⑤ 준공정산 — 정산내역 자동 읽기**: 보험료·법정관리비 정산내역서(엑셀/PDF/사진, 여러 장)나 붙여넣은 표에서 **실사용 관리비·보험료**를 읽어 채우고 **감액/증액 차액과 최종 대금청구액을 바로 계산**합니다. 표에 「당초·실사용·정산」 칸이 있으면 실사용 칸을 씁니다.
 - **단가표 추가**: 거래처 지급·미지급·단가 → 「단가표 추가·수정」 → 품명·규격·단가·항목(일보 7종)을 넣으면, 그 품목이 일보 「자주 쓰는 품목」 칩에 바로 뜹니다.
 - **+ 인력 추가**: 일보 → 직영/외주 인력 → 「+ 인력 추가」로 이름과 일당을 넣으면 이름 칩으로 저장됩니다(이 기기에만).
 - 위 두 가지와 공사·일보·청구·서류 입력은 모두 그대로 동작합니다.
+
+## 엑셀·문서 자동 읽기
+
+| 단계 | 받는 파일 | 채우는 값 |
+|---|---|---|
+| ① 새 공사 등록 | `.xlsx` `.xls` `.csv` `.pdf` `.txt` `.json` · 사진·스캔 PDF(AI) | 공사명·발주처·관급/사급·계약금액·계약일·착공일·준공일 |
+| ② 착공세팅 | `.xlsx` `.xls` `.csv` `.pdf` · 사진·스캔 PDF(AI) · 붙여넣기 · 여러 파일 | 법정관리비 4종·보험료·낙찰률·폐기물 구분·현장대리인·하도급/직영·협력사 |
+| ⑤ 준공정산 | `.xlsx` `.xls` `.csv` `.pdf` · 사진·스캔 PDF(AI) · 붙여넣기 · 여러 파일 | 실사용 관리비 4종·실사용 보험료·정산 차액 대조 |
+
+- 엑셀은 SheetJS(Apache-2.0)로 **페이지 안에서** 읽습니다 — 서버에 올리지 않습니다.
+- 사진·스캔 PDF만 Supabase AI(`ocr-contract`)로 보내고, 미니앱처럼 바깥 네트워크가 막힌 곳에서는 엑셀·글자 PDF만 읽습니다(안내 문구 표시).
+- 자동으로 채운 값은 그대로 저장되고, 틀린 값은 각 칸에서 고치면 됩니다.
 
 ## 0건인데도 남는 것
 
@@ -47,11 +63,15 @@ python3 build_empty_site.py test     # dobang-erp-test/index.html (가명·누�
 ```
 
 테스트 빌드는 실제 협력사 이름을 가명(협력사A/B)으로 바꾸고, 실제 공사명·발주처·거래처·계약 총액이 들어 있지 않은지 빌드 때 점검합니다.
-검증: `node .test/empty_state_test.js draft` (또는 `test`) — 0건 초기화, 예전 시드 정리, 새 공사 등록(① 계약서 유무 · ② 계약서 자동 읽기) → 착공세팅 → 일보 → 변경 → 정산 → 청구 흐름 78개 검사.
-계약서 자동 읽기는 붙여넣기·TXT·JSON·PDF(압축 스트림·ToUnicode 글꼴·UTF-16 문자)와 스캔본 AI OCR(호출 주소·요청·7칸 채움·네트워크 차단 안내)까지 시험합니다.
+검증: `node .test/empty_state_test.js draft` (또는 `test`) — 0건 초기화, 예전 시드 정리, 새 공사 등록(① 계약서 유무 · ② 계약서 자동 읽기) → 착공세팅 → 일보 → 변경 → 정산 → 청구 흐름 **107개 검사**.
+자동 읽기는 붙여넣기·TXT·JSON·PDF(압축 스트림·ToUnicode 글꼴·UTF-16 문자)에 더해 **엑셀 계약서(.xlsx)·원가계산서(.xlsx/.xls)·정산내역서(.xlsx) → 관리비·보험료·낙찰률·현장대리인·실사용액 채움과 즉시 재계산**, 스캔본 AI OCR(계약/착공/정산 모드·호출 본문·여러 장 묶음·네트워크 차단 안내)까지 시험합니다.
+테스트용 엑셀은 `.test/make_xlsx_fixtures.py` 로 만듭니다(전부 가상 자료).
 
 ## AI OCR 서버 (Supabase Edge Function)
 
 - 주소: `https://bootynkreubgttkahely.supabase.co/functions/v1/ocr-contract` (프로젝트 `dobang-erp`)
-- 입력 `{ mimeType, base64, filename }` (약 10MB까지) → 출력 `{ ok: true, fields: { name, client, type, contract, contractDate, start, end } }`
+- 입력 `{ mode?, mimeType, base64, filename }` (약 10MB까지) → 출력 `{ ok: true, mode, fields: {...}, meta }`
+  - `mode: "contract"`(기본) → `{ name, client, type, contract, contractDate, start, end }`
+  - `mode: "cost"` → `{ totalCost, bidRate, safetyCost, envCost, safeMgmtCost, qualityCost, otherInsurance, wasteType, siteManagerName, siteManagerPhone, subcontract, partnerName }`
+  - `mode: "settlement"` → `{ usedSafetyCost, usedEnvCost, usedSafeMgmtCost, usedQualityCost, usedOtherInsurance, settledAmount, note }`
 - Gemini API 키는 Supabase Edge Function 시크릿(`GEMINI_API_KEY`)에만 있고, 이 페이지에는 URL 외에 아무 키도 들어 있지 않습니다.
