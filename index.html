@@ -764,6 +764,21 @@ button:focus-visible,.chip:focus-visible,.tab:focus-visible,.kind:focus-visible,
 .efile{display:inline-flex;align-items:center;gap:5px;max-width:100%;border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:4px 7px;font-size:11px;color:var(--ink2)}
 .efile b{font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:190px}
 .efile .bill-x{padding:0 2px;font-size:11px;line-height:1}
+/* 일보 내역 — 날짜×현장 하루 묶음 카드 */
+.daycard{border:1px solid var(--line);border-radius:11px;background:var(--paper);margin:0 0 9px;overflow:hidden}
+.day-head{display:flex;flex-wrap:wrap;align-items:center;gap:5px 10px;padding:9px 11px;background:var(--paper2);cursor:pointer;user-select:none}
+.day-head:hover{background:var(--blueS)}
+.day-head:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+.day-d{font-size:11px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.day-d b{font-size:13.5px;color:var(--ink);font-weight:800}
+.day-s{flex:1 1 130px;min-width:0;font-size:12.5px;font-weight:750;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.day-n{font-size:10.5px;color:var(--muted);white-space:nowrap}
+.day-amt{margin-left:auto;font-size:11.5px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.day-amt b{font-size:13.5px;color:var(--ink);font-weight:800}
+.day-caret{font-size:9.5px;color:var(--faint);width:10px;text-align:center}
+.day-body{padding:0 0 3px}
+.day-body .wl-row{border-top:1px dashed var(--line2)}
+.daycard.closed .day-body{display:none}
 .ct-split{margin:-4px 0 12px}
 .ct-split b{color:var(--ink2);font-weight:700}
 .ct-msg{margin-top:9px;border-radius:10px;padding:9px 11px;font-size:11.5px;line-height:1.65;background:var(--paper);border:1px solid var(--line);color:var(--ink2)}
@@ -1317,7 +1332,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     view: 'dash', group: '전체', status: '전체', q: '', sort: 'urgent', ddayAll: false,
     wlPidF: '', wlMonth: '', wlKindF: '전체', wlUnconf: false, wlLimit: 60,
     wlKindForm: '자재', wlConf: '확정', wlPid: '', wlDate: '', wlItems: null, wlDraft: null, wlEdit: null,
-    wlKind: null, wlView: 'order', crewGroup: null, wlPend: false,
+    wlKind: null, wlView: 'order', crewGroup: null, wlPend: false, wlClosed: {},
     billForm: false, prEdit: null,
     siteMode: '전체', siteSort: 'rate',
     vendorFilter: '전체', showPrice: false,
@@ -2693,25 +2708,74 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
   function renderWLList() {
     var list = filteredWL(), sum = 0, confSum = 0;
     list.forEach(function (w) { sum += w.amt; if (w.conf === '확정') confSum += w.amt; });
-    var shown = list.slice(0, state.wlLimit);
-    var html = shown.map(function (w) {
-      var p = P.byId[w.pid];
-      return '<div class="wl-row"><div class="wl-l"><div class="wl-t"><span class="kbadge ' + KC[w.kind] + '">' + esc(w.kind) + '</span>' +
-        '<b>' + esc(w.item || '투입') + '</b>' +
-        (w.pend || !w.amt ? '<span class="pendbadge">금액 미확인</span>' : '') +
-        (w.conf === '확정' ? '<span class="cbadge">확정</span>' : '<span class="ubadge">미확정</span>') + '</div>' +
-        '<div class="wl-m">' + md(w.date) + ' · ' + esc(p ? p.name : w.pid) +
-        (w.vendor ? ' · ' + esc(w.vendor) : '') + (w.tag ? ' · ' + esc(w.tag) : '') +
-        (w.qty > 1 ? ' · ' + w.qty + '×' + fmt(w.price) : '') + '</div></div>' +
-        '<div class="wl-r"><div class="wl-amt">' + (w.pend || !w.amt ? '미정' : fmt(w.amt)) + '</div>' +
-        '<div class="wl-btns"><button class="bill-x" data-act="wl-conf" data-id="' + esc(w.id) + '">' + (w.conf === '확정' ? '확정취소' : '확정') + '</button>' +
-        '<button class="bill-x" data-act="wl-edit" data-id="' + esc(w.id) + '">수정</button>' +
-        '<button class="bill-x" data-act="wl-del" data-id="' + esc(w.id) + '">삭제</button></div></div></div>';
-    }).join('');
+    var groups = wlGroups(list);
+    var html = '', rowsShown = 0;
+    groups.forEach(function (g) {
+      if (rowsShown >= state.wlLimit) return;
+      rowsShown += g.rows.length;
+      html += dayCardHtml(g);
+    });
     if (!list.length) html = '<p class="empty">조건에 맞는 일보가 없습니다.<br>위에서 첫 일보를 넣어 보세요.</p>';
-    if (list.length > shown.length) html += '<button class="more" data-act="wl-more">' + (list.length - shown.length) + '건 더 보기</button>';
+    if (rowsShown < list.length) html += '<button class="more" data-act="wl-more">' + (list.length - rowsShown) + '건 더 보기</button>';
     $('wl-list').innerHTML = html;
-    $('wl-sum').textContent = list.length + '건 · 확정 ' + compact(confSum) + ' / 합계 ' + compact(sum);
+    $('wl-sum').textContent = groups.length + '묶음 · ' + list.length + '건 · 확정 ' + compact(confSum) + ' / 합계 ' + compact(sum);
+  }
+  /* ---- 하루 묶음: 날짜 × 현장 ---- */
+  function wlGroups(list) {
+    var map = {}, order = [];
+    (list || []).forEach(function (w) {
+      var k = w.pid + '|' + w.date;
+      if (!map[k]) { map[k] = { pid: w.pid, date: w.date, rows: [], sum: 0, conf: 0, unconf: 0, pend: 0 }; order.push(k); }
+      var g = map[k];
+      g.rows.push(w);
+      g.sum += Number(w.amt) || 0;
+      if (w.conf === '확정') g.conf++;
+      else g.unconf++;
+      if (w.pend || !w.amt) g.pend++;
+    });
+    var out = order.map(function (k) { return map[k]; });
+    out.sort(function (a, b) {
+      if (a.date !== b.date) return a.date < b.date ? 1 : -1;
+      return b.sum - a.sum;
+    });
+    return out;
+  }
+  function wlHistoryRow(w) {
+    var bits = [];
+    if (w.vendor) bits.push(esc(w.vendor));
+    if (w.tag) bits.push(esc(w.tag));
+    if (w.qty > 1) bits.push(w.qty + '×' + fmt(w.price));
+    return '<div class="wl-row"><div class="wl-l"><div class="wl-t"><span class="kbadge ' + KC[w.kind] + '">' + esc(w.kind) + '</span>' +
+      '<b>' + esc(w.item || '투입') + '</b>' +
+      (w.pend || !w.amt ? '<span class="pendbadge">금액 미확인</span>' : '') +
+      (w.conf === '확정' ? '<span class="cbadge">확정</span>' : '') + '</div>' +
+      (bits.length ? '<div class="wl-m">' + bits.join(' · ') + '</div>' : '') + '</div>' +
+      '<div class="wl-r"><div class="wl-amt">' + (w.pend || !w.amt ? '미정' : fmt(w.amt)) + '</div>' +
+      '<div class="wl-btns"><button class="bill-x" data-act="wl-conf" data-id="' + esc(w.id) + '">' + (w.conf === '확정' ? '확정취소' : '확정') + '</button>' +
+      '<button class="bill-x" data-act="wl-edit" data-id="' + esc(w.id) + '">수정</button>' +
+      '<button class="bill-x" data-act="wl-del" data-id="' + esc(w.id) + '">삭제</button></div></div></div>';
+  }
+  function dayCardHtml(g) {
+    var p = P.byId[g.pid];
+    var key = g.pid + '|' + g.date;
+    var closed = !!state.wlClosed[key];
+    var d = parseDate(g.date);
+    var wd = d ? ' (' + '일월화수목금토'.charAt(d.getDay()) + ')' : '';
+    var badge = g.unconf === 0
+      ? '<span class="cbadge">확정</span>'
+      : (g.conf === 0 ? '<span class="ubadge">미확정</span>' : '<span class="ubadge">미확정 ' + g.unconf + '</span>');
+    return '<div class="daycard' + (closed ? ' closed' : '') + '">' +
+      '<div class="day-head" data-act="wl-day" data-k="' + esc(key) + '" role="button" tabindex="0" aria-expanded="' + (closed ? 'false' : 'true') + '">' +
+      '<span class="day-d"><b>' + esc(md(g.date)) + '</b>' + wd + '</span>' +
+      '<span class="day-s">' + esc(p ? p.name : g.pid) + '</span>' +
+      '<span class="day-n">품목 ' + g.rows.length + '건' + (g.pend ? ' · 미확인 ' + g.pend : '') + '</span>' +
+      '<span class="day-amt"><b>' + fmt(g.sum) + '</b>원</span>' +
+      badge +
+      (g.unconf ? '<button class="bill-x pay" data-act="wl-bulk" data-pid="' + esc(g.pid) + '" data-date="' + esc(g.date) + '">하루치 확정</button>' : '') +
+      '<span class="day-caret" aria-hidden="true">' + (closed ? '▾' : '▴') + '</span>' +
+      '</div>' +
+      '<div class="day-body"' + (closed ? ' hidden' : '') + '>' + g.rows.map(wlHistoryRow).join('') + '</div>' +
+      '</div>';
   }
   /* 날짜·현장 묶음 — 미확정 모아보기 + 하루치 일괄 확정 */
   function unconfGroups() {
@@ -3157,6 +3221,15 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
   }
   function openDetail(id) { if (P.byId[id]) openSheet('detail', id); }
 
+  /* 비율·소수는 그대로 보여 준다(fmt 는 정수로 반올림해 87.7 이 88 로 보인다) */
+  function numText(n) {
+    var v = Math.round((Number(n) || 0) * 100) / 100;
+    return String(v);
+  }
+  function bidRateText(p) {
+    return p.bidRate === null ? numText(subRate(p) * 100) : numText(p.bidRate);
+  }
+
   function insFieldsHtml(prefix, obj) {
     return '<div class="ins-grid">' + INS_ITEMS.map(function (it) {
       var v = Number((obj || {})[it[0]]) || 0;
@@ -3227,7 +3300,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
       feeFieldsHtml(p.fees) +
       '<div class="cl"><span>법정 관리비 합계</span><b id="cv-fees">' + fmt(f0) + '</b></div>' +
       '<div class="cl strong"><span>공사실행금액 (공급가 기준)</span><b id="cv-base">' + fmt(run) + '</b></div>' +
-      '<div class="cl"><span>낙찰률 / 하도급 적용률 (%)</span><input id="bid-rate" inputmode="numeric" value="' + (p.bidRate === null ? fmt(Math.round(subRate(p) * 1000) / 10) : fmt(Math.round(p.bidRate * 10) / 10)) + '"></div>' +
+      '<div class="cl"><span>낙찰률 / 하도급 적용률 (%)</span><input id="bid-rate" inputmode="numeric" value="' + bidRateText(p) + '"></div>' +
       '<div class="cl strong"><span>적용 기준금액 (공급가 기준)</span><b id="cv-std">' + fmt(std) + '</b></div>' +
       '</div>' +
       '<p class="hint" style="margin:6px 0 0">총액은 그대로 보여 주고, 계산은 공급가(총액 ÷ 1.1)에서 보험료·관리비를 뺀 뒤 낙찰률을 곱해 잡습니다. 투입금액도 공급가 기준으로 봅니다.</p>';
@@ -3241,7 +3314,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
       '<div class="cl"><span>총액 (부가세 포함)</span><b id="cv-total">' + fmt(p.contract) + '</b></div>' +
       '<div class="cl"><span>공급가 (총액 ÷ 1.1)</span><b id="cv-vat">' + fmt(vatBase(p)) + '</b></div>' +
       '<div class="cl strong"><span>공사실행금액 (공급가 기준)</span><b id="cv-base">' + fmt(run) + '</b></div>' +
-      '<div class="cl"><span>낙찰률 / 하도급 적용률 (%)</span><input id="bid-rate" inputmode="numeric" value="' + fmt(Math.round(bidRateOf(p) * 1000) / 10) + '"></div>' +
+      '<div class="cl"><span>낙찰률 / 하도급 적용률 (%)</span><input id="bid-rate" inputmode="numeric" value="' + numText(bidRateOf(p) * 100) + '"></div>' +
       '<div class="cl strong"><span>적용 기준금액 (공급가 기준)</span><b id="cv-std">' + fmt(std) + '</b></div>' +
       '</div>' +
       '<div class="prog" style="margin:10px 0 0"><i id="cv-prog" style="width:' + Math.min(100, Math.round(rate * 100)) + '%"></i></div>' +
@@ -4774,7 +4847,8 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
         Object.keys(fee).forEach(function (k) { p.fees[k] = fee[k]; });
       }
       if (insKeys.length) {
-        p.ins = p.ins || {};
+        /* 보험료는 한 서류에서 온 값으로 통째로 바꿈다(항목별 ↔ 합계가 섞여 두 번 잡히지 않게) */
+        p.ins = {};
         insKeys.forEach(function (k) { p.ins[k] = r.ins[k]; });
         out.lines.push('보험료 ' + fmt(insSum) + '원');
       }
@@ -4800,7 +4874,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
         Object.keys(sf).forEach(function (k) { p.settle.fees[k] = sf[k]; });
       }
       if (insKeys.length) {
-        p.settle.ins = p.settle.ins || {};
+        p.settle.ins = {};
         insKeys.forEach(function (k) { p.settle.ins[k] = r.ins[k]; });
       }
       if (r.note) { p.settle.note = r.note; out.note = r.note; }
@@ -5242,6 +5316,21 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
       case 'wl-bulk-all': bulkConfirm('', ''); break;
       case 'wl-save': setSaveMode(el.getAttribute('data-v')); saveWorklogForm(); break;
       case 'wl-more': state.wlLimit += 60; renderWLList(); break;
+      case 'wl-day': {
+        var dk = el.getAttribute('data-k');
+        if (!dk) break;
+        state.wlClosed[dk] = !state.wlClosed[dk];
+        var card = el.parentNode;
+        if (card) {
+          card.className = 'daycard' + (state.wlClosed[dk] ? ' closed' : '');
+          var bodyEl = card.querySelector('.day-body');
+          if (bodyEl) bodyEl.hidden = !!state.wlClosed[dk];
+        }
+        el.setAttribute('aria-expanded', String(!state.wlClosed[dk]));
+        var car = el.querySelector('.day-caret');
+        if (car) car.textContent = state.wlClosed[dk] ? '▾' : '▴';
+        break;
+      }
       case 'wl-open': openSheet('wl', id); break;
       case 'wl-edit': openSheet('wl', id); break;
       case 'wl-conf': toggleWLConf(id); break;
