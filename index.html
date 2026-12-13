@@ -6526,7 +6526,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     var ps = periodStats(p);
     html += '<section class="kpis">' +
       kpi('투입금액 (확정)', compact(c), '공급가 · 일보 ' + fmt((WL.byPid[p.id] || []).length) + '건') +
-      kpi('계약 공급가', compact(vatBase(p)), '총액 ' + compact(p.contract) + ' · 부가세 ' + compact(p.contract - vatBase(p))) +
+      kpi('공급가 / 총액', compact(vatBase(p)), '총액 ' + compact(p.contract) + ' · 부가세 ' + compact(p.contract - vatBase(p))) +
       kpi('공사실행금액', compact(run), '보험료·관리비 제외 · 공급가', false) +
       kpi('투입률', rateTxt(rate), '기준 ' + compact(std) + ' ÷ 투입 ' + compact(c), true) +
       kpi('공사차액 추정', compact(diff), '적용 기준 − 확정 투입', false, diff < 0 ? 'red' : 'green') +
