@@ -6091,7 +6091,21 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
           var r = mode === 'cost'
             ? CT.parseCost({ lines: srcLines, grids: useGrids })
             : CT.parseSettle({ lines: srcLines, grids: useGrids });
-          if (r && r.hits.length >= 2) {
+          /* 착공내역서 1개 시트에서 못 찾으면(원가계산서 등 다른 시트에 있는 경우) 설계 시트를 제외한 전체 시트 → 전체 시트 순으로 다시 읽는다 */
+          if (mode === 'cost' && res.grids && res.grids.length > 1 && (!r || r.hits.length < 2)) {
+            var nonDesign = res.grids.filter(function (g) { return !/설계/.test(String(g.name || '')); });
+            var tryPools = nonDesign.length ? [nonDesign, res.grids] : [res.grids];
+            for (var pi = 0; pi < tryPools.length; pi++) {
+              var poolG = tryPools[pi];
+              var rAlt = CT.parseCost({ lines: CT.gridLines(poolG), grids: poolG });
+              if (rAlt && rAlt.hits.length > (r ? r.hits.length : 0)) {
+                r = rAlt;
+                sheetNote = poolG.map(function (g) { return g.name; }).filter(Boolean).slice(0, 3).join(' · ') + ' 시트에서 읽음';
+              }
+              if (r && r.hits.length >= 2) break;
+            }
+          }
+          if (r && (r.hits.length >= 2 || (!canAiFile(file) && r.hits.length >= 1))) {
             if (sheetNote) merged.sheetNote = sheetNote;
             mergeDoc(merged, r);
             next();
