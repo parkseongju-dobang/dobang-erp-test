@@ -1755,7 +1755,7 @@ table.tbl thead th{border-bottom:1px solid var(--line);box-shadow:0 1px 0 var(--
   function stepBarHtml(p) {
     var s = stepState(p);
     var next = Math.min(5, s.cur + (s.done[4] ? 0 : 1));
-    var label = s.done[4] ? '⑤ 정산 완료' : s.cur + '단계 ' + STEP_NAMES[s.cur - 1];
+    var label = s.done[4] ? '정산 완료' : STEP_NAMES[s.cur - 1] + ' 완료';
     var title = STEP_NAMES.map(function (n, i) { return (i + 1) + '.' + n + (s.done[i] ? ' ✓' : ''); }).join(' · ');
     return '<span class="steps5" title="' + esc(title) + '" aria-label="' + esc(title) + '">' +
       s.done.map(function (d, i) {
