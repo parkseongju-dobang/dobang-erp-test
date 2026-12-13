@@ -649,6 +649,99 @@ button:focus-visible,.chip:focus-visible,.tab:focus-visible,.kind:focus-visible,
   outline:2px solid var(--blue);outline-offset:2px;
 }
 
+/* ================= 5단계 · 다중 품목 ================= */
+.tagtype{
+  font-size:9.5px;font-weight:800;padding:2px 8px;border-radius:999px;
+  background:var(--blueS);color:var(--blue-ink);letter-spacing:-.01em;
+}
+.tagtype.sagup{background:var(--violetS);color:var(--violet)}
+.supply-row{display:flex;gap:5px;align-items:center;flex-wrap:wrap;margin:-8px 0 14px}
+.seglab{font-size:10px;font-weight:800;color:var(--muted);letter-spacing:.02em;margin-right:2px}
+.supply-hint{font-size:10.5px;color:var(--faint);letter-spacing:-.01em}
+.fld-lab{font-size:10.5px;font-weight:700;color:var(--muted);margin:2px 0 6px;letter-spacing:.01em}
+.fld-lab em{font-style:normal;font-weight:600;color:var(--faint);font-size:10px;margin-left:4px}
+.calc{background:var(--paper2);border:1px solid var(--line2);border-radius:12px;padding:10px 13px;margin-bottom:10px}
+.cl{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line2);font-size:11.5px;color:var(--muted);letter-spacing:-.01em}
+.cl:last-child{border-bottom:none}
+.cl>span{min-width:0}
+.cl b{font-family:var(--mono);font-size:12.5px;color:var(--ink);letter-spacing:-.02em;font-weight:600;white-space:nowrap}
+.cl.strong b{color:var(--blue-ink);font-size:14.5px}
+.cl b.plus{color:var(--emerald)}
+.cl b.neg{color:var(--rose)}
+.cl input{width:118px;flex:0 0 auto;text-align:right;border:1px solid var(--line);border-radius:8px;padding:7px 9px;background:var(--paper);font-family:var(--mono);font-size:12.5px;color:var(--ink);outline:none}
+.cl input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(31,106,168,.14)}
+.cl .mini{font-style:normal;font-size:9.5px;color:var(--faint);margin-left:3px}
+.ins-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;padding:8px 0 4px;border-bottom:1px dashed var(--line2)}
+.ins-grid .f{margin-bottom:0}
+.ins-grid .f>span{font-size:9.5px}
+.ins-grid .f input{padding:8px 9px;font-size:13px}
+.filebox{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border:1px dashed var(--line);border-radius:10px;padding:10px 11px;font-size:11.5px;color:var(--muted);background:var(--paper2);margin-top:10px}
+.file-ok{color:var(--ink2);font-weight:650;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.filebtn{border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:6px 10px;font-size:11.5px;font-weight:650;color:var(--blue);cursor:pointer;white-space:nowrap}
+.filebtn:hover{background:var(--blueS)}
+.filenative{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.wli{border:1px solid var(--line);border-radius:12px;padding:11px 12px 2px;margin-bottom:9px;background:var(--paper);position:relative;transition:border-color .12s ease,box-shadow .12s ease}
+.wli.on{border-color:var(--blue);box-shadow:0 0 0 3px rgba(31,106,168,.10)}
+.wli-h{display:flex;align-items:center;gap:7px;margin-bottom:9px}
+.wli-n{font-family:var(--mono);font-size:9.5px;color:var(--faint);letter-spacing:-.02em}
+.wli-rm{margin-left:auto}
+.wli .f{margin-bottom:9px}
+.wli .f>span{font-size:9.5px}
+.day-total{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--amberS);border:1px solid var(--amberL);border-radius:11px;padding:11px 13px;margin:4px 0 12px;font-size:11.5px;color:var(--amber);font-weight:650}
+.day-total b{font-family:var(--mono);font-size:16px;font-weight:700;letter-spacing:-.04em;color:var(--ink);margin:0 2px}
+.day-total .wday-n{font-weight:600;color:var(--amber);opacity:.85;font-size:10.5px}
+.kind[data-v="확정"][aria-pressed="true"]{background:var(--emerald)}
+.kind[data-v="미확정"][aria-pressed="true"]{background:var(--rose)}
+.bulk-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:11px 16px 9px;background:var(--amberS);border-bottom:1px solid var(--amberL);font-size:11px;color:var(--amber)}
+.bulk-h b{font-size:12px;font-weight:750;color:var(--ink2);letter-spacing:-.01em}
+.bulk-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:9px 16px;border-bottom:1px solid var(--line2);background:var(--amberS)}
+.bulk-t{font-size:11.5px;font-weight:650;letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bulk-s{font-family:var(--mono);font-size:10.5px;color:var(--muted);white-space:nowrap;letter-spacing:-.02em}
+.bulk-none{font-size:11px;color:var(--muted);padding:10px 16px;background:var(--paper2);border-bottom:1px solid var(--line2)}
+.chgs{display:flex;flex-direction:column;gap:6px}
+.chg{display:flex;align-items:center;gap:8px;padding:9px 11px;background:var(--paper2);border-radius:10px}
+.chg-l{min-width:0;flex:1;font-size:11.5px;color:var(--muted);letter-spacing:-.01em}
+.chg-l b{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--ink2);margin-right:6px}
+.chg-k{font-size:9.5px;font-weight:800;padding:2px 6px;border-radius:5px;background:var(--blueS);color:var(--blue-ink);margin-right:6px;white-space:nowrap}
+.chg-m{display:block;margin-top:3px}
+@media (max-width:759px){
+  .ins-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bulk-row{grid-template-columns:minmax(0,1fr) auto}
+  .bulk-row .btn{grid-column:1/3;justify-self:stretch}
+}
+
+.pendck{display:flex;align-items:center;gap:6px;font-size:10.5px;color:var(--muted);margin:0 0 10px;cursor:pointer;letter-spacing:-.01em}
+.pendck input{width:15px;height:15px;accent-color:var(--amber);flex:0 0 auto}
+.pendbadge{font-size:9.5px;font-weight:800;padding:2px 6px;border-radius:5px;background:var(--amberS);color:var(--amber);border:1px solid var(--amberL);white-space:nowrap}
+.crewbar{background:var(--blueS);border:1px solid var(--line);border-radius:12px;padding:10px 11px;margin:0 0 12px}
+.crew-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:7px;flex-wrap:wrap}
+.crew-h b{font-size:11.5px;font-weight:750;color:var(--blue-ink);letter-spacing:-.01em}
+.crew-h span{font-size:10px;color:var(--muted)}
+.crew{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:0}
+.crew::-webkit-scrollbar{display:none}
+.crewchip{background:var(--paper);border:1px solid var(--line);color:var(--ink2);display:inline-flex;align-items:center;gap:5px}
+.crewchip:hover{background:var(--paper2)}
+.crewchip em{font-style:normal;font-family:var(--mono);font-size:9.5px;color:var(--faint);letter-spacing:-.02em}
+
+.step{display:grid;grid-template-columns:36px minmax(0,1fr) 36px;gap:4px;align-items:center}
+.step .stepb{height:41px;border:1px solid var(--line);border-radius:9px;background:var(--paper2);font-size:17px;font-weight:700;color:var(--ink2);line-height:1;display:flex;align-items:center;justify-content:center}
+.step .stepb:active{background:var(--blueS);color:var(--blue-ink)}
+.rowbtns{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:2px}
+.rowbtns .addbtn{margin-top:0}
+.copybtn{color:var(--ink2);border-style:solid;border-color:var(--line)}
+.sitechips{padding-top:0;margin:0 0 10px;flex-wrap:nowrap}
+.sitechip[aria-pressed="true"]{background:var(--blue);color:#fff}
+
+.ichips{padding-top:0;margin:0 0 12px;flex-wrap:wrap;gap:5px}
+.ichip{background:var(--paper);border:1px solid var(--line);color:var(--ink2);display:inline-flex;align-items:center;gap:4px}
+.ichip em{font-style:normal;font-family:var(--mono);font-size:9px;color:var(--faint);letter-spacing:-.02em}
+.ichip[aria-pressed="true"]{background:var(--amber);border-color:var(--amber);color:#fff}
+.ichip[aria-pressed="true"] em{color:rgba(255,255,255,.8)}
+.vchips{padding-top:0;margin:0 0 7px;flex-wrap:wrap;gap:5px}
+.vchip{background:var(--paper3);border:1px solid transparent}
+.vchip[aria-pressed="true"]{background:var(--navy);color:#fff}
+.fld-lab.sub{margin:0 0 5px;font-size:9.5px}
+
 /* ================= responsive ================= */
 @media (min-width:760px){
   :root{--pad:24px}
@@ -802,6 +895,28 @@ button:focus-visible,.chip:focus-visible,.tab:focus-visible,.kind:focus-visible,
   var KINDS = ['인건비', '장비비', '자재비', '외주비', '경비'];
   var KC = { '인건비': 'k-labor', '장비비': 'k-equip', '자재비': 'k-mat', '외주비': 'k-out', '경비': 'k-exp' };
   var DOC_ITEMS = ['계약서류', '착공계', '준공계', '대금청구', '노무비청구', '안전·보험'];
+  var SUPPLY_TYPES = ['관급', '사급'];
+  var INS_ITEMS = [['jae', '산재보험'], ['goyong', '고용보험'], ['health', '건강보험'], ['pension', '국민연금'], ['retire', '퇴직공제'], ['etc', '기타']];
+  var CHG_KINDS = ['금액변경', '공기연장', '둘다'];
+  /* ② 비목별 세부 품목 칩 — 단가표에 없는 항목은 기본 단가(고쳐 쓸 수 있음) */
+  var ITEM_EXTRA = {
+    '인건비': [
+      { label: '직영 반장', price: 220000 }, { label: '보통인부', price: 165000 },
+      { label: '기능공', price: 250000 }, { label: '신호수', price: 160000 }
+    ],
+    '장비비': [
+      { label: '살수차', price: 0 }, { label: '크레인/스카이', price: 0 }, { label: '롤러/콤프레샤', price: 0 }
+    ],
+    '자재비': [{ label: '레미콘', price: 0 }, { label: '관류/자재', price: 0 }],
+    '외주비': [
+      { label: '포장 외주', price: 0 }, { label: '관로 부설', price: 0 },
+      { label: '철거/반출', price: 0 }, { label: '기타 외주', price: 0 }
+    ],
+    '경비': [
+      { label: '폐기물 반출', price: 0 }, { label: '안전용품', price: 0 },
+      { label: '주차/통행', price: 0 }, { label: '기타 경비', price: 0 }
+    ]
+  };
   var HQ_CATS = ['임대료', '차량', '식대', '기타'];
   var PH_TAGS = ['착공전', '시공중', '준공', '안전', '기타'];
   var TODAY = new Date();
@@ -933,7 +1048,8 @@ button:focus-visible,.chip:focus-visible,.tab:focus-visible,.kind:focus-visible,
   var state = {
     view: 'dash', group: '전체', status: '전체', q: '', sort: 'urgent', ddayAll: false,
     wlPidF: '', wlMonth: '', wlKindF: '전체', wlUnconf: false, wlLimit: 60,
-    wlKindForm: '인건비', wlConf: '확정', wlPid: '', billForm: false, prEdit: null,
+    wlKindForm: '인건비', wlConf: '확정', wlPid: '', wlDate: '', wlItems: null, wlActive: 0, wlPend: false,
+    billForm: false, prEdit: null,
     siteMode: '전체', siteSort: 'rate',
     vendorFilter: '전체', showPrice: false,
     docPid: '', phTag: '시공중',
@@ -958,7 +1074,27 @@ button:focus-visible,.chip:focus-visible,.tab:focus-visible,.kind:focus-visible,
       return { date: b.date || '', amount: Number(b.amount) || 0, paidDate: b.paidDate || '', paid: Number(b.paid) || 0, note: b.note || '' };
     });
     out.custom = !!p.custom;
+    out.supply = p.supply === '사급' ? '사급' : '관급';
+    out.contractDate = p.contractDate || '';
+    out.cfile = (p.cfile && typeof p.cfile === 'object') ? p.cfile : null;
+    out.efile = (p.efile && typeof p.efile === 'object') ? p.efile : null;
+    out.ins = (p.ins && typeof p.ins === 'object') ? p.ins : {};
+    out.insDirect = Number(p.insDirect) || 0;
+    out.bidRate = (typeof p.bidRate === 'number' && isFinite(p.bidRate)) ? p.bidRate : null;
+    out.changes = Array.isArray(p.changes) ? p.changes.map(normChange) : [];
+    out.settle = (p.settle && typeof p.settle === 'object') ? p.settle : null;
     return out;
+  }
+  function normChange(c) {
+    c = c || {};
+    return {
+      d: c.d || '',
+      kind: CHG_KINDS.indexOf(c.kind) >= 0 ? c.kind : '금액변경',
+      amt: Number(c.amt) || 0,
+      end: c.end || '',
+      prevEnd: c.prevEnd || '',
+      why: c.why || ''
+    };
   }
   function loadProjects() {
     var list = SEED.map(normalizeProject);
@@ -978,11 +1114,27 @@ button:focus-visible,.chip:focus-visible,.tab:focus-visible,.kind:focus-visible,
       if (Array.isArray(patch.bills)) p.bills = normalizeProject({ bills: patch.bills }).bills;
       if (patch.memo) p.memo = toMemos(patch.memo);
       if (typeof patch.docs === 'string') p.docs = patch.docs;
+      if (patch.supply === '사급' || patch.supply === '관급') p.supply = patch.supply;
+      if (typeof patch.contractDate === 'string' && patch.contractDate) p.contractDate = patch.contractDate;
+      if (typeof patch.start === 'string' && patch.start) p.start = patch.start;
+      if (typeof patch.end === 'string' && patch.end) p.end = patch.end;
+      if (patch.cfile) p.cfile = patch.cfile;
+      if (patch.efile) p.efile = patch.efile;
+      if (patch.ins && typeof patch.ins === 'object') p.ins = patch.ins;
+      if (typeof patch.insDirect === 'number') p.insDirect = patch.insDirect;
+      if (typeof patch.bidRate === 'number') p.bidRate = patch.bidRate;
+      if (Array.isArray(patch.changes)) p.changes = patch.changes.map(normChange);
+      if (patch.settle && typeof patch.settle === 'object') p.settle = patch.settle;
     });
     return list;
   }
   function saveProject(p) {
-    var payload = p.custom ? p : { id: p.id, contract: p.contract, status: p.status, bills: p.bills, memo: p.memo, docs: p.docs };
+    var payload = p.custom ? p : {
+      id: p.id, contract: p.contract, status: p.status, bills: p.bills, memo: p.memo, docs: p.docs,
+      supply: p.supply, contractDate: p.contractDate, start: p.start, end: p.end,
+      cfile: p.cfile, efile: p.efile,
+      ins: p.ins, insDirect: p.insDirect, bidRate: p.bidRate, changes: p.changes, settle: p.settle
+    };
     if (put('p:' + p.id, payload)) stampSaved();
   }
   function normWL(w) {
@@ -992,7 +1144,7 @@ button:focus-visible,.chip:focus-visible,.tab:focus-visible,.kind:focus-visible,
       vendor: w.vendor || '', item: w.item || '', spec: w.spec || '',
       price: Number(w.price) || 0, qty: Number(w.qty) || 0, amt: Number(w.amt) || 0,
       conf: w.conf === '미확정' ? '미확정' : '확정', tag: w.tag || '', note: w.note || '',
-      task: w.task || '', s: w.s ? 1 : 0
+      task: w.task || '', s: w.s ? 1 : 0, pend: w.pend ? 1 : 0
     };
   }
   function loadWorklogs() {
@@ -1069,7 +1221,42 @@ button:focus-visible,.chip:focus-visible,.tab:focus-visible,.kind:focus-visible,
     if (typeof r === 'number' && !isNaN(r)) return r;
     return p.group === '도방직영' ? 1 : 0.95;
   }
-  function stdOf(p) { return Math.round(p.contract * subRate(p)); }
+  /* --- 3단계: 보험료 공제 → 공급가 → 낙찰률 → 적용 기준액 --- */
+  function insSum(ins) {
+    var s = 0;
+    INS_ITEMS.forEach(function (it) { s += Number((ins || {})[it[0]]) || 0; });
+    return s;
+  }
+  /* 당초 보험료: 직접 입력한 합계가 있으면 그것, 없으면 세부 항목 합 */
+  function p0Of(p) {
+    var direct = Number(p.insDirect) || 0;
+    return direct > 0 ? direct : insSum(p.ins);
+  }
+  /* 실제 정산 보험료: 정산 입력이 없으면 null */
+  function settleInsOf(p) {
+    var st = p.settle;
+    if (!st) return null;
+    var direct = Number(st.direct) || 0;
+    if (direct > 0) return direct;
+    if (st.ins && typeof st.ins === 'object') return insSum(st.ins);
+    return null;
+  }
+  function hasCost(p) {
+    return p0Of(p) > 0 || (typeof p.bidRate === 'number');
+  }
+  function bidRateOf(p) {
+    return typeof p.bidRate === 'number' ? p.bidRate / 100 : subRate(p);
+  }
+  function supplyOf(p) { return Math.max(p.contract - p0Of(p), 0); }
+  /* 적용 기준금액: 보험료·낙찰률을 넣었으면 (총공사비 − 보험료) × 낙찰률, 아니면 기존 계약 × 하도급률 */
+  function stdOf(p) {
+    return hasCost(p) ? Math.round(supplyOf(p) * bidRateOf(p)) : Math.round(p.contract * subRate(p));
+  }
+  /* 최종 대금청구 확정액 = 적용 기준금액 + (실제 정산 보험료 − 당초 보험료) */
+  function finalClaimOf(p) {
+    var p0 = p0Of(p), p1 = settleInsOf(p);
+    return stdOf(p) + ((p1 === null ? p0 : p1) - p0);
+  }
   function confOf(pid) {
     var a = WL.byPid[pid], s = 0;
     if (a) a.forEach(function (w) { if (w.conf === '확정') s += w.amt; });
@@ -1146,7 +1333,7 @@ button:focus-visible,.chip:focus-visible,.tab:focus-visible,.kind:focus-visible,
     var m = {};
     function get(n) { return m[n] || (m[n] = { name: n, acc: 0, pay: 0, n: 0, kinds: {}, pids: {} }); }
     WL.list.forEach(function (w) {
-      if (!w.vendor || w.vendor === '투입없음' || w.conf !== '확정') return;
+      if (!w.vendor || w.vendor === '투입없음' || w.vendor === '직영' || w.conf !== '확정') return;
       var v = get(w.vendor);
       v.acc += w.amt; v.n++; v.kinds[w.kind] = 1; v.pids[w.pid] = 1;
     });
@@ -1285,7 +1472,7 @@ button:focus-visible,.chip:focus-visible,.tab:focus-visible,.kind:focus-visible,
   var VIEW_META = {
     dash: ['총괄 현황', '계약 · 청구 · 수금 · 투입 · 차액'],
     projects: ['공사현황 및 상세', '샘플 10건 · 검색 · 청구·수금 · 서류 · 일보'],
-    worklog: ['현장 투입일보', '입력하면 투입액과 차액이 바로 반영'],
+    worklog: ['현장 투입일보', '하루치 품목 여러 줄 · 오전 미확정 · 오후 확정'],
     sites: ['현장별 투입현황', '계약 · 적용액 · 투입 · 원가율 비교'],
     vendors: ['거래처 지급·미지급', '발생액 자동집계 · 원터치 지급 · 단가표'],
     hq: ['본사 관리지출·월간 리포트', '임대료 · 차량 · 식대 · 월별 요약'],
@@ -1455,7 +1642,7 @@ button:focus-visible,.chip:focus-visible,.tab:focus-visible,.kind:focus-visible,
   }
   function projectRow(p) {
     var cf = confOf(p.id);
-    var sub = p.client + ' · ' + (p.group === '직영외' ? p.partner : GL[p.group]) + (cf ? ' · 투입 ' + compact(cf) : '');
+    var sub = p.client + ' · ' + p.supply + ' · ' + (p.group === '직영외' ? p.partner : GL[p.group]) + (cf ? ' · 투입 ' + compact(cf) : '');
     return '<button class="row s-' + SC[p.status] + '" data-pid="' + esc(p.id) + '">' +
       '<span><span class="row-name">' + esc(p.name) + '</span><span class="row-sub">' + esc(sub) + '</span></span>' +
       '<span class="row-right"><span class="row-amt">' + fmt(p.contract) + '</span>' + rowTag(p) + '</span></button>';
@@ -1507,9 +1694,10 @@ button:focus-visible,.chip:focus-visible,.tab:focus-visible,.kind:focus-visible,
   /* ================= worklog ================= */
   function projectOptions(sel) {
     var out = '<option value="">현장 선택…</option>';
+    var FRM = { '진행중': 0, '대금청구예정': 1, '청구완료': 2, '중지': 3, '준공완료': 4 };
     GROUPS.forEach(function (g) {
       var list = P.list.filter(function (p) { return p.group === g; })
-        .sort(function (a, b) { return RANK[a.status] - RANK[b.status] || b.contract - a.contract; });
+        .sort(function (a, b) { return (FRM[a.status] + 9) - (FRM[b.status] + 9) || b.contract - a.contract; });
       if (!list.length) return;
       out += '<optgroup label="' + esc(g) + '">';
       list.forEach(function (p) {
@@ -1519,32 +1707,265 @@ button:focus-visible,.chip:focus-visible,.tab:focus-visible,.kind:focus-visible,
     });
     return out;
   }
+  function liveSites() {
+    var last = {};
+    WL.list.forEach(function (w) { if (!last[w.pid] || w.date > last[w.pid]) last[w.pid] = w.date; });
+    return P.list.filter(function (p) { return p.status === '진행중'; })
+      .sort(function (a, b) { return String(last[b.id] || '').localeCompare(String(last[a.id] || '')) || b.contract - a.contract; })
+      .slice(0, 8);
+  }
+  function siteChipsHtml() {
+    var list = liveSites();
+    if (!list.length) return '';
+    return '<div class="fld-lab">진행 중 현장 <em>눌러서 바로 고르기</em></div><div class="chips sitechips" id="wl-sites">' +
+      list.map(function (p) {
+        var nm = p.name.length > 16 ? p.name.slice(0, 15) + '…' : p.name;
+        return '<button class="chip mini sitechip" data-act="wl-site" data-pid="' + esc(p.id) + '" aria-pressed="' + (state.wlPid === p.id) + '">' + esc(nm) + '</button>';
+      }).join('') + '</div>';
+  }
   function vendorList() {
     var names = {};
-    WL.list.forEach(function (w) { if (w.vendor) names[w.vendor] = 1; });
+    WL.list.forEach(function (w) { if (w.vendor && w.vendor !== '직영') names[w.vendor] = 1; });
     PAY.forEach(function (x) { if (x.vendor) names[x.vendor] = 1; });
     return Object.keys(names).sort(function (a, b) { return a.localeCompare(b, 'ko'); });
   }
+  /* ---------- 하루치 다중 품목 입력 ---------- */
+  function wlRowModel() {
+    return { kind: state.wlKindForm || '인건비', vendor: '', item: '', qty: '', price: '', amt: '', pend: false };
+  }
+  /* 직영 인건비 빠른 등록 — 단가표의 인건비 항목 + 기본 직영 인력 */
+  function itemChips(kind) {
+    var out = [], seen = {};
+    PRICE.forEach(function (p) {
+      if (p.kind !== kind) return;
+      var label = p.name + (p.spec ? ' ' + p.spec : '');
+      if (seen[label]) return;
+      seen[label] = 1;
+      out.push({ label: label, price: Number(p.price) || 0 });
+    });
+    (ITEM_EXTRA[kind] || []).forEach(function (x) {
+      if (seen[x.label]) return;
+      seen[x.label] = 1;
+      out.push({ label: x.label, price: x.price });
+    });
+    return out;
+  }
+  function crewPresets() {
+    return itemChips('인건비').slice(0, 6);
+  }
+  function vendorQuick() {
+    var n = {};
+    WL.list.forEach(function (w) { if (w.vendor && w.vendor !== '직영') n[w.vendor] = (n[w.vendor] || 0) + 1; });
+    return Object.keys(n).sort(function (a, b) { return n[b] - n[a]; }).slice(0, 5);
+  }
+  function crewBarHtml() {
+    return '<div class="crewbar"><div class="crew-h"><b>직영 인건비 빠른 등록</b><span>누르면 인건비 1줄이 들어갑니다</span></div><div class="crew">' +
+      crewPresets().map(function (p) {
+        return '<button class="chip crewchip" data-act="wl-preset" data-name="' + esc(p.label) + '" data-price="' + p.price + '">' + esc(p.label) + '<em>' + compact(p.price) + '</em></button>';
+      }).join('') + '</div></div>';
+  }
+  function renderItemChips() {
+    var box = $('w-ichips'); if (!box) return;
+    var rows = ensureWlItems();
+    var it = rows[state.wlActive] || rows[0] || {};
+    var k = KC[it.kind] ? it.kind : '인건비';
+    var cur = String(it.item || '').trim();
+    box.innerHTML = itemChips(k).map(function (x) {
+      return '<button class="chip mini ichip" data-act="wl-item" data-v="' + esc(x.label) + '" data-price="' + (x.price || 0) + '" aria-pressed="' + (cur === x.label) + '">' +
+        esc(x.label) + (x.price ? '<em>' + compact(x.price) + '</em>' : '') + '</button>';
+    }).join('');
+  }
+  function addPresetRow(item, price) {
+    readWlRows();
+    ensureWlItems();
+    var rows = state.wlItems;
+    var blank = rows.length === 1 && !String(rows[0].item || '').trim() && !(Number(digits(rows[0].amt)) || 0);
+    var row = { kind: '인건비', vendor: '직영', item: item, qty: '1', price: fmt(price), amt: fmt(price), pend: false };
+    if (blank) { state.wlItems[0] = row; state.wlActive = 0; }
+    else if (rows.length < 12) { rows.push(row); state.wlActive = rows.length - 1; }
+    else { toast('한 번에 12줄까지 넣을 수 있어요'); return; }
+    renderWlItems();
+  }
+  function copyLastWorklog() {
+    var pid = $('w-pid') ? $('w-pid').value : '';
+    if (!pid) { toast('현장을 먼저 골라 주세요'); return; }
+    var list = WL.list.filter(function (w) { return w.pid === pid; });
+    if (!list.length) { toast('이 현장에 복사할 지난 일보가 없어요'); return; }
+    var lastDate = list[0].date;
+    var items = list.filter(function (w) { return w.date === lastDate; }).slice(0, 12);
+    state.wlItems = items.map(function (w) {
+      return {
+        kind: w.kind, vendor: w.vendor, item: w.item,
+        qty: w.qty ? String(w.qty) : '', price: w.price ? fmt(w.price) : '',
+        amt: w.amt ? fmt(w.amt) : '', pend: !!(w.pend || !w.amt)
+      };
+    });
+    state.wlActive = 0;
+    state.wlTag = (items[0] && items[0].tag) || '';
+    var tagEl = $('w-tag'); if (tagEl) tagEl.value = state.wlTag;
+    renderWlItems();
+    toast('지난 일보(' + md(lastDate) + ') ' + items.length + '품목 불러옴 · 날짜·수량만 고쳐 저장하세요');
+  }
+  function ensureWlItems() {
+    if (!Array.isArray(state.wlItems) || !state.wlItems.length) {
+      state.wlItems = [wlRowModel()];
+      state.wlActive = 0;
+    }
+    return state.wlItems;
+  }
+  function fid(base, i) { return i ? base + '-' + i : base; }
+  function rowEl(i, base) { return $(fid(base, i)); }
+  function wlItemHtml(it, i) {
+    var k = KC[it.kind] ? it.kind : '인건비';
+    var vs = vendorQuick();
+    return '<div class="wli' + (i === state.wlActive ? ' on' : '') + '" data-act="wl-row" data-i="' + i + '">' +
+      '<div class="wli-h"><span class="kbadge ' + KC[k] + '" data-kb="' + i + '">' + esc(k) + '</span>' +
+      '<span class="wli-n">' + (i + 1) + '번째 품목</span>' +
+      (state.wlItems.length > 1 ? '<button class="bill-x wli-rm" data-act="wl-del-row" data-i="' + i + '">줄 삭제</button>' : '') +
+      '</div>' +
+      '<label class="f"><span>품목 / 내용</span><input id="' + fid('w-item', i) + '" list="dl-item" value="' + esc(it.item) + '" placeholder="예: 미니굴삭기 03W, 아스콘 표층" autocomplete="off"></label>' +
+      '<div class="f3"><label class="f"><span>수량</span><div class="step"><button class="stepb" data-act="wl-step" data-i="' + i + '" data-d="-1" aria-label="수량 줄이기">−</button><input id="' + fid('w-qty', i) + '" inputmode="numeric" value="' + esc(it.qty) + '" placeholder="1"><button class="stepb" data-act="wl-step" data-i="' + i + '" data-d="1" aria-label="수량 늘리기">+</button></div></label>' +
+      '<label class="f"><span>단가</span><input id="' + fid('w-price', i) + '" inputmode="numeric" value="' + esc(it.price) + '" placeholder="0"></label>' +
+      '<label class="f"><span>금액</span><input id="' + fid('w-amt', i) + '" inputmode="numeric" value="' + esc(it.pend ? '' : it.amt) + '" placeholder="0"' + (it.pend ? ' disabled' : '') + '></label></div>' +
+      '<label class="pendck"><input type="checkbox" id="' + fid('w-pend', i) + '"' + (it.pend ? ' checked' : '') + '><span>금액 미정 · 사무실에서 입력</span></label>' +
+      '<div class="fld-lab sub">④ 거래처 <em>마지막에 고르기</em></div>' +
+      '<div class="chips vchips">' + ['직영'].concat(vs).map(function (v) {
+        return '<button class="chip mini vchip" data-act="wl-vendor" data-i="' + i + '" data-v="' + esc(v) + '" aria-pressed="' + (it.vendor === v) + '">' + esc(v) + '</button>';
+      }).join('') + '</div>' +
+      '<label class="f"><span>거래처 / 작업자</span><input id="' + fid('w-vendor', i) + '" list="dl-vendor" value="' + esc(it.vendor) + '" placeholder="예: 한빛포장, 대성인력(4)" autocomplete="off"></label>' +
+      '</div>';
+  }
+  function renderWlItems() {
+    var box = $('wl-items'); if (!box) return;
+    var rows = ensureWlItems();
+    if (state.wlActive >= rows.length) state.wlActive = rows.length - 1;
+    if (state.wlActive < 0) state.wlActive = 0;
+    box.innerHTML = rows.map(wlItemHtml).join('');
+    updateDayTotal();
+    syncKindChips();
+    renderItemChips();
+  }
+  function readWlRows() {
+    var rows = ensureWlItems();
+    rows.forEach(function (it, i) {
+      var v = rowEl(i, 'w-vendor'), im = rowEl(i, 'w-item'), q = rowEl(i, 'w-qty'), pr = rowEl(i, 'w-price'), am = rowEl(i, 'w-amt');
+      if (!v) return;
+      it.vendor = v.value;
+      it.item = im ? im.value : '';
+      it.qty = q ? q.value : '';
+      it.price = pr ? pr.value : '';
+      it.pend = !!(rowEl(i, 'w-pend') && rowEl(i, 'w-pend').checked);
+      it.amt = it.pend ? '' : (am ? am.value : '');
+    });
+    return rows;
+  }
+  function rowAmtOf(i) {
+    var q = rowEl(i, 'w-qty'), pr = rowEl(i, 'w-price'), am = rowEl(i, 'w-amt');
+    var qv = Number(digits(q ? q.value : '')) || 0;
+    var pv = Number(digits(pr ? pr.value : '')) || 0;
+    var av = Number(digits(am ? am.value : '')) || 0;
+    if (!av && qv && pv) return qv * pv;
+    return av;
+  }
+  function calcRowAmt(i) {
+    var q = rowEl(i, 'w-qty'), pr = rowEl(i, 'w-price'), am = rowEl(i, 'w-amt');
+    if (!q || !pr || !am) return;
+    var qv = Number(digits(q.value)) || 0, pv = Number(digits(pr.value)) || 0;
+    if (qv && pv) am.value = fmt(qv * pv);
+  }
+  function updateDayTotal() {
+    var rows = ensureWlItems(), sum = 0, n = 0;
+    rows.forEach(function (it, i) { var a = rowAmtOf(i); sum += a; if (a) n++; });
+    var el = $('w-day');
+    if (el) {
+      el.innerHTML = '<span>하루치 누계 <b id="w-day-sum">' + fmt(sum) + '</b>원</span>' +
+        '<span class="wday-n">품목 ' + n + '건 · ' + (state.wlConf === '확정' ? '확정 저장' : '미확정 저장(오전 예정)') + '</span>';
+    }
+  }
+  function syncKindChips() {
+    var rows = ensureWlItems();
+    var k = (rows[state.wlActive] || rows[0] || {}).kind || state.wlKindForm;
+    var box = $('w-kind'); if (!box) return;
+    box.querySelectorAll('[data-act="w-kind"]').forEach(function (x) {
+      x.setAttribute('aria-pressed', String(x.getAttribute('data-k') === k));
+    });
+  }
+  function setActiveRow(i) {
+    var rows = ensureWlItems();
+    if (!rows[i]) return;
+    state.wlActive = i;
+    var box = $('wl-items');
+    if (box) box.querySelectorAll('.wli').forEach(function (el) {
+      el.classList.toggle('on', Number(el.getAttribute('data-i')) === i);
+    });
+    syncKindChips();
+    renderItemChips();
+  }
+  function setRowKind(i, k) {
+    var rows = ensureWlItems();
+    if (!rows[i] || !KC[k]) return;
+    rows[i].kind = k;
+    state.wlKindForm = k;
+    var b = document.querySelector('[data-kb="' + i + '"]');
+    if (b) { b.className = 'kbadge ' + KC[k]; b.textContent = k; }
+    syncKindChips();
+    renderItemChips();
+  }
+  function addWlRow() {
+    readWlRows();
+    ensureWlItems();
+    if (state.wlItems.length >= 12) { toast('한 번에 12줄까지 넣을 수 있어요'); return; }
+    state.wlItems.push(wlRowModel());
+    state.wlActive = state.wlItems.length - 1;
+    renderWlItems();
+  }
+  function delWlRow(i) {
+    readWlRows();
+    ensureWlItems();
+    if (state.wlItems.length <= 1) { toast('마지막 한 줄은 지울 수 없어요'); return; }
+    state.wlItems.splice(i, 1);
+    state.wlActive = Math.min(state.wlActive, state.wlItems.length - 1);
+    renderWlItems();
+  }
+  function saveModeLabel() {
+    return state.wlConf === '확정' ? '하루치 저장 · 오후 마감(확정)' : '하루치 저장 · 오전 예정(미확정)';
+  }
+  function refreshSaveMode() {
+    var b = $('wl-save-btn'); if (b) b.textContent = saveModeLabel();
+    var m = $('wl-mode'); if (m) m.textContent = state.wlConf === '확정' ? '오후 마감 · 확정' : '오전 예정 · 미확정';
+    var box = $('w-conf');
+    if (box) box.querySelectorAll('[data-v]').forEach(function (x) {
+      x.setAttribute('aria-pressed', String(x.getAttribute('data-v') === state.wlConf));
+    });
+    updateDayTotal();
+  }
+
   function viewWorklog() {
+    ensureWlItems();
     var html = '';
-    html += '<section class="card" style="margin-top:12px"><div class="card-h"><h2>투입일보 입력 <em>현장 · 비목 · 금액</em></h2><span class="r">' + (state.wlConf === '확정' ? '확정' : '미확정') + '</span></div><div class="card-b">';
+    html += '<section class="card" style="margin-top:12px"><div class="card-h"><h2>하루치 투입일보 <em>현장 × 날짜 × 품목</em></h2><span class="r" id="wl-mode">' +
+      (state.wlConf === '확정' ? '오후 마감 · 확정' : '오전 예정 · 미확정') + '</span></div><div class="card-b">';
     html += '<div class="f2"><label class="f"><span>현장</span><select id="w-pid">' + projectOptions(state.wlPid) + '</select></label>' +
-      '<label class="f"><span>작업일자</span><input type="date" id="w-date" value="' + todayISO() + '"></label></div>';
-    html += '<div class="kind-row" id="w-kind">' + KINDS.map(function (k) {
-      return '<button class="kind" data-k="' + k + '" data-act="w-kind" aria-pressed="' + (state.wlKindForm === k) + '">' + k + '</button>';
-    }).join('') + '</div>';
-    html += '<div class="f2"><label class="f"><span>거래처 / 작업자</span><input id="w-vendor" list="dl-vendor" placeholder="예: 한빛포장, 대성인력(4)" autocomplete="off"></label>' +
-      '<label class="f"><span>품목 / 내용</span><input id="w-item" list="dl-item" placeholder="예: 미니굴삭기 03W, 아스콘 표층" autocomplete="off"></label></div>';
-    html += '<div class="f3"><label class="f"><span>수량</span><input id="w-qty" inputmode="numeric" placeholder="1"></label>' +
-      '<label class="f"><span>단가</span><input id="w-price" inputmode="numeric" placeholder="0"></label>' +
-      '<label class="f"><span>금액</span><input id="w-amt" inputmode="numeric" placeholder="0"></label></div>';
-    html += '<div class="f2"><div><span style="display:block;font-size:10.5px;font-weight:700;color:var(--muted);margin-bottom:3px">금액 확정</span>' +
-      '<div class="kind-row" style="margin-bottom:9px"><button class="kind" data-act="w-conf" data-v="확정" aria-pressed="' + (state.wlConf === '확정') + '">확정</button>' +
-      '<button class="kind" data-act="w-conf" data-v="미확정" aria-pressed="' + (state.wlConf === '미확정') + '">미확정</button></div></div>' +
-      '<label class="f"><span>적용공사 태그</span><input id="w-tag" placeholder="단가계약 차수·구간 (선택)"></label></div>';
-    html += '<label class="f"><span>비고</span><input id="w-note" placeholder="예: 12차 3구간, 야간작업" autocomplete="off"></label>';
-    html += '<div class="preview" id="w-preview">현장을 고르면 이 공사의 확정 투입액과 예상 차액이 바로 나옵니다.</div>';
-    html += '<button class="btn btn-amber btn-block" data-act="wl-save">일보 저장</button>';
+      '<label class="f"><span>작업일자</span><input type="date" id="w-date" value="' + esc(state.wlDate || todayISO()) + '"></label></div>';
+    html += siteChipsHtml();
+    html += '<label class="f"><span>적용공사 태그 (하루 공통)</span><input id="w-tag" value="' + esc(state.wlTag || '') + '" placeholder="단가계약 차수·구간 (선택)"></label>';
+    html += crewBarHtml();
+    html += '<div class="fld-lab">① 비목 <em>줄을 눌러 고른 뒤 적용</em></div>' +
+      '<div class="kind-row" id="w-kind">' + KINDS.map(function (k) {
+        return '<button class="kind" data-k="' + k + '" data-act="w-kind" aria-pressed="' + (state.wlKindForm === k) + '">' + k + '</button>';
+      }).join('') + '</div>';
+    html += '<div class="fld-lab">② 세부 품목 · 장비 <em>누르면 품목·단가가 들어갑니다</em></div>' +
+      '<div class="chips ichips" id="w-ichips"></div>';
+    html += '<div id="wl-items"></div>';
+    html += '<div class="rowbtns"><button class="addbtn" data-act="wl-add-row">+ 품목 추가</button>' +
+      '<button class="addbtn copybtn" data-act="wl-copy-last">직전 일보 복사</button></div>';
+    html += '<div class="day-total" id="w-day"></div>';
+    html += '<div class="fld-lab">저장 구분 <em>오전엔 미확정, 오후 마감 때 확정</em></div>' +
+      '<div class="kind-row" id="w-conf">' +
+      '<button class="kind k-unconf" data-act="w-conf" data-v="미확정" aria-pressed="' + (state.wlConf === '미확정') + '">오전 예정 · 미확정</button>' +
+      '<button class="kind k-conf" data-act="w-conf" data-v="확정" aria-pressed="' + (state.wlConf === '확정') + '">오후 마감 · 확정</button></div>';
+    html += '<div class="preview" id="w-preview">현장을 고르면 이 공사의 확정 투입액과 잔액이 바로 나옵니다.</div>';
+    html += '<button class="btn btn-amber btn-block" id="wl-save-btn" data-act="wl-save">' + saveModeLabel() + '</button>';
     html += '</div></section>';
 
     var months = {};
@@ -1564,26 +1985,59 @@ button:focus-visible,.chip:focus-visible,.tab:focus-visible,.kind:focus-visible,
       '</select></label></div>';
     html += '<div class="chips" id="w-fkind" style="padding-top:2px">' + ['전체'].concat(KINDS).map(function (k) {
       return '<button class="chip mini" data-act="w-fkind" data-k="' + k + '" aria-pressed="' + (state.wlKindF === k) + '">' + k + '</button>';
-    }).join('') + '<button class="chip mini" data-act="w-unconf" aria-pressed="' + state.wlUnconf + '">미확정만</button></div>';
-    html += '</div><div class="rows" id="wl-list"></div></section>';
+    }).join('') + '<button class="chip mini" data-act="w-unconf" aria-pressed="' + state.wlUnconf + '">미확정 모아보기</button>' +
+      '<button class="chip mini" data-act="w-pend" aria-pressed="' + state.wlPend + '">금액 미확인</button></div>';
+    html += '</div><div id="wl-bulk"></div><div class="rows" id="wl-list"></div></section>';
 
     html += '<datalist id="dl-vendor">' + vendorList().map(function (v) { return '<option value="' + esc(v) + '"></option>'; }).join('') + '</datalist>';
     html += '<datalist id="dl-item">' + PRICE.map(function (x) { return '<option value="' + esc(x.name) + '"></option>'; }).join('') + '</datalist>';
     $('view').innerHTML = html;
+    renderWlItems();
     renderWLList();
+    renderBulk();
     wlPreview();
 
-    $('w-pid').addEventListener('change', function (e) { state.wlPid = e.target.value; try { sessionStorage.setItem('wl-last', state.wlPid); } catch (er) {} wlPreview(); });
-    $('w-item').addEventListener('change', function (e) {
-      var v = e.target.value.trim();
-      var hit = PRICE.filter(function (x) { return x.name === v; })[0];
-      if (hit && !digits($('w-price').value)) { $('w-price').value = fmt(hit.price); calcAmt(); }
+    $('w-pid').addEventListener('change', function (e) {
+      state.wlPid = e.target.value;
+      try { sessionStorage.setItem('wl-last', state.wlPid); } catch (er) {}
+      wlPreview();
     });
-    ['w-qty', 'w-price', 'w-amt'].forEach(function (id) {
-      $(id).addEventListener('input', function () {
-        if (id !== 'w-amt') calcAmt();
-        wlPreview();
-      });
+    $('w-date').addEventListener('change', function (e) { state.wlDate = e.target.value; });
+    $('w-tag').addEventListener('change', function (e) { state.wlTag = e.target.value; });
+    var box = $('wl-items');
+    box.addEventListener('input', function (e) {
+      var t = e.target;
+      if (!t || !t.id) return;
+      var m = /^w-(qty|price|amt)(-\d+)?$/.exec(t.id);
+      if (!m) {
+        if (/^w-pend(-\d+)?$/.test(t.id)) {
+          var pi = /-\d+$/.test(t.id) ? Number(t.id.replace(/^w-pend-/, '')) : 0;
+          var am = rowEl(pi, 'w-amt');
+          if (am) { am.disabled = !!t.checked; if (t.checked) am.value = ''; }
+          updateDayTotal();
+        }
+        return;
+      }
+      var i = m[2] ? Number(m[2].slice(1)) : 0;
+      if (m[1] !== 'amt') calcRowAmt(i);
+      updateDayTotal();
+    });
+    box.addEventListener('change', function (e) {
+      var t = e.target;
+      if (!t || !t.id) return;
+      if (/^w-pend(-\d+)?$/.test(t.id)) {
+        var pi = /-\d+$/.test(t.id) ? Number(t.id.replace(/^w-pend-/, '')) : 0;
+        var am = rowEl(pi, 'w-amt');
+        if (am) { am.disabled = !!t.checked; if (t.checked) am.value = ''; }
+        updateDayTotal();
+        return;
+      }
+      var m = /^w-item(-\d+)?$/.exec(t.id);
+      if (!m) return;
+      var i = m[1] ? Number(m[1].slice(1)) : 0;
+      var hit = PRICE.filter(function (x) { return x.name === t.value.trim(); })[0];
+      var pe = rowEl(i, 'w-price');
+      if (hit && pe && !digits(pe.value)) { pe.value = fmt(hit.price); calcRowAmt(i); updateDayTotal(); }
     });
     $('w-fpid').addEventListener('change', function (e) { state.wlPidF = e.target.value; state.wlLimit = 60; renderWLList(); });
     $('w-fmonth').addEventListener('change', function (e) { state.wlMonth = e.target.value; state.wlLimit = 60; renderWLList(); });
@@ -1592,29 +2046,27 @@ button:focus-visible,.chip:focus-visible,.tab:focus-visible,.kind:focus-visible,
       var a = b.getAttribute('data-act');
       if (a === 'w-fkind') state.wlKindF = b.getAttribute('data-k');
       if (a === 'w-unconf') state.wlUnconf = !state.wlUnconf;
+      if (a === 'w-pend') state.wlPend = !state.wlPend;
       state.wlLimit = 60;
       renderWLList();
-      var box = $('w-fkind');
-      box.querySelectorAll('[data-act="w-fkind"]').forEach(function (x) {
+      var bb = $('w-fkind');
+      bb.querySelectorAll('[data-act="w-fkind"]').forEach(function (x) {
         x.setAttribute('aria-pressed', String(x.getAttribute('data-k') === state.wlKindF));
       });
-      box.querySelector('[data-act="w-unconf"]').setAttribute('aria-pressed', String(state.wlUnconf));
+      bb.querySelector('[data-act="w-unconf"]').setAttribute('aria-pressed', String(state.wlUnconf));
+      bb.querySelector('[data-act="w-pend"]').setAttribute('aria-pressed', String(state.wlPend));
     });
-  }
-  function calcAmt() {
-    var q = Number(digits($('w-qty').value)) || 0;
-    var p = Number(digits($('w-price').value)) || 0;
-    if (q && p) $('w-amt').value = fmt(q * p);
   }
   function wlPreview() {
     var el = $('w-preview'); if (!el) return;
     var pid = $('w-pid') ? $('w-pid').value : '';
-    if (!pid) { el.innerHTML = '현장을 고르면 이 공사의 확정 투입액과 예상 차액이 바로 나옵니다.'; return; }
+    if (!pid) { el.innerHTML = '현장을 고르면 이 공사의 확정 투입액과 잔액이 바로 나옵니다.'; return; }
     var p = P.byId[pid]; if (!p) return;
     var c = confOf(pid), std = stdOf(p), d = std - c, u = unconfOf(pid);
     el.innerHTML = '<span class="big">' + esc(p.name) + '</span><br>' +
-      '확정 투입 <b>' + fmt(c) + '</b>원 · 기준 ' + fmt(std) + '원 (' + (subRate(p) === 1 ? '계약' : '하도급 ' + rateTxt(subRate(p))) + ')<br>' +
-      '예상 차액 <b>' + fmt(d) + '</b>원 · 원가율 <b>' + rateTxt(std ? c / std : 0) + '</b>' +
+      '확정 투입 <b>' + fmt(c) + '</b>원 · 적용 기준 ' + fmt(std) + '원 (' +
+      (hasCost(p) ? '낙찰률 ' + rateTxt(bidRateOf(p)) : (subRate(p) === 1 ? '계약' : '하도급 ' + rateTxt(subRate(p)))) + ')<br>' +
+      '잔액 <b>' + fmt(d) + '</b>원 · 투입률 <b>' + rateTxt(std ? c / std : 0) + '</b>' +
       (u ? ' · 미확정 <b>' + fmt(u) + '</b>원 제외' : '');
   }
   function filteredWL() {
@@ -1623,6 +2075,7 @@ button:focus-visible,.chip:focus-visible,.tab:focus-visible,.kind:focus-visible,
       if (state.wlMonth && monthOf(w.date) !== state.wlMonth) return false;
       if (state.wlKindF !== '전체' && w.kind !== state.wlKindF) return false;
       if (state.wlUnconf && w.conf === '확정') return false;
+      if (state.wlPend && !(w.pend || !w.amt)) return false;
       return true;
     });
   }
@@ -1634,11 +2087,12 @@ button:focus-visible,.chip:focus-visible,.tab:focus-visible,.kind:focus-visible,
       var p = P.byId[w.pid];
       return '<div class="wl-row"><div class="wl-l"><div class="wl-t"><span class="kbadge ' + KC[w.kind] + '">' + esc(w.kind) + '</span>' +
         '<b>' + esc(w.item || '투입') + '</b>' +
+        (w.pend || !w.amt ? '<span class="pendbadge">금액 미확인</span>' : '') +
         (w.conf === '확정' ? '<span class="cbadge">확정</span>' : '<span class="ubadge">미확정</span>') + '</div>' +
         '<div class="wl-m">' + md(w.date) + ' · ' + esc(p ? p.name : w.pid) +
         (w.vendor ? ' · ' + esc(w.vendor) : '') + (w.tag ? ' · ' + esc(w.tag) : '') +
         (w.qty > 1 ? ' · ' + w.qty + '×' + fmt(w.price) : '') + '</div></div>' +
-        '<div class="wl-r"><div class="wl-amt">' + fmt(w.amt) + '</div>' +
+        '<div class="wl-r"><div class="wl-amt">' + (w.pend || !w.amt ? '미정' : fmt(w.amt)) + '</div>' +
         '<div class="wl-btns"><button class="bill-x" data-act="wl-conf" data-id="' + esc(w.id) + '">' + (w.conf === '확정' ? '확정취소' : '확정') + '</button>' +
         '<button class="bill-x" data-act="wl-edit" data-id="' + esc(w.id) + '">수정</button>' +
         '<button class="bill-x" data-act="wl-del" data-id="' + esc(w.id) + '">삭제</button></div></div></div>';
@@ -1648,30 +2102,94 @@ button:focus-visible,.chip:focus-visible,.tab:focus-visible,.kind:focus-visible,
     $('wl-list').innerHTML = html;
     $('wl-sum').textContent = list.length + '건 · 확정 ' + compact(confSum) + ' / 합계 ' + compact(sum);
   }
+  /* 날짜·현장 묶음 — 미확정 모아보기 + 하루치 일괄 확정 */
+  function unconfGroups() {
+    var g = {};
+    WL.list.forEach(function (w) {
+      if (w.conf === '확정') return;
+      var k = w.pid + '|' + w.date;
+      (g[k] || (g[k] = [])).push(w);
+    });
+    var out = [];
+    Object.keys(g).forEach(function (k) {
+      var parts = k.split('|'), sum = 0;
+      g[k].forEach(function (w) { sum += w.amt; });
+      out.push({ pid: parts[0], date: parts[1], n: g[k].length, sum: sum });
+    });
+    out.sort(function (a, b) {
+      if (a.date !== b.date) return a.date < b.date ? 1 : -1;
+      return b.sum - a.sum;
+    });
+    return out;
+  }
+  function renderBulk() {
+    var el = $('wl-bulk'); if (!el) return;
+    var gs = unconfGroups();
+    if (!gs.length) {
+      el.innerHTML = '<div class="bulk-none">미확정 일보가 없습니다 · 하루 마감이 끝났어요.</div>';
+      return;
+    }
+    var total = 0, cnt = 0;
+    gs.forEach(function (g) { total += g.sum; cnt += g.n; });
+    el.innerHTML = '<div class="bulk-h"><b>미확정 모아보기</b><span>현장·날짜 ' + gs.length + '묶음 · ' + cnt + '건 · ' + fmt(total) + '원</span></div>' +
+      gs.slice(0, 20).map(function (g) {
+        var p = P.byId[g.pid];
+        return '<div class="bulk-row"><span class="bulk-t">' + md(g.date) + ' · ' + esc(p ? p.name : g.pid) + '</span>' +
+          '<span class="bulk-s">' + g.n + '건 · ' + compact(g.sum) + '원</span>' +
+          '<button class="btn btn-line btn-sm" data-act="wl-bulk" data-pid="' + esc(g.pid) + '" data-date="' + esc(g.date) + '">하루치 확정</button></div>';
+      }).join('') +
+      (gs.length > 1 ? '<button class="more" data-act="wl-bulk-all">미확정 ' + cnt + '건 모두 확정</button>' : '');
+  }
+  function bulkConfirm(pid, date) {
+    var n = 0, sum = 0;
+    WL.list.forEach(function (w) {
+      if (w.conf === '확정') return;
+      if (pid && w.pid !== pid) return;
+      if (date && w.date !== date) return;
+      w.conf = '확정';
+      saveWL(w);
+      n++; sum += w.amt;
+    });
+    rebuild();
+    if (!n) { toast('확정할 미확정 일보가 없어요'); return; }
+    viewWorklog();
+    toast(n + '건 ' + compact(sum) + '원 확정 완료 · 투입액에 반영');
+  }
   function saveWorklogForm() {
     if (!$('w-pid')) return;
     var pid = $('w-pid').value;
     if (!pid) { toast('현장을 먼저 골라 주세요'); return; }
-    var item = $('w-item').value.trim();
-    if (!item) { toast('품목이나 내용을 입력해 주세요'); $('w-item').focus(); return; }
-    var qty = Number(digits($('w-qty').value)) || 0;
-    var price = Number(digits($('w-price').value)) || 0;
-    var amt = Number(digits($('w-amt').value)) || 0;
-    if (!amt) amt = Math.round(qty * price);
-    if (!amt) { toast('금액을 넣어 주세요'); $('w-amt').focus(); return; }
-    var w = normWL({
-      id: 'WU-' + Date.now().toString(36) + Math.floor(Math.random() * 90 + 10),
-      pid: pid, date: $('w-date').value || todayISO(), kind: state.wlKindForm,
-      vendor: $('w-vendor').value.trim(), item: item, price: price || amt, qty: qty || 1,
-      amt: amt, conf: state.wlConf, tag: $('w-tag').value.trim(), note: $('w-note').value.trim()
+    var date = ($('w-date') && $('w-date').value) || todayISO();
+    var tag = $('w-tag') ? $('w-tag').value.trim() : '';
+    state.wlDate = date; state.wlTag = tag;
+    var rows = readWlRows(), made = 0, sum = 0, pendN = 0;
+    rows.forEach(function (it, i) {
+      var item = String(it.item || '').trim();
+      var qty = Number(digits(it.qty)) || 0;
+      var price = Number(digits(it.price)) || 0;
+      var amt = Number(digits(it.amt)) || 0;
+      if (!amt) amt = Math.round(qty * price);
+      var pend = !!it.pend || !amt;
+      if (!item && !amt) return;
+      if (!item) item = '투입';
+      var w = normWL({
+        id: 'WU-' + Date.now().toString(36) + Math.floor(Math.random() * 900 + 100) + i,
+        pid: pid, date: date, kind: KC[it.kind] ? it.kind : state.wlKindForm,
+        vendor: String(it.vendor || '').trim(), item: item, price: pend ? price : (price || amt), qty: qty || 1,
+        amt: pend ? 0 : amt, conf: state.wlConf, tag: tag, note: '', pend: pend ? 1 : 0
+      });
+      WL.list.unshift(w);
+      saveWL(w);
+      made++; sum += pend ? 0 : amt;
+      if (pend) pendN++;
     });
-    WL.list.unshift(w);
-    saveWL(w);
+    if (!made) { toast('품목과 금액을 한 줄 이상 넣어 주세요'); return; }
     rebuild();
-    ['w-vendor', 'w-item', 'w-qty', 'w-price', 'w-amt', 'w-tag', 'w-note'].forEach(function (id) { if ($(id)) $(id).value = ''; });
-    wlPreview();
-    renderWLList();
-    toast('일보 저장 · 이 현장 확정 투입 ' + compact(confOf(pid)) + '원');
+    state.wlItems = [wlRowModel()];
+    state.wlActive = 0;
+    viewWorklog();
+    toast(made + '건 저장 · ' + (state.wlConf === '확정' ? '확정' : '미확정(오전 예정)') +
+      (pendN ? ' · 금액 미확인 ' + pendN + '건은 사무실 입력 대기' : ' · ' + fmt(sum) + '원'));
   }
 
   /* ================= sites ================= */
@@ -1999,10 +2517,156 @@ button:focus-visible,.chip:focus-visible,.tab:focus-visible,.kind:focus-visible,
   }
   function openDetail(id) { if (P.byId[id]) openSheet('detail', id); }
 
+  function insFieldsHtml(prefix, obj) {
+    return '<div class="ins-grid">' + INS_ITEMS.map(function (it) {
+      var v = Number((obj || {})[it[0]]) || 0;
+      return '<label class="f"><span>' + it[1] + '</span><input id="' + prefix + '-' + it[0] + '" inputmode="numeric" value="' + (v ? fmt(v) : '') + '" placeholder="0"></label>';
+    }).join('') + '</div>';
+  }
+  function fileBox(kind, rec) {
+    var fname = kind === 'cfile' ? 'r-cfile' : 'r-efile';
+    var pick = kind === 'cfile' ? '계약서 파일 선택' : '내역서 파일 선택';
+    var empty = kind === 'cfile' ? '계약서 파일을 올려 두면 파일명·등록일이 기록됩니다.' : '원가계산서·공사내역서 파일을 기록해 두세요.';
+    return '<div class="filebox">' + (rec
+      ? '<span class="file-ok">📄 ' + esc(rec.name) + ' · ' + esc(rec.date) + ' 등록</span><button class="bill-x" data-act="' + kind + '-del">삭제</button>'
+      : '<span>' + empty + '</span>') +
+      '<label class="filebtn" for="' + fname + '">' + pick + '</label>' +
+      '<input type="file" id="' + fname + '" accept="application/pdf,image/*,.xlsx,.xls,.hwp,.hwpx" class="filenative"></div>';
+  }
+  function stepContractHtml(p) {
+    return '<section class="sec"><div class="sec-head"><h3>② 계약서 등록</h3><span class="sum">금액 · 계약일 · 착공일 · 준공일</span></div>' +
+      '<div class="f2"><label class="f"><span>계약 금액 (원)</span><input id="cr-amount" inputmode="numeric" value="' + fmt(p.contract) + '"></label>' +
+      '<label class="f"><span>계약일</span><input type="date" id="cr-date" value="' + esc(p.contractDate || '') + '"></label>' +
+      '<label class="f"><span>착공일</span><input type="date" id="cr-start" value="' + esc(p.start || '') + '"></label>' +
+      '<label class="f"><span>준공일</span><input type="date" id="cr-end" value="' + esc(p.end || '') + '"></label></div>' +
+      '<button class="btn btn-solid btn-block" data-act="contract-apply">계약서 내용 반영</button>' +
+      fileBox('cfile', p.cfile) +
+      '<p class="hint" style="margin:6px 0 0">외부 서버 연동 시 계약서 PDF 자동 읽기 지원 — 지금은 위 입력칸에 넣고 [계약서 내용 반영]을 누르면 바로 적용됩니다.</p></section>';
+  }
+  function stepEstimateHtml(p) {
+    var ef = p.efile;
+    return '<section class="sec"><div class="sec-head"><h3>③ 원가계산서(내역서) 등록</h3><span class="sum">' + (ef ? esc(ef.name) : '미등록') + '</span></div>' +
+      fileBox('efile', ef) +
+      '<label class="f" style="margin-top:8px"><span>내역서 메모</span><input id="r-enote" value="' + esc(ef && ef.note ? ef.note : '') + '" placeholder="예: 보험료 포함 총액 · 관급자재 별도"></label>' +
+      '<p class="hint" style="margin:0">외부 서버 연동 시 PDF·엑셀 자동 읽기 지원. 지금은 아래 계산 칸에 금액을 직접 넣으면 바로 적용됩니다.</p></section>';
+  }
+  function stepCostHtml(p, c) {
+    var p0 = p0Of(p), base = supplyOf(p), br = bidRateOf(p), std = stdOf(p);
+    var rate = std ? c / std : 0, bal = std - c;
+    return '<section class="sec" id="step-cost"><div class="sec-head"><h3>④ 보험료 공제 · 공급가 · 낙찰률</h3><span class="sum">투입률 = 확정투입 ÷ 적용 기준액</span></div>' +
+      '<p class="hint" style="margin:0 0 8px">총공사비에서 보험료를 뺀 <b>공급가 기준</b>에 낙찰(하도급)률을 곱해 <b>적용 기준액</b>을 잡습니다.</p>' +
+      '<div class="calc">' +
+      '<div class="cl"><span>총공사비 (부가세 포함)</span><b id="cv-total">' + fmt(p.contract) + '</b></div>' +
+      insFieldsHtml('is', p.ins) +
+      '<div class="cl"><span>공제 보험료 합계</span><b id="cv-ins">' + fmt(p0) + '</b></div>' +
+      '<div class="cl"><span>합계 직접 입력 <em class="mini">비우면 세부 합계</em></span><input id="is-direct" inputmode="numeric" value="' + (p.insDirect ? fmt(p.insDirect) : '') + '" placeholder="0"></div>' +
+      '<div class="cl"><span>공급가 기준 (총공사비 − 보험료)</span><b id="cv-base">' + fmt(base) + '</b></div>' +
+      '<div class="cl"><span>낙찰률 / 하도급 적용률 (%)</span><input id="bid-rate" inputmode="numeric" value="' + (p.bidRate === null ? fmt(Math.round(subRate(p) * 1000) / 10) : fmt(Math.round(p.bidRate * 10) / 10)) + '"></div>' +
+      '<div class="cl strong"><span>적용 기준금액</span><b id="cv-std">' + fmt(std) + '</b></div>' +
+      '<div class="cl"><span>확정 투입</span><b id="cv-conf">' + fmt(c) + '</b></div>' +
+      '<div class="cl"><span>잔액 (적용 기준 − 확정 투입)</span><b id="cv-bal">' + fmt(bal) + '</b></div>' +
+      '<div class="cl"><span>투입률</span><b id="cv-rate">' + rateTxt(rate) + '</b></div>' +
+      '</div>' +
+      '<div class="prog" style="margin:10px 0 0"><i id="cv-prog" style="width:' + Math.min(100, Math.round(rate * 100)) + '%"></i></div>' +
+      '<p class="hint" style="margin:8px 0 0">보험료·낙찰률을 넣으면 여기서 잡은 적용 기준액이 현장 집계·투입률에 그대로 쓰입니다. 비워 두면 예전처럼 계약금액 × 하도급률로 계산합니다.' +
+      (p.insDirect ? ' · 지금은 합계 직접 입력값(' + fmt(p.insDirect) + '원)을 씁니다.' : '') + '</p></section>';
+  }
+  function stepChangesHtml(p) {
+    var rows = p.changes.length ? p.changes.map(function (c, i) {
+      return '<div class="chg"><div class="chg-l"><b>' + esc(c.d || '—') + '</b><span class="chg-k">' + esc(c.kind) + '</span>' +
+        '<span class="chg-m">' + (c.amt ? (c.amt > 0 ? '증액 ' : '감액 ') + fmt(Math.abs(c.amt)) + '원' : '') +
+        (c.end ? (c.amt ? ' · ' : '') + '준공 ' + esc(c.end) : '') + (c.why ? ' · ' + esc(c.why) : '') + '</span></div>' +
+        '<button class="bill-x" data-act="chg-del" data-i="' + i + '">삭제</button></div>';
+    }).join('') : '<p class="bills-empty">변경계약 이력이 없습니다.</p>';
+    return '<section class="sec"><div class="sec-head"><h3>⑤ 변경계약 이력</h3><span class="sum">공기 연장 · 금액 변경</span></div>' +
+      '<div class="chgs">' + rows + '</div>' +
+      '<div class="billform" style="margin-top:8px">' +
+      '<div class="f2"><label class="f"><span>변경일</span><input type="date" id="ch-date" value="' + todayISO() + '"></label>' +
+      '<label class="f"><span>구분</span><select id="ch-kind">' + CHG_KINDS.map(function (k) { return '<option>' + k + '</option>'; }).join('') + '</select></label></div>' +
+      '<div class="f2"><label class="f"><span>변경 금액 (감액은 -)</span><input id="ch-amt" inputmode="numeric" placeholder="예: 12,000,000 / -3,000,000"></label>' +
+      '<label class="f"><span>변경 준공일</span><input type="date" id="ch-end"></label></div>' +
+      '<label class="f"><span>사유</span><input id="ch-why" placeholder="예: 물량 증가, 우천으로 공기 연장"></label>' +
+      '<button class="btn btn-solid btn-block" data-act="chg-add">변경계약 추가</button></div>' +
+      '<p class="hint" style="margin:8px 0 0">추가하면 이 공사의 총공사비·준공일·적용 기준액·투입률이 바로 갱신됩니다.</p></section>';
+  }
+  function stepSettleHtml(p) {
+    var p0 = p0Of(p), std = stdOf(p), bills = billed(p);
+    var st = p.settle, p1 = settleInsOf(p);
+    var diff = (p1 === null ? 0 : p1 - p0);
+    var fin = std + diff;
+    var left = fin - bills;
+    var applied = st && st.applied;
+    return '<section class="sec" id="step-settle"><div class="sec-head"><h3>⑥ 최종 보험료 정산 · 대금청구</h3><span class="sum">' + (st ? '정산 입력됨' : '정산 전') + '</span></div>' +
+      '<p class="hint" style="margin:0 0 8px">실제 납부한 보험료를 넣으면 당초 공제액과의 차액이 최종 대금청구액에 반영됩니다.</p>' +
+      '<div class="calc">' +
+      '<div class="cl"><span>당초 보험료 (계약 시 공제)</span><b>' + fmt(p0) + '</b></div>' +
+      insFieldsHtml('sf', st ? st.ins : null) +
+      '<div class="cl"><span>실제 정산 보험료 합계 <em class="mini">직접 입력 시 우선</em></span><input id="sf-direct" inputmode="numeric" value="' + (st && st.direct ? fmt(st.direct) : '') + '" placeholder="0"></div>' +
+      '<div class="cl"><span>실제 정산 보험료</span><b id="sv-ins">' + (p1 === null ? '—' : fmt(p1)) + '</b></div>' +
+      '<div class="cl"><span>정산 차액 (실제 − 당초)</span><b id="sv-diff" class="' + (diff > 0 ? 'plus' : (diff < 0 ? 'neg' : '')) + '">' + (diff > 0 ? '+' : '') + fmt(diff) + '</b></div>' +
+      '<div class="cl"><span>적용 기준금액</span><b id="sv-std">' + fmt(std) + '</b></div>' +
+      '<div class="cl strong"><span>최종 대금청구 확정액</span><b id="sv-final">' + fmt(fin) + '</b></div>' +
+      '<div class="cl"><span>이미 청구한 금액</span><b id="sv-billed">' + fmt(bills) + '</b></div>' +
+      '<div class="cl"><span>청구에 적용할 잔액</span><b id="sv-left">' + (left > 0 ? fmt(left) : '—') + '</b></div>' +
+      '</div>' +
+      '<button class="btn btn-amber btn-block" id="claim-btn" data-act="claim-apply">청구 이력에 적용' + (left > 0 ? ' · ' + fmt(left) + '원' : '') + '</button>' +
+      (applied ? '<p class="hint" style="margin:6px 0 0">' + esc(applied.date) + '에 ' + fmt(applied.amount) + '원을 최종 청구로 넣었습니다. 청구 이력에서 고칠 수 있어요.</p>'
+        : '<p class="hint" style="margin:6px 0 0">최종 청구액 = 적용 기준금액 + 보험료 정산 차액. 위에서 실제 보험료를 넣으면 금액이 확정됩니다.</p>') +
+      '</section>';
+  }
+  function updateCostView(p) {
+    function set(id, v) { var el = $(id); if (el) el.textContent = v; }
+    var p0 = p0Of(p), base = supplyOf(p), std = stdOf(p), c = confOf(p.id);
+    var rate = std ? c / std : 0;
+    set('cv-total', fmt(p.contract));
+    set('cv-ins', fmt(p0));
+    set('cv-base', fmt(base));
+    set('cv-std', fmt(std));
+    set('cv-conf', fmt(c));
+    set('cv-bal', fmt(std - c));
+    set('cv-rate', rateTxt(rate));
+    var bar = $('cv-prog'); if (bar) bar.style.width = Math.min(100, Math.round(rate * 100)) + '%';
+    set('m-std', fmt(std));
+    set('m-conf', fmt(c));
+    set('m-rate', c ? rateTxt(rate) : '—');
+    set('m-bal', c ? fmt(std - c) : '—');
+    var st = p.settle, p1 = settleInsOf(p);
+    var diff = (p1 === null ? 0 : p1 - p0), fin = std + diff, bills = billed(p), left = fin - bills;
+    set('sv-ins', p1 === null ? '—' : fmt(p1));
+    var dEl = $('sv-diff');
+    if (dEl) { dEl.textContent = (diff > 0 ? '+' : '') + fmt(diff); dEl.className = diff > 0 ? 'plus' : (diff < 0 ? 'neg' : ''); }
+    set('sv-std', fmt(std));
+    set('sv-final', fmt(fin));
+    set('sv-billed', fmt(bills));
+    set('sv-left', left > 0 ? fmt(left) : '—');
+    var btn = $('claim-btn');
+    if (btn) btn.textContent = '청구 이력에 적용' + (left > 0 ? ' · ' + fmt(left) + '원' : '');
+  }
+
+  function costFieldChange(p, field, id, raw) {
+    var v = Number(digits(raw)) || 0;
+    if (field === 'ins') {
+      if (id === 'is-direct') { p.insDirect = v; return; }
+      var k = id.slice(3);
+      p.ins = p.ins || {};
+      p.ins[k] = v;
+      return;
+    }
+    p.settle = p.settle || {};
+    if (id === 'sf-direct') { p.settle.direct = v; }
+    else {
+      var k2 = id.slice(3);
+      p.settle.ins = p.settle.ins || {};
+      p.settle.ins[k2] = v;
+    }
+    if (!p.settle.date) p.settle.date = todayISO();
+  }
+
   function renderDetail(id) {
     var p = P.byId[id]; if (!p) return;
     var b = billed(p), q = paidAmt(p), a = b - q;
     var c = confOf(p.id), std = stdOf(p), diff = std - c, u = unconfOf(p.id);
+    var rate = std ? c / std : 0;
     var d = daysLeft(p.end);
     var dTxt = d === null ? '' : (d < 0 ? '지연 ' + (-d) + '일' : dLabel(d));
     var wl = WL.byPid[p.id] || [];
@@ -2029,30 +2693,41 @@ button:focus-visible,.chip:focus-visible,.tab:focus-visible,.kind:focus-visible,
     }).join('') : '<p class="bills-empty">이 현장 일보가 아직 없습니다.</p>';
 
     $('sheet-body').innerHTML =
-      '<div class="d-tags"><span class="tag">' + esc(GL[p.group]) + '</span><span class="tag mono">' + esc(p.id) + '</span>' +
+      '<div class="d-tags"><span class="tag">' + esc(GL[p.group]) + '</span>' +
+      '<span class="tagtype' + (p.supply === '사급' ? ' sagup' : '') + '">' + esc(p.supply) + '</span>' +
+      '<span class="tag mono">' + esc(p.id) + '</span>' +
       (p.group === '직영외' && p.partner ? '<span class="tag">' + esc(p.partner) + '</span>' : '') +
-      (subRate(p) !== 1 ? '<span class="tag">하도급 ' + rateTxt(subRate(p)) + '</span>' : '<span class="tag">직영</span>') + '</div>' +
+      (hasCost(p) ? '<span class="tag">낙찰 ' + rateTxt(bidRateOf(p)) + '</span>' : (subRate(p) !== 1 ? '<span class="tag">하도급 ' + rateTxt(subRate(p)) + '</span>' : '<span class="tag">직영</span>')) + '</div>' +
       '<h2 class="d-name" id="sheet-title">' + esc(p.name) + '</h2>' +
-      '<p class="d-client">' + esc(p.client) + '</p>' +
+      '<p class="d-client">' + esc(p.client) + (p.contractDate ? ' · 계약 ' + esc(p.contractDate) : '') + '</p>' +
       '<div class="status-row" role="group" aria-label="진행상태">' + STATUSES.map(function (s) {
         return '<button class="status-btn" data-act="status" data-s="' + esc(s) + '" aria-pressed="' + (p.status === s) + '">' + esc(s) + '</button>';
       }).join('') + '</div>' +
+      '<div class="supply-row" role="group" aria-label="공사 구분"><span class="seglab">① 구분</span>' + SUPPLY_TYPES.map(function (t) {
+        return '<button class="status-btn" data-act="supply" data-v="' + t + '" aria-pressed="' + (p.supply === t) + '">' + t + '</button>';
+      }).join('') + '<span class="supply-hint">' + (p.supply === '관급' ? '발주처 관급 계약' : '사급 계약') + '</span></div>' +
       '<div class="metrics">' +
-        '<div class="metric"><span>계약금액</span><b>' + fmt(p.contract) + '</b></div>' +
-        '<div class="metric"><span>청구</span><b>' + fmt(b) + '</b></div>' +
-        '<div class="metric"><span>수금</span><b>' + fmt(q) + '</b></div>' +
-        '<div class="metric ar"><span>미수금</span><b>' + fmt(a) + '</b></div>' +
+      '<div class="metric"><span>계약금액</span><b>' + fmt(p.contract) + '</b></div>' +
+      '<div class="metric"><span>청구</span><b>' + fmt(b) + '</b></div>' +
+      '<div class="metric"><span>수금</span><b>' + fmt(q) + '</b></div>' +
+      '<div class="metric ar"><span>미수금</span><b>' + fmt(a) + '</b></div>' +
       '</div>' +
       '<div class="metrics">' +
-        '<div class="metric"><span>기준액</span><b>' + fmt(std) + '</b></div>' +
-        '<div class="metric"><span>확정 투입</span><b>' + fmt(c) + '</b></div>' +
-        '<div class="metric"><span>원가율</span><b>' + (c ? rateTxt(std ? c / std : 0) : '—') + '</b></div>' +
-        '<div class="metric ' + (diff < 0 ? 'neg' : 'pos') + '"><span>예상 차액</span><b>' + (c ? fmt(diff) : '—') + '</b></div>' +
+      '<div class="metric"><span>적용 기준액</span><b id="m-std">' + fmt(std) + '</b></div>' +
+      '<div class="metric"><span>확정 투입</span><b id="m-conf">' + fmt(c) + '</b></div>' +
+      '<div class="metric"><span>투입률</span><b id="m-rate">' + (c ? rateTxt(rate) : '—') + '</b></div>' +
+      '<div class="metric ' + (diff < 0 ? 'neg' : 'pos') + '"><span>잔액</span><b id="m-bal">' + (c ? fmt(diff) : '—') + '</b></div>' +
       '</div>' +
-      '<div class="prog" style="margin:4px 0 10px"><i style="width:' + Math.min(100, Math.round(std ? c / std * 100 : 0)) + '%"></i></div>' +
-      (c ? '' : '<p class="hint" style="margin:-4px 0 10px">투입일보가 없어 원가율·차액은 비워 있습니다.</p>') +
-      (u ? '<p class="hint" style="margin:-4px 0 10px">미확정 일보 ' + fmt(u) + '원은 투입·차액에서 제외했습니다.</p>' : '') +
+      '<div class="prog" style="margin:4px 0 10px"><i style="width:' + Math.min(100, Math.round(rate * 100)) + '%"></i></div>' +
+      (c ? '' : '<p class="hint" style="margin:-4px 0 10px">투입일보가 없어 투입률·잔액은 비워 있습니다.</p>') +
+      (u ? '<p class="hint" style="margin:-4px 0 10px">미확정 일보 ' + fmt(u) + '원은 투입·잔액에서 제외했습니다.</p>' : '') +
       '<div class="period"><span>착공 <b>' + esc(p.start) + '</b> → 준공 <b>' + esc(p.end) + '</b></span><b>' + esc(dTxt) + '</b></div>' +
+
+      stepContractHtml(p) +
+      stepEstimateHtml(p) +
+      stepCostHtml(p, c) +
+      stepChangesHtml(p) +
+      stepSettleHtml(p) +
 
       '<section class="sec"><div class="sec-head"><h3>청구 · 수금 이력</h3><span class="sum">청구 ' + compact(b) + ' · 수금 ' + compact(q) + ' · 미수 ' + compact(a) + '</span></div>' +
       '<div class="bills">' + bills + '</div>' +
@@ -2070,7 +2745,7 @@ button:focus-visible,.chip:focus-visible,.tab:focus-visible,.kind:focus-visible,
       '<section class="sec"><div class="sec-head"><h3>계약 · 하도급 설정</h3></div>' +
       '<div class="f2"><label class="f"><span>계약금액 (원)</span><input type="text" inputmode="numeric" id="d-contract" value="' + fmt(p.contract) + '"></label>' +
       '<label class="f"><span>하도급률 (%)</span><input type="text" inputmode="numeric" id="d-rate" value="' + fmt(subRate(p) * 100) + '"></label></div>' +
-      '<p class="hint" style="margin-top:-4px">변경 전 금액 ' + fmt(p.base) + '원 · 기준액 = 계약 × 하도급률</p></section>' +
+      '<p class="hint" style="margin-top:-4px">변경 전 금액 ' + fmt(p.base) + '원 · 위 ④에서 보험료·낙찰률을 넣으면 그 계산이 우선합니다.</p></section>' +
 
       '<section class="sec"><div class="sec-head"><h3>메모</h3><span class="sum">' + p.memo.length + '건</span></div>' + memos +
       '<label class="f" style="margin-top:9px"><textarea id="m-text" placeholder="현장 메모, 발주처 연락 내용…"></textarea></label>' +
@@ -2090,17 +2765,21 @@ button:focus-visible,.chip:focus-visible,.tab:focus-visible,.kind:focus-visible,
   function renderNew() {
     var opts = GROUPS.map(function (g) { return '<option value="' + esc(g) + '">' + esc(g) + '</option>'; }).join('');
     var sopts = STATUSES.map(function (s) { return '<option value="' + esc(s) + '"' + (s === '진행중' ? ' selected' : '') + '>' + esc(s) + '</option>'; }).join('');
+    var typopts = SUPPLY_TYPES.map(function (t) { return '<option value="' + t + '"' + (t === '관급' ? ' selected' : '') + '>' + t + '</option>'; }).join('');
     $('sheet-body').innerHTML =
       '<h2 class="d-name" id="sheet-title">새 공사 등록</h2>' +
-      '<p class="d-client">계약 단계에서 바로 넣어 두면 청구·일보·원가가 이어집니다.</p>' +
+      '<p class="d-client">① 구분(관급·사급)부터 넣고, 계약서 → 원가계산서 → 변경 → 정산 순으로 이어집니다.</p>' +
       '<label class="f"><span>공사명 *</span><input type="text" id="n-name" placeholder="예: 2027년 상반기 보도정비공사"></label>' +
       '<label class="f"><span>발주처 *</span><input type="text" id="n-client" placeholder="예: 서구청"></label>' +
-      '<div class="f2"><label class="f"><span>구분</span><select id="n-group">' + opts + '</select></label>' +
-      '<label class="f"><span>진행상태</span><select id="n-status">' + sopts + '</select></label></div>' +
-      '<div class="f2"><label class="f"><span>계약금액 (원, 부가세 포함) *</span><input type="text" inputmode="numeric" id="n-amount" placeholder="0"></label>' +
+      '<div class="f2"><label class="f"><span>구분</span><select id="n-supply">' + typopts + '</select></label>' +
+      '<label class="f"><span>회사 구분</span><select id="n-group">' + opts + '</select></label></div>' +
+      '<div class="f2"><label class="f"><span>진행상태</span><select id="n-status">' + sopts + '</select></label>' +
       '<label class="f"><span>하도급률 (%)</span><input type="text" inputmode="numeric" id="n-rate" value="95"></label></div>' +
-      '<div class="f2"><label class="f"><span>착공일 *</span><input type="date" id="n-start" value="' + todayISO() + '"></label>' +
-      '<label class="f"><span>준공일 *</span><input type="date" id="n-end" value="' + todayISO() + '"></label></div>' +
+      '<label class="f"><span>계약금액 (원, 부가세 포함) *</span><input type="text" inputmode="numeric" id="n-amount" placeholder="0"></label>' +
+      '<div class="f2"><label class="f"><span>계약일</span><input type="date" id="n-cdate" value="' + todayISO() + '"></label>' +
+      '<label class="f"><span>착공일 *</span><input type="date" id="n-start" value="' + todayISO() + '"></label></div>' +
+      '<div class="f2"><label class="f"><span>준공일 *</span><input type="date" id="n-end" value="' + todayISO() + '"></label>' +
+      '<label class="f"><span>협력사 (직영외)</span><input type="text" id="n-partner" placeholder="예: 신우토건"></label></div>' +
       '<label class="f"><span>메모</span><textarea id="n-memo" placeholder="계약 조건, 담당자 등"></textarea></label>' +
       '<div class="form-actions"><button class="btn btn-line" data-act="new-cancel">취소</button><button class="btn btn-solid" data-act="new-save">등록</button></div>';
   }
@@ -2116,10 +2795,13 @@ button:focus-visible,.chip:focus-visible,.tab:focus-visible,.kind:focus-visible,
     if (end < start) { toast('준공일이 착공일보다 빠릅니다'); return; }
     var id = 'NEW-' + String(Date.now()).slice(-6);
     var group = $('n-group').value;
+    var supply = $('n-supply') && $('n-supply').value === '사급' ? '사급' : '관급';
+    var partner = ($('n-partner') && $('n-partner').value.trim()) || group;
+    var cDate = ($('n-cdate') && $('n-cdate').value) || start;
     var p = normalizeProject({
-      id: id, group: group, seq: 0, name: name, client: client, partner: group, manager: '',
-      base: amount, change: 0, contract: amount, contractDate: start, start: start, end: end,
-      status: $('n-status').value, bills: [], docs: '',
+      id: id, group: group, seq: 0, name: name, client: client, partner: partner, manager: '',
+      base: amount, change: 0, contract: amount, contractDate: cDate, start: start, end: end,
+      status: $('n-status').value, bills: [], docs: '', supply: supply,
       memo: [{ d: todayISO(), t: $('n-memo').value.trim() }].filter(function (m) { return m.t; }),
       custom: true
     });
@@ -2150,7 +2832,8 @@ button:focus-visible,.chip:focus-visible,.tab:focus-visible,.kind:focus-visible,
       '<label class="f"><span>품목 / 내용</span><input id="e-item" value="' + esc(w.item) + '"></label></div>' +
       '<div class="f3"><label class="f"><span>수량</span><input id="e-qty" inputmode="numeric" value="' + (w.qty || '') + '"></label>' +
       '<label class="f"><span>단가</span><input id="e-price" inputmode="numeric" value="' + (w.price ? fmt(w.price) : '') + '"></label>' +
-      '<label class="f"><span>금액</span><input id="e-amt" inputmode="numeric" value="' + fmt(w.amt) + '"></label></div>' +
+      '<label class="f"><span>금액</span><input id="e-amt" inputmode="numeric" value="' + (w.amt ? fmt(w.amt) : '') + '"></label></div>' +
+      '<label class="pendck"><input type="checkbox" id="e-pend"' + (w.pend || !w.amt ? ' checked' : '') + '><span>금액 미정 · 사무실에서 입력</span></label>' +
       '<div class="f2"><label class="f"><span>금액 확정</span><select id="e-conf"><option' + (w.conf === '확정' ? ' selected' : '') + '>확정</option><option' + (w.conf !== '확정' ? ' selected' : '') + '>미확정</option></select></label>' +
       '<label class="f"><span>적용공사 태그</span><input id="e-tag" value="' + esc(w.tag) + '"></label></div>' +
       '<label class="f"><span>비고</span><input id="e-note" value="' + esc(w.note) + '"></label>' +
@@ -2159,12 +2842,13 @@ button:focus-visible,.chip:focus-visible,.tab:focus-visible,.kind:focus-visible,
   function saveWLEdit(id) {
     var w = WL.list.filter(function (x) { return x.id === id; })[0];
     if (!w) return;
+    var pend = !!($('e-pend') && $('e-pend').checked);
     var amt = Number(digits($('e-amt').value)) || Math.round((Number(digits($('e-qty').value)) || 0) * (Number(digits($('e-price').value)) || 0));
-    if (!amt) { toast('금액을 넣어 주세요'); return; }
+    if (!amt && !pend) { toast('금액을 넣거나 「금액 미정」을 체크해 주세요'); return; }
     w.pid = $('e-pid').value; w.date = $('e-date').value || w.date; w.kind = $('e-kind').value;
     w.vendor = $('e-vendor').value.trim(); w.item = $('e-item').value.trim();
-    w.qty = Number(digits($('e-qty').value)) || 1; w.price = Number(digits($('e-price').value)) || amt;
-    w.amt = amt; w.conf = $('e-conf').value; w.tag = $('e-tag').value.trim(); w.note = $('e-note').value.trim();
+    w.qty = Number(digits($('e-qty').value)) || 1; w.price = Number(digits($('e-price').value)) || (pend ? 0 : amt);
+    w.amt = pend ? 0 : amt; w.pend = pend ? 1 : 0; w.conf = $('e-conf').value; w.tag = $('e-tag').value.trim(); w.note = $('e-note').value.trim();
     saveWL(w);
     rebuild();
     back();
@@ -2262,12 +2946,68 @@ button:focus-visible,.chip:focus-visible,.tab:focus-visible,.kind:focus-visible,
       case 'new-project': openSheet('new'); break;
       case 'dday-all': state.ddayAll = !state.ddayAll; viewDash(); break;
       case 'group': state.group = el.getAttribute('data-g'); state.status = '전체'; state.q = ''; go('projects'); break;
-      case 'w-kind': state.wlKindForm = el.getAttribute('data-k');
-        $('w-kind').querySelectorAll('[data-k]').forEach(function (x) { x.setAttribute('aria-pressed', String(x.getAttribute('data-k') === state.wlKindForm)); });
+      case 'w-kind': setRowKind(state.wlActive, el.getAttribute('data-k')); break;
+      case 'w-conf':
+        state.wlConf = el.getAttribute('data-v') === '미확정' ? '미확정' : '확정';
+        refreshSaveMode();
         break;
-      case 'w-conf': state.wlConf = el.getAttribute('data-v');
-        el.parentNode.querySelectorAll('[data-v]').forEach(function (x) { x.setAttribute('aria-pressed', String(x.getAttribute('data-v') === state.wlConf)); });
+      case 'wl-row': setActiveRow(Number(el.getAttribute('data-i'))); break;
+      case 'wl-preset': addPresetRow(el.getAttribute('data-name') || '인력', Number(el.getAttribute('data-price')) || 0); break;
+      case 'wl-site': {
+        var sp = el.getAttribute('data-pid');
+        state.wlPid = sp;
+        var sel = $('w-pid'); if (sel) sel.value = sp;
+        try { sessionStorage.setItem('wl-last', sp); } catch (e) {}
+        var sbox = $('wl-sites');
+        if (sbox) sbox.querySelectorAll('[data-pid]').forEach(function (x) { x.setAttribute('aria-pressed', String(x.getAttribute('data-pid') === sp)); });
+        wlPreview();
         break;
+      }
+      case 'wl-step': {
+        var si = Number(el.getAttribute('data-i')) || 0;
+        var dl = Number(el.getAttribute('data-d')) || 0;
+        var qEl = rowEl(si, 'w-qty');
+        if (!qEl) break;
+        var cur = Number(digits(qEl.value)) || 0;
+        var nv = Math.max(0, cur + dl);
+        qEl.value = nv ? String(nv) : '';
+        calcRowAmt(si); updateDayTotal();
+        break;
+      }
+      case 'wl-copy-last': copyLastWorklog(); break;
+      case 'wl-item': {
+        var ai = state.wlActive;
+        readWlRows();
+        var arows = ensureWlItems();
+        var arow = arows[ai];
+        if (!arow) break;
+        var label = el.getAttribute('data-v') || '';
+        var apr = Number(el.getAttribute('data-price')) || 0;
+        arow.item = label;
+        if (apr) {
+          arow.qty = arow.qty || '1';
+          arow.price = fmt(apr);
+          arow.amt = fmt(apr * (Number(digits(arow.qty)) || 1));
+          arow.pend = false;
+        }
+        renderWlItems();
+        break;
+      }
+      case 'wl-vendor': {
+        var vi = Number(el.getAttribute('data-i')) || 0;
+        readWlRows();
+        var vrows = ensureWlItems();
+        var vr = vrows[vi];
+        if (!vr) break;
+        vr.vendor = el.getAttribute('data-v') || '';
+        renderWlItems();
+        setActiveRow(vi);
+        break;
+      }
+      case 'wl-add-row': addWlRow(); break;
+      case 'wl-del-row': delWlRow(Number(el.getAttribute('data-i'))); break;
+      case 'wl-bulk': bulkConfirm(el.getAttribute('data-pid'), el.getAttribute('data-date')); break;
+      case 'wl-bulk-all': bulkConfirm('', ''); break;
       case 'wl-save': saveWorklogForm(); break;
       case 'wl-more': state.wlLimit += 60; renderWLList(); break;
       case 'wl-open': openSheet('wl', id); break;
@@ -2380,6 +3120,94 @@ button:focus-visible,.chip:focus-visible,.tab:focus-visible,.kind:focus-visible,
         });
         break;
       }
+      case 'supply': {
+        if (!p) break;
+        p.supply = el.getAttribute('data-v') === '사급' ? '사급' : '관급';
+        saveProject(p); renderSheet(); render();
+        toast('공사 구분을 "' + p.supply + '"로 바꿨어요');
+        break;
+      }
+      case 'contract-apply': {
+        if (!p) break;
+        var cAmt = Number(digits($('cr-amount').value)) || 0;
+        var cDate = $('cr-date').value || '';
+        var cStart = $('cr-start').value || '';
+        var cEnd = $('cr-end').value || '';
+        if (!cAmt) { toast('계약 금액을 넣어 주세요'); $('cr-amount').focus(); break; }
+        if (cStart && cEnd && cEnd < cStart) { toast('준공일이 착공일보다 빠릅니다'); break; }
+        p.contract = cAmt;
+        if (cDate) p.contractDate = cDate;
+        if (cStart) p.start = cStart;
+        if (cEnd) p.end = cEnd;
+        saveProject(p); renderSheet(); render();
+        toast('계약서 내용을 반영했어요 · ' + fmt(cAmt) + '원');
+        break;
+      }
+      case 'cfile-del':
+      case 'efile-del': {
+        if (!p) break;
+        var fk = act === 'cfile-del' ? 'cfile' : 'efile';
+        confirmTap(el, fk + '-' + p.id, function () {
+          p[fk] = null;
+          saveProject(p); renderSheet();
+          toast('첨부 기록을 지웠어요');
+        });
+        break;
+      }
+      case 'chg-add': {
+        if (!p) break;
+        var chKind = $('ch-kind').value;
+        if (CHG_KINDS.indexOf(chKind) < 0) chKind = '금액변경';
+        var chRaw = $('ch-amt').value || '';
+        var chAmt = Number(digits(chRaw)) || 0;
+        if (/-/.test(chRaw)) chAmt = -chAmt;
+        var chDate = $('ch-date').value || todayISO();
+        var chEnd = $('ch-end').value || '';
+        var chWhy = $('ch-why').value.trim();
+        var useAmt = (chKind === '금액변경' || chKind === '둘다') && chAmt;
+        var useEnd = (chKind === '공기연장' || chKind === '둘다') && chEnd;
+        if (!useAmt && !useEnd) { toast('변경 금액이나 변경 준공일을 넣어 주세요'); break; }
+        var prevEnd = p.end;
+        p.changes.push(normChange({
+          d: chDate, kind: chKind, amt: useAmt ? chAmt : 0, end: useEnd ? chEnd : '',
+          prevEnd: useEnd ? prevEnd : '', why: chWhy
+        }));
+        if (useAmt) { p.contract += chAmt; p.change = (Number(p.change) || 0) + chAmt; }
+        if (useEnd) p.end = chEnd;
+        saveProject(p); renderSheet(); render();
+        toast('변경계약 이력을 넣었어요 · 총공사비 ' + fmt(p.contract) + '원');
+        break;
+      }
+      case 'chg-del': {
+        if (!p) break;
+        var ci = Number(el.getAttribute('data-i'));
+        var ch = p.changes[ci];
+        if (!ch) break;
+        confirmTap(el, 'chgdel-' + p.id + '-' + ci, function () {
+          if (ch.kind === '금액변경' || ch.kind === '둘다') { p.contract -= ch.amt; p.change = (Number(p.change) || 0) - ch.amt; }
+          if ((ch.kind === '공기연장' || ch.kind === '둘다') && ch.prevEnd) p.end = ch.prevEnd;
+          p.changes.splice(ci, 1);
+          saveProject(p); renderSheet(); render();
+          toast('변경 이력을 지웠어요');
+        });
+        break;
+      }
+      case 'claim-apply': {
+        if (!p) break;
+        if (!p.settle) { toast('⑥에서 실제 정산 보험료를 먼저 넣어 주세요'); break; }
+        var fin = finalClaimOf(p);
+        var left = fin - billed(p);
+        if (left <= 0) { toast('이미 청구한 금액이 최종 확정액 ' + fmt(fin) + '원을 넘습니다'); break; }
+        confirmTap(el, 'claim-' + p.id, function () {
+          p.bills.push({ date: p.settle.date || todayISO(), amount: left, paidDate: '', paid: 0, note: '보험료 정산 반영 최종 대금청구' });
+          var moved = false;
+          if (p.status === '대금청구예정' || p.status === '진행중') { p.status = '청구완료'; moved = true; }
+          p.settle.applied = { date: todayISO(), amount: left };
+          saveProject(p); renderSheet(); render();
+          toast('최종 대금청구 ' + fmt(left) + '원을 청구 이력에 넣었어요' + (moved ? ' · 상태 청구완료' : ''));
+        });
+        break;
+      }
       case 'status': {
         if (!p) break;
         p.status = el.getAttribute('data-s');
@@ -2444,8 +3272,7 @@ button:focus-visible,.chip:focus-visible,.tab:focus-visible,.kind:focus-visible,
         });
         break;
       }
-      case 'dl-wl': state.wlPidF = state.sheet.id; go('worklog'); break;
-      case 'go-wl-here': {
+      case 'dl-wl': state.wlPidF = state.sheet.id; go('worklog'); break;      case 'go-wl-here': {
         var pid = state.sheet.id;
         state.wlPid = pid; state.wlPidF = pid;
         go('worklog');
@@ -2504,19 +3331,44 @@ button:focus-visible,.chip:focus-visible,.tab:focus-visible,.kind:focus-visible,
     $('sheet-body').addEventListener('change', function (e) {
       var p = state.sheet && state.sheet.kind === 'detail' ? P.byId[state.sheet.id] : null;
       if (!p) return;
-      if (e.target.id === 'd-contract') {
+      var tid = e.target.id || '';
+      if (tid === 'd-contract') {
         p.contract = Number(digits(e.target.value)) || 0;
         saveProject(p); renderSheet(); render();
         toast('계약금액을 저장했어요');
-      } else if (e.target.id === 'd-rate') {
+      } else if (tid === 'd-rate') {
         var r = Number(digits(e.target.value));
         if (isNaN(r)) return;
         PRATE[p.id] = r / 100;
         put('sub:' + p.id, { id: p.id, rate: r / 100 });
         stampSaved(); renderSheet(); render();
         toast('하도급률을 ' + r + '%로 저장했어요');
-      } else if (e.target.id === 'd-docs') {
+      } else if (tid === 'd-docs') {
         p.docs = e.target.value; saveProject(p);
+      } else if (tid === 'bid-rate') {
+        var br = Number(digits(e.target.value));
+        p.bidRate = isNaN(br) || br <= 0 ? null : br;
+        saveProject(p); updateCostView(p); render();
+        toast(p.bidRate === null ? '낙찰률을 비워 하도급률로 계산합니다' : '낙찰률 ' + rateTxt(p.bidRate / 100) + ' 적용');
+      } else if (/^is-/.test(tid)) {
+        costFieldChange(p, 'ins', tid, e.target.value);
+        saveProject(p); updateCostView(p); render();
+      } else if (/^sf-/.test(tid)) {
+        costFieldChange(p, 'settle', tid, e.target.value);
+        saveProject(p); updateCostView(p);
+      } else if (tid === 'r-enote') {
+        p.efile = p.efile || { name: '메모만 등록', date: todayISO() };
+        p.efile.note = e.target.value;
+        saveProject(p);
+        toast('내역서 메모를 저장했어요');
+      } else if (tid === 'r-cfile' || tid === 'r-efile') {
+        var f = e.target.files && e.target.files[0];
+        if (!f) return;
+        var rec = { name: f.name || '파일', date: todayISO(), size: f.size || 0 };
+        if (tid === 'r-cfile') p.cfile = rec; else p.efile = rec;
+        saveProject(p); renderSheet(); render();
+        toast((tid === 'r-cfile' ? '계약서' : '원가계산서') + ' 파일명을 등록했어요');
+        e.target.value = '';
       }
     });
     $('sheet-body').addEventListener('input', function (e) {
