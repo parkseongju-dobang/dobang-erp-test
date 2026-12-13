@@ -1233,7 +1233,7 @@ table.tbl thead th{border-bottom:1px solid var(--line);box-shadow:0 1px 0 var(--
   var state = {
     view: 'dash', group: '전체', status: '전체', q: '', sort: 'urgent', ddayAll: false,
     wlPidF: '', wlMonth: '', wlKindF: '전체', wlUnconf: false, wlLimit: 60,
-    wlKindForm: '인건비', wlConf: '확정', wlPid: '', wlDate: '', wlItems: null, wlDraft: null, wlEdit: null,
+    wlKindForm: '자재', wlConf: '확정', wlPid: '', wlDate: '', wlItems: null, wlDraft: null, wlEdit: null,
     wlKind: null, wlView: 'order', crewGroup: null, wlPend: false,
     billForm: false, prEdit: null,
     siteMode: '전체', siteSort: 'rate',
@@ -1418,7 +1418,7 @@ table.tbl thead th{border-bottom:1px solid var(--line);box-shadow:0 1px 0 var(--
     rebuild();
   }
   function normalizePrice(p) {
-    return { id: p.id, name: p.name || '', spec: p.spec || '', price: Number(p.price) || 0, kind: p.kind || '자재비' };
+    return { id: p.id, name: p.name || '', spec: p.spec || '', price: Number(p.price) || 0, kind: kind7(p.kind || '자재비', '', p.name) };
   }
 
   /* ================= compute ================= */
@@ -2188,7 +2188,8 @@ table.tbl thead th{border-bottom:1px solid var(--line);box-shadow:0 1px 0 var(--
   }
   function pickKind(k) {
     if (KINDS.indexOf(k) < 0) return;
-    state.wlKind = (state.wlKind === k && state.wlEdit == null) ? k : k;
+    if (state.wlKind === k && state.wlEdit == null) { renderWlQuick(); return; }
+    state.wlKind = k;
     state.wlEdit = null;
     state.crewGroup = null;
     state.wlDraft = wlDraftModel(k);
@@ -2220,8 +2221,11 @@ table.tbl thead th{border-bottom:1px solid var(--line);box-shadow:0 1px 0 var(--
   }
   function applyItemChip(label, price) {
     var dr = readDraft(); if (!dr) return;
+    /* 인력 칸에서 사람을 먼저 골랐으면 그 사람 일당을 그대로 둔다 */
+    var pickName = dr.kind === '직영 인력' ? String(dr.item || '').trim() : String(dr.vendor || '').trim();
+    var hold = CREW_KINDS.indexOf(dr.kind) >= 0 && crewOf(dr.kind).some(function (c) { return c.name === pickName; });
     dr.item = String(label || '');
-    if (price) {
+    if (price && !hold) {
       dr.qty = Number(digits(dr.qty)) ? dr.qty : '1';
       dr.price = fmt(price);
       dr.amt = fmt(price * (Number(digits(dr.qty)) || 1));
@@ -3633,7 +3637,7 @@ table.tbl thead th{border-bottom:1px solid var(--line);box-shadow:0 1px 0 var(--
       case 'pr-add': {
         var nm = $('pr-name').value.trim(), sp = $('pr-spec').value.trim(), pr = Number(digits($('pr-price').value)) || 0;
         if (!nm) { toast('품명을 입력해 주세요'); break; }
-        var kind = /미니|굴삭|덤프|롤러|지게차|파쇄|청소차|휘니|마카덤|운반|중기|트럭/.test(nm) ? '장비비' : '자재비';
+        var kind = /미니|굴삭|덤프|롤러|지게차|파쇄|청소차|휘니|마카덤|운반|중기|트럭/.test(nm) ? '장비' : '자재';
         if (state.prEdit) {
           var px = PRICE.filter(function (x) { return x.id === state.prEdit; })[0];
           if (px) {
