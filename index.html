@@ -363,6 +363,8 @@ h1,h2,h3{margin:0;line-height:1.3;letter-spacing:-.02em}
 .t-collect{background:var(--violetS);color:var(--violet)}
 .t-done{background:var(--paper3);color:var(--muted)}
 .t-stop{background:var(--roseS);color:var(--rose)}
+.rows-head.two{grid-template-columns:minmax(0,1fr) auto}
+.rows-head.two span:nth-child(2){text-align:right}
 .rows-head{
   display:grid;grid-template-columns:minmax(0,1fr) 150px 106px;gap:8px;
   padding:9px 16px 9px 14px;font-size:10px;letter-spacing:.06em;color:var(--faint);
@@ -795,6 +797,10 @@ button:focus-visible,.chip:focus-visible,.tab:focus-visible,.kind:focus-visible,
 .glegend .gd{width:3px;height:11px;border-radius:2px;display:inline-block}
 .glegend em{font-style:normal;font-size:9.5px;color:var(--faint);margin-left:auto}
 .gd.navy{background:var(--navy)} .gd.teal{background:var(--emerald)} .gd.violet{background:var(--violet)} .gd.amber{background:var(--amber)}
+.row-vat{display:block;margin-top:2px;font-family:var(--mono);font-size:9px;color:var(--faint);letter-spacing:-.02em;white-space:nowrap}
+.vatline{display:flex;gap:12px;flex-wrap:wrap;margin:-2px 0 12px;padding:8px 12px;background:var(--paper2);border:1px solid var(--line2);border-radius:10px;font-size:10px;color:var(--muted)}
+.vatline span{display:inline-flex;align-items:baseline;gap:5px;white-space:nowrap}
+.vatline b{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--ink2);letter-spacing:-.03em}
 .rows .row:nth-child(even){background:rgba(11,65,110,.022)}
 table.tbl tbody tr:nth-child(even) td{background:rgba(11,65,110,.022)}
 table.tbl thead th{border-bottom:1px solid var(--line);box-shadow:0 1px 0 var(--navy) inset}
@@ -846,10 +852,11 @@ table.tbl thead th{border-bottom:1px solid var(--line);box-shadow:0 1px 0 var(--
   .card{margin-top:16px}
   .card-h{padding:14px 18px 12px}
   .card-b{padding:18px}
-  .row{padding:12px 18px 12px 16px;grid-template-columns:minmax(0,1fr) 150px 106px}
-  .row-right{display:contents}
-  .row-amt{align-self:center;text-align:right;font-size:13.5px}
-  .row-tag{align-self:center;justify-self:end;margin-top:0}
+  .row{padding:12px 18px 12px 16px;grid-template-columns:minmax(0,1fr) 210px}
+  .row-right{display:flex;flex-direction:column;align-items:flex-end;gap:1px}
+  .row-amt{text-align:right;font-size:13.5px}
+  .row-tag{margin-top:3px}
+  .rows-head.two{padding-right:18px}
   .rows-head{padding-left:16px;padding-right:18px}
   .quick{max-width:none}
   .quick .btn{flex:0 1 auto;padding-left:22px;padding-right:22px}
@@ -1153,6 +1160,7 @@ table.tbl thead th{border-bottom:1px solid var(--line);box-shadow:0 1px 0 var(--
     out.waste = WASTE_TYPES.indexOf(p.waste) >= 0 ? p.waste : '해당없음';
     out.startOk = !!p.startOk;
     out.startDate = p.startDate || '';
+    out.shortJob = !!p.shortJob;
     return out;
   }
   function normChange(c) {
@@ -1206,6 +1214,7 @@ table.tbl thead th{border-bottom:1px solid var(--line);box-shadow:0 1px 0 var(--
       if (WASTE_TYPES.indexOf(patch.waste) >= 0) p.waste = patch.waste;
       if (typeof patch.startOk === 'boolean') p.startOk = patch.startOk;
       if (typeof patch.startDate === 'string') p.startDate = patch.startDate;
+      if (typeof patch.shortJob === 'boolean') p.shortJob = patch.shortJob;
     });
     return list;
   }
@@ -1216,7 +1225,7 @@ table.tbl thead th{border-bottom:1px solid var(--line);box-shadow:0 1px 0 var(--
       cfile: p.cfile, efile: p.efile,
       ins: p.ins, insDirect: p.insDirect, bidRate: p.bidRate, changes: p.changes, settle: p.settle,
       subType: p.subType, subPartner: p.subPartner, agent: p.agent, fees: p.fees, waste: p.waste,
-      startOk: p.startOk, startDate: p.startDate
+      startOk: p.startOk, startDate: p.startDate, shortJob: p.shortJob
     };
     if (put('p:' + p.id, payload)) stampSaved();
   }
@@ -1328,7 +1337,8 @@ table.tbl thead th{border-bottom:1px solid var(--line);box-shadow:0 1px 0 var(--
     return p0Of(p) > 0 || (typeof p.bidRate === 'number');
   }
   function bidRateOf(p) {
-    return typeof p.bidRate === 'number' ? p.bidRate / 100 : subRate(p);
+    if (typeof p.bidRate === 'number') return p.bidRate / 100;
+    return shortJobOf(p) ? 1 : subRate(p);
   }
   function feeSumOf(obj) {
     var s = 0;
@@ -1346,16 +1356,21 @@ table.tbl thead th{border-bottom:1px solid var(--line);box-shadow:0 1px 0 var(--
   }
   function subTypeOf(p) { return p.subType === '직영' ? '직영' : '하도급'; }
   /* 공사실행금액(공급가 기준) = 총공사비 − 보험료 합계 − 법정 관리비 합계 */
-  function supplyOf(p) { return Math.max(p.contract - p0Of(p) - feeSum(p), 0); }
-  /* 적용 기준금액: 보험료·낙찰률을 넣었으면 (총공사비 − 보험료) × 낙찰률, 아니면 기존 계약 × 하도급률 */
-  function stdOf(p) {
-    return hasCost(p) ? Math.round(supplyOf(p) * bidRateOf(p)) : Math.round(p.contract * subRate(p));
+  function shortJobOf(p) { return !!p.shortJob; }
+  /* 총액(부가세 포함) → 공급가 (÷1.1) */
+  function vatBase(p) { return Math.round((Number(p.contract) || 0) / 1.1); }
+  /* 공사실행금액(공급가 기준) = 공급가 − 보험료 − 법정관리비 (단기·무계약은 공급가 그대로) */
+  function supplyOf(p) {
+    if (shortJobOf(p)) return Math.max(vatBase(p), 0);
+    return Math.max(vatBase(p) - p0Of(p) - feeSum(p), 0);
   }
-  /* 최종 대금청구 확정액 = 적용 기준금액 + (실제 정산 보험료 − 당초 보험료) */
+  /* 적용 기준금액 = 공사실행금액(공급가) × 낙찰률 */
+  function stdOf(p) { return Math.round(supplyOf(p) * bidRateOf(p)); }
+  /* 최종 대금청구 확정액(총액) = 적용 기준금액 × 1.1 + 보험료·관리비 정산 차액 */
   function finalClaimOf(p) {
     var p0 = p0Of(p), p1 = settleInsOf(p);
     var f0 = feeSum(p), f1 = settleFeeOf(p);
-    return stdOf(p) + ((p1 === null ? p0 : p1) - p0) + ((f1 === null ? f0 : f1) - f0);
+    return Math.round(stdOf(p) * 1.1) + ((p1 === null ? p0 : p1) - p0) + ((f1 === null ? f0 : f1) - f0);
   }
   function confOf(pid) {
     var a = WL.byPid[pid], s = 0;
@@ -1732,7 +1747,7 @@ table.tbl thead th{border-bottom:1px solid var(--line);box-shadow:0 1px 0 var(--
     var wlN = (WL.byPid[p.id] || []).length;
     var st = p.settle;
     var settled = !!(st && (settleInsOf(p) !== null || st.applied));
-    var done = [true, !!p.startOk, wlN > 0, (p.changes || []).length > 0, settled];
+    var done = [true, !!p.startOk || shortJobOf(p), wlN > 0, (p.changes || []).length > 0, settled];
     var cur = 1;
     done.forEach(function (d, i) { if (d) cur = i + 1; });
     return { done: done, cur: cur };
@@ -1775,11 +1790,14 @@ table.tbl thead th{border-bottom:1px solid var(--line);box-shadow:0 1px 0 var(--
       '<span class="row-main">' +
       '<span class="row-name"><span class="code">' + esc(p.id) + '</span>' +
       '<span class="tagtype' + (p.supply === '사급' ? ' sagup' : '') + '">' + esc(p.supply) + '</span>' +
+      (p.shortJob ? '<span class="tagtype short">단기</span>' : '') +
       '<b class="rn">' + esc(p.name) + '</b></span>' +
       '<span class="row-sub">' + esc(sub) + '</span>' +
       stepBarHtml(p) +
       '</span>' +
-      '<span class="row-right"><span class="row-amt">' + fmt(p.contract) + '</span>' + rowTag(p) + '</span></button>';
+      '<span class="row-right"><span class="row-amt">' + fmt(p.contract) + '</span>' +
+      '<span class="row-vat">공급 ' + fmt(vatBase(p)) + ' · 부가세 ' + fmt(p.contract - vatBase(p)) + '</span>' +
+      rowTag(p) + '</span></button>';
   }
   function viewProjects() {
     var html = '<div class="srch"><span>' + ico('search') + '</span>' +
@@ -1791,7 +1809,7 @@ table.tbl thead th{border-bottom:1px solid var(--line);box-shadow:0 1px 0 var(--
     html += '<div class="glegend">' + GROUPS.map(function (g) {
       return '<span><i class="gd ' + gkey(g) + '"></i>' + esc(GL[g]) + ' ' + esc(g) + '</span>';
     }).join('') + '<em>좌측 색 = 회사 구분 · 아래 5칸 = 등록→착공세팅→투입→변경→정산</em></div>';
-    html += '<section class="card" style="margin-top:6px"><div class="rows-head"><span>현장 / 공사코드</span><span>계약금액</span><span>상태</span></div><div class="rows" id="prows"></div></section>';
+    html += '<section class="card" style="margin-top:6px"><div class="rows-head two"><span>현장 / 공사코드</span><span>계약금액 (총액) · 공급가 · 상태</span></div><div class="rows" id="prows"></div></section>';
     $('view').innerHTML = html;
     $('psort').value = state.sort;
     renderChips();
@@ -1964,8 +1982,8 @@ table.tbl thead th{border-bottom:1px solid var(--line);box-shadow:0 1px 0 var(--
       '</div>' +
       '<label class="f"><span>품목 / 내용</span><input id="' + fid('w-item', i) + '" list="dl-item" value="' + esc(it.item) + '" placeholder="예: 미니굴삭기 03W, 아스콘 표층" autocomplete="off"></label>' +
       '<div class="f3"><label class="f"><span>수량</span><div class="step"><button class="stepb" data-act="wl-step" data-i="' + i + '" data-d="-1" aria-label="수량 줄이기">−</button><input id="' + fid('w-qty', i) + '" inputmode="numeric" value="' + esc(it.qty) + '" placeholder="1"><button class="stepb" data-act="wl-step" data-i="' + i + '" data-d="1" aria-label="수량 늘리기">+</button></div></label>' +
-      '<label class="f"><span>단가</span><input id="' + fid('w-price', i) + '" inputmode="numeric" value="' + esc(it.price) + '" placeholder="0"></label>' +
-      '<label class="f"><span>금액</span><input id="' + fid('w-amt', i) + '" inputmode="numeric" value="' + esc(it.pend ? '' : it.amt) + '" placeholder="0"' + (it.pend ? ' disabled' : '') + '></label></div>' +
+      '<label class="f"><span>단가 (공급가)</span><input id="' + fid('w-price', i) + '" inputmode="numeric" value="' + esc(it.price) + '" placeholder="0"></label>' +
+      '<label class="f"><span>금액 (공급가)</span><input id="' + fid('w-amt', i) + '" inputmode="numeric" value="' + esc(it.pend ? '' : it.amt) + '" placeholder="0"' + (it.pend ? ' disabled' : '') + '></label></div>' +
       '<label class="pendck"><input type="checkbox" id="' + fid('w-pend', i) + '"' + (it.pend ? ' checked' : '') + '><span>금액 미정 · 사무실에서 입력</span></label>' +
       '<div class="fld-lab sub">④ 거래처 <em>마지막에 고르기</em></div>' +
       '<div class="chips vchips">' + ['직영'].concat(vs).map(function (v) {
@@ -2017,7 +2035,7 @@ table.tbl thead th{border-bottom:1px solid var(--line);box-shadow:0 1px 0 var(--
     rows.forEach(function (it, i) { var a = rowAmtOf(i); sum += a; if (a) n++; });
     var el = $('w-day');
     if (el) {
-      el.innerHTML = '<span>하루치 누계 <b id="w-day-sum">' + fmt(sum) + '</b>원</span>' +
+      el.innerHTML = '<span>하루치 누계 <b id="w-day-sum">' + fmt(sum) + '</b>원 <em class="wday-vat">(공급가)</em></span>' +
         '<span class="wday-n">품목 ' + n + '건 · ' + (state.wlConf === '확정' ? '확정 저장' : '미확정 저장(오전 예정)') + '</span>';
     }
   }
@@ -2105,6 +2123,7 @@ table.tbl thead th{border-bottom:1px solid var(--line);box-shadow:0 1px 0 var(--
       '<button class="kind k-conf" data-act="w-conf" data-v="확정" aria-pressed="' + (state.wlConf === '확정') + '">오후 마감 · 확정</button></div>';
     html += '<div class="preview" id="w-preview">현장을 고르면 이 공사의 확정 투입액과 잔액이 바로 나옵니다.</div>';
     html += '<button class="btn btn-amber btn-block" id="wl-save-btn" data-act="wl-save">' + saveModeLabel() + '</button>';
+    html += '<p class="hint" style="margin:8px 0 0">일보 금액은 <b>공급가(부가세 제외)</b>로 적습니다. 이 금액을 공사실행금액(공급가)에서 그대로 빼서 투입률을 계산합니다.</p>';
     html += '</div></section>';
 
     var months = {};
@@ -2342,7 +2361,7 @@ table.tbl thead th{border-bottom:1px solid var(--line);box-shadow:0 1px 0 var(--
       '<option value="contract">계약 큰 순</option><option value="name">이름 순</option></select></div></div>';
 
     html += '<section class="card" style="margin-top:4px"><div class="card-h"><h2>현장별 투입·원가</h2><span class="r">확정 일보 기준</span></div><div id="s-body"></div></section>';
-    html += '<p class="hint" style="padding:10px var(--pad) 0">기준액 = 계약금액 × 하도급률(도방 직영 100%, 협력사 95%). 원가율 = 확정 투입액 ÷ 기준액. 미확정 일보는 합계에서 빼고 따로 셉니다.</p>';
+    html += '<p class="hint" style="padding:10px var(--pad) 0">적용액 = 공급가(총액 ÷ 1.1) − 보험료·법정관리비 × 낙찰률(도방 직영 100%, 협력사 95%). 투입은 공급가 기준이며, 미확정 일보는 합계에서 빼고 따로 셉니다.</p>';
     $('view').innerHTML = html;
     $('s-sort').value = state.siteSort;
     $('s-sort').addEventListener('change', function (e) { state.siteSort = e.target.value; renderSites(); });
@@ -2376,7 +2395,7 @@ table.tbl thead th{border-bottom:1px solid var(--line);box-shadow:0 1px 0 var(--
     var desk = window.innerWidth >= 760;
     var body = '';
     if (desk) {
-      body = '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>현장</th><th>계약</th><th>적용액</th><th>확정투입</th><th>원가율</th><th>예상차액</th><th>일보</th></tr></thead><tbody>';
+      body = '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>현장</th><th>계약</th><th>적용액(공급가)</th><th>확정투입(공급가)</th><th>투입률</th><th>예상차액</th><th>일보</th></tr></thead><tbody>';
       rows.forEach(function (r) {
         body += '<tr data-pid="' + esc(r.p.id) + '"><td>' + esc(r.p.name) + '</td><td>' + fmt(r.p.contract) + '</td><td>' + fmt(r.std) + '</td><td>' + (r.conf ? fmt(r.conf) : '—') + '</td><td>' + (r.conf ? ratePill(r.rate) : '—') + '</td><td>' + (r.conf ? fmt(r.diff) : '—') + '</td><td>' + r.n + '</td></tr>';
       });
@@ -2692,6 +2711,7 @@ table.tbl thead th{border-bottom:1px solid var(--line);box-shadow:0 1px 0 var(--
       '<div class="supply-row" role="group" aria-label="공사 구분"><span class="seglab">구분</span>' + SUPPLY_TYPES.map(function (t) {
         return '<button class="status-btn" data-act="supply" data-v="' + t + '" aria-pressed="' + (p.supply === t) + '">' + t + '</button>';
       }).join('') + '<span class="supply-hint">' + (p.supply === '관급' ? '발주처 관급 계약' : '사급 계약') + '</span></div>' +
+      '<label class="pendck" style="margin:-6px 0 12px"><input type="checkbox" id="d-short"' + (shortJobOf(p) ? ' checked' : '') + '><span>단기·무계약 (계약서·원가계산서 생략)</span></label>' +
       '<div class="f2"><label class="f"><span>계약 금액 (원)</span><input id="cr-amount" inputmode="numeric" value="' + fmt(p.contract) + '"></label>' +
       '<label class="f"><span>계약일</span><input type="date" id="cr-date" value="' + esc(p.contractDate || '') + '"></label>' +
       '<label class="f"><span>착공일</span><input type="date" id="cr-start" value="' + esc(p.start || '') + '"></label>' +
@@ -2717,6 +2737,7 @@ table.tbl thead th{border-bottom:1px solid var(--line);box-shadow:0 1px 0 var(--
     var p0 = p0Of(p), f0 = feeSum(p), run = supplyOf(p), br = bidRateOf(p), std = stdOf(p);
     return '<div class="calc">' +
       '<div class="cl"><span>총공사비 (부가세 포함)</span><b id="cv-total">' + fmt(p.contract) + '</b></div>' +
+      '<div class="cl"><span>공급가 (총액 ÷ 1.1)</span><b id="cv-vat">' + fmt(vatBase(p)) + '</b></div>' +
       insFieldsHtml('is', p.ins) +
       '<div class="cl"><span>공제 보험료 합계</span><b id="cv-ins">' + fmt(p0) + '</b></div>' +
       '<div class="cl"><span>보험료 합계 직접 입력 <em class="mini">비우면 세부 합계</em></span><input id="is-direct" inputmode="numeric" value="' + (p.insDirect ? fmt(p.insDirect) : '') + '" placeholder="0"></div>' +
@@ -2724,9 +2745,24 @@ table.tbl thead th{border-bottom:1px solid var(--line);box-shadow:0 1px 0 var(--
       '<div class="cl"><span>법정 관리비 합계</span><b id="cv-fees">' + fmt(f0) + '</b></div>' +
       '<div class="cl strong"><span>공사실행금액 (공급가 기준)</span><b id="cv-base">' + fmt(run) + '</b></div>' +
       '<div class="cl"><span>낙찰률 / 하도급 적용률 (%)</span><input id="bid-rate" inputmode="numeric" value="' + (p.bidRate === null ? fmt(Math.round(subRate(p) * 1000) / 10) : fmt(Math.round(p.bidRate * 10) / 10)) + '"></div>' +
-      '<div class="cl strong"><span>적용 기준금액</span><b id="cv-std">' + fmt(std) + '</b></div>' +
+      '<div class="cl strong"><span>적용 기준금액 (공급가 기준)</span><b id="cv-std">' + fmt(std) + '</b></div>' +
       '</div>' +
-      '<p class="hint" style="margin:6px 0 0">보험료·관리비를 뺀 공사실행금액에 낙찰률을 곱해 적용 기준액을 잡습니다. 이 금액이 ③ 투입률·잔액과 현장 집계에 그대로 쓰입니다.</p>';
+      '<p class="hint" style="margin:6px 0 0">총액은 그대로 보여 주고, 계산은 공급가(총액 ÷ 1.1)에서 보험료·관리비를 뺀 뒤 낙찰률을 곱해 잡습니다. 투입금액도 공급가 기준으로 봅니다.</p>';
+  }
+  /* ② 단기·무계약 — 총액만으로 실행금액 */
+  function shortSecHtml(p, c) {
+    var std = stdOf(p), run = supplyOf(p), rate = std ? c / std : 0;
+    return '<section class="sec" id="step-setup"><div class="sec-head"><h3>② 단기·무계약 — 총액 등록</h3><span class="sum">계약서·원가계산서 생략</span></div>' +
+      '<p class="hint" style="margin:0 0 8px">총액만 넣으면 <b>공급가(총액 ÷ 1.1)</b>를 그대로 <b>공사실행금액</b>으로 잡고, 바로 투입일보·투입률·청구로 넘어갑니다.</p>' +
+      '<div class="calc">' +
+      '<div class="cl"><span>총액 (부가세 포함)</span><b id="cv-total">' + fmt(p.contract) + '</b></div>' +
+      '<div class="cl"><span>공급가 (총액 ÷ 1.1)</span><b id="cv-vat">' + fmt(vatBase(p)) + '</b></div>' +
+      '<div class="cl strong"><span>공사실행금액 (공급가 기준)</span><b id="cv-base">' + fmt(run) + '</b></div>' +
+      '<div class="cl"><span>낙찰률 / 하도급 적용률 (%)</span><input id="bid-rate" inputmode="numeric" value="' + fmt(Math.round(bidRateOf(p) * 1000) / 10) + '"></div>' +
+      '<div class="cl strong"><span>적용 기준금액 (공급가 기준)</span><b id="cv-std">' + fmt(std) + '</b></div>' +
+      '</div>' +
+      '<div class="prog" style="margin:10px 0 0"><i id="cv-prog" style="width:' + Math.min(100, Math.round(rate * 100)) + '%"></i></div>' +
+      '<p class="hint" style="margin:8px 0 0">보험료·법정관리비를 넣지 않아도 됩니다. 필요해지면 ①에서 「단기·무계약」을 풀고 ② 정식 착공세팅으로 바꿀 수 있어요.</p></section>';
   }
   /* ② 착공세팅 + 착공서류 + 원가계산서 → 공사실행금액 */
   function estimateSecHtml(p, c) {
@@ -2773,9 +2809,9 @@ table.tbl thead th{border-bottom:1px solid var(--line);box-shadow:0 1px 0 var(--
     return '<section class="sec"><div class="sec-head"><h3>③ 투입일보 · 현장 집계</h3><span class="sum">' + wl.length + '건 · 확정 ' + compact(c) + '</span></div>' +
       (p.startOk ? '' : '<p class="hint" style="margin:0 0 8px">② 착공세팅을 확정하면 이 기준액이 확정됩니다.</p>') +
       '<div class="calc">' +
-      '<div class="cl"><span>적용 기준금액</span><b id="iv-std">' + fmt(std) + '</b></div>' +
-      '<div class="cl"><span>확정 투입</span><b id="iv-conf">' + fmt(c) + '</b></div>' +
-      '<div class="cl strong"><span>잔액 (적용 기준 − 확정 투입)</span><b id="iv-bal">' + fmt(bal) + '</b></div>' +
+      '<div class="cl"><span>적용 기준금액 (공급가)</span><b id="iv-std">' + fmt(std) + '</b></div>' +
+      '<div class="cl"><span>확정 투입 (공급가)</span><b id="iv-conf">' + fmt(c) + '</b></div>' +
+      '<div class="cl strong"><span>잔액 (공급가 기준)</span><b id="iv-bal">' + fmt(bal) + '</b></div>' +
       '<div class="cl"><span>투입률</span><b id="iv-rate">' + rateTxt(rate) + '</b></div>' +
       '</div>' +
       '<div class="prog" style="margin:8px 0 10px"><i id="iv-prog" style="width:' + Math.min(100, Math.round(rate * 100)) + '%"></i></div>' +
@@ -2809,7 +2845,7 @@ table.tbl thead th{border-bottom:1px solid var(--line);box-shadow:0 1px 0 var(--
     var st = p.settle;
     var p1 = settleInsOf(p), f1 = settleFeeOf(p);
     var di = (p1 === null ? 0 : p1 - p0), df = (f1 === null ? 0 : f1 - f0);
-    var diff = di + df, fin = std + diff, left = fin - bills;
+    var diff = di + df, fin = Math.round(std * 1.1) + diff, left = fin - bills;
     return '<div class="calc">' +
       '<div class="cl"><span>당초 보험료 (계약 시 공제)</span><b>' + fmt(p0) + '</b></div>' +
       '<div class="cl"><span>당초 법정관리비</span><b>' + fmt(f0) + '</b></div>' +
@@ -2823,8 +2859,9 @@ table.tbl thead th{border-bottom:1px solid var(--line);box-shadow:0 1px 0 var(--
       '<div class="cl"><span>보험료 정산 차액</span><b id="sv-diff-ins" class="' + (di > 0 ? 'plus' : (di < 0 ? 'neg' : '')) + '">' + (di > 0 ? '+' : '') + fmt(di) + '</b></div>' +
       '<div class="cl"><span>관리비 정산 차액</span><b id="sv-diff-fees" class="' + (df > 0 ? 'plus' : (df < 0 ? 'neg' : '')) + '">' + (df > 0 ? '+' : '') + fmt(df) + '</b></div>' +
       '<div class="cl"><span>정산 차액 합계 (감액·증액)</span><b id="sv-diff" class="' + (diff > 0 ? 'plus' : (diff < 0 ? 'neg' : '')) + '">' + (diff > 0 ? '+' : '') + fmt(diff) + '</b></div>' +
-      '<div class="cl"><span>적용 기준금액</span><b id="sv-std">' + fmt(std) + '</b></div>' +
-      '<div class="cl strong"><span>최종 대금청구 확정액</span><b id="sv-final">' + fmt(fin) + '</b></div>' +
+      '<div class="cl"><span>적용 기준금액 (공급가 기준)</span><b id="sv-std">' + fmt(std) + '</b></div>' +
+      '<div class="cl"><span>적용 기준금액의 총액 (×1.1)</span><b id="sv-gross">' + fmt(Math.round(std * 1.1)) + '</b></div>' +
+      '<div class="cl strong"><span>최종 대금청구 확정액 (총액)</span><b id="sv-final">' + fmt(fin) + '</b></div>' +
       '<div class="cl"><span>이미 청구한 금액</span><b id="sv-billed">' + fmt(bills) + '</b></div>' +
       '<div class="cl"><span>청구에 적용할 잔액</span><b id="sv-left">' + (left > 0 ? fmt(left) : '—') + '</b></div>' +
       '</div>' +
@@ -2879,7 +2916,7 @@ table.tbl thead th{border-bottom:1px solid var(--line);box-shadow:0 1px 0 var(--
     var st = p.settle, p1 = settleInsOf(p), f1 = settleFeeOf(p);
     var f0 = feeSum(p);
     var di = (p1 === null ? 0 : p1 - p0), df = (f1 === null ? 0 : f1 - f0);
-    var diff = di + df, fin = std + diff, bills = billed(p), left = fin - bills;
+    var diff = di + df, fin = Math.round(std * 1.1) + diff, bills = billed(p), left = fin - bills;
     set('sv-ins', p1 === null ? '—' : fmt(p1));
     set('sv-fees', f1 === null ? '—' : fmt(f1));
     var diEl = $('sv-diff-ins');
@@ -2889,6 +2926,7 @@ table.tbl thead th{border-bottom:1px solid var(--line);box-shadow:0 1px 0 var(--
     var dEl = $('sv-diff');
     if (dEl) { dEl.textContent = (diff > 0 ? '+' : '') + fmt(diff); dEl.className = diff > 0 ? 'plus' : (diff < 0 ? 'neg' : ''); }
     set('sv-std', fmt(std));
+    set('sv-gross', fmt(Math.round(std * 1.1)));
     set('sv-final', fmt(fin));
     set('sv-billed', fmt(bills));
     set('sv-left', left > 0 ? fmt(left) : '—');
@@ -2912,6 +2950,7 @@ table.tbl thead th{border-bottom:1px solid var(--line);box-shadow:0 1px 0 var(--
     $('sheet-body').innerHTML =
       '<div class="d-tags"><span class="tag">' + esc(GL[p.group]) + '</span>' +
       '<span class="tagtype' + (p.supply === '사급' ? ' sagup' : '') + '">' + esc(p.supply) + '</span>' +
+      (p.shortJob ? '<span class="tagtype short">단기</span>' : '') +
       '<span class="tag mono">' + esc(p.id) + '</span>' +
       (p.group === '직영외' && p.partner ? '<span class="tag">' + esc(p.partner) + '</span>' : '') +
       (hasCost(p) ? '<span class="tag">낙찰 ' + rateTxt(bidRateOf(p)) + '</span>' : (subRate(p) !== 1 ? '<span class="tag">하도급 ' + rateTxt(subRate(p)) + '</span>' : '<span class="tag">직영</span>')) + '</div>' +
@@ -2926,8 +2965,11 @@ table.tbl thead th{border-bottom:1px solid var(--line);box-shadow:0 1px 0 var(--
       '<div class="metric"><span>수금</span><b>' + fmt(q) + '</b></div>' +
       '<div class="metric ar"><span>미수금</span><b>' + fmt(a) + '</b></div>' +
       '</div>' +
+      '<div class="vatline"><span>총액(부가세 포함) <b>' + fmt(p.contract) + '</b></span>' +
+      '<span>공급가 <b>' + fmt(vatBase(p)) + '</b></span>' +
+      '<span>부가세 <b>' + fmt(p.contract - vatBase(p)) + '</b></span></div>' +
       '<div class="metrics">' +
-      '<div class="metric"><span>적용 기준액</span><b id="m-std">' + fmt(std) + '</b></div>' +
+      '<div class="metric"><span>적용 기준액 · 공급가</span><b id="m-std">' + fmt(std) + '</b></div>' +
       '<div class="metric"><span>확정 투입</span><b id="m-conf">' + fmt(c) + '</b></div>' +
       '<div class="metric"><span>투입률</span><b id="m-rate">' + (c ? rateTxt(rate) : '—') + '</b></div>' +
       '<div class="metric ' + (diff < 0 ? 'neg' : 'pos') + '"><span>잔액</span><b id="m-bal">' + (c ? fmt(diff) : '—') + '</b></div>' +
@@ -2938,7 +2980,7 @@ table.tbl thead th{border-bottom:1px solid var(--line);box-shadow:0 1px 0 var(--
       '<div class="period"><span>착공 <b>' + esc(p.start) + '</b> → 준공 <b>' + esc(p.end) + '</b></span><b>' + esc(dTxt) + '</b></div>' +
 
       contractSecHtml(p) +
-      estimateSecHtml(p, c) +
+      (shortJobOf(p) ? shortSecHtml(p, c) : estimateSecHtml(p, c)) +
       investSecHtml(p, c, wl) +
       stepChangesHtml(p) +
       finalSecHtml(p) +
@@ -3009,6 +3051,7 @@ table.tbl thead th{border-bottom:1px solid var(--line);box-shadow:0 1px 0 var(--
       '<div class="f2"><label class="f"><span>준공일 *</span><input type="date" id="n-end" value="' + todayISO() + '"></label>' +
       '<label class="f"><span>협력사 (직영외)</span><input type="text" id="n-partner" placeholder="예: 신우토건"></label></div>' +
       '<label class="f"><span>메모</span><textarea id="n-memo" placeholder="계약 조건, 담당자 등"></textarea></label>' +
+      '<label class="pendck"><input type="checkbox" id="n-short"><span>단기·무계약 (계약서·원가계산서 생략) — 총액만 등록</span></label>' +
       '<div class="form-actions"><button class="btn btn-line" data-act="new-cancel">취소</button><button class="btn btn-solid" data-act="new-save">등록</button></div>';
   }
   function saveNew() {
@@ -3030,6 +3073,7 @@ table.tbl thead th{border-bottom:1px solid var(--line);box-shadow:0 1px 0 var(--
       id: id, group: group, seq: 0, name: name, client: client, partner: partner, manager: '',
       base: amount, change: 0, contract: amount, contractDate: cDate, start: start, end: end,
       status: $('n-status').value, bills: [], docs: '', supply: supply,
+      shortJob: !!($('n-short') && $('n-short').checked),
       memo: [{ d: todayISO(), t: $('n-memo').value.trim() }].filter(function (m) { return m.t; }),
       custom: true
     });
@@ -3059,8 +3103,8 @@ table.tbl thead th{border-bottom:1px solid var(--line);box-shadow:0 1px 0 var(--
       '<div class="f2"><label class="f"><span>거래처 / 작업자</span><input id="e-vendor" value="' + esc(w.vendor) + '"></label>' +
       '<label class="f"><span>품목 / 내용</span><input id="e-item" value="' + esc(w.item) + '"></label></div>' +
       '<div class="f3"><label class="f"><span>수량</span><input id="e-qty" inputmode="numeric" value="' + (w.qty || '') + '"></label>' +
-      '<label class="f"><span>단가</span><input id="e-price" inputmode="numeric" value="' + (w.price ? fmt(w.price) : '') + '"></label>' +
-      '<label class="f"><span>금액</span><input id="e-amt" inputmode="numeric" value="' + (w.amt ? fmt(w.amt) : '') + '"></label></div>' +
+      '<label class="f"><span>단가 (공급가)</span><input id="e-price" inputmode="numeric" value="' + (w.price ? fmt(w.price) : '') + '"></label>' +
+      '<label class="f"><span>금액 (공급가)</span><input id="e-amt" inputmode="numeric" value="' + (w.amt ? fmt(w.amt) : '') + '"></label></div>' +
       '<label class="pendck"><input type="checkbox" id="e-pend"' + (w.pend || !w.amt ? ' checked' : '') + '><span>금액 미정 · 사무실에서 입력</span></label>' +
       '<div class="f2"><label class="f"><span>금액 확정</span><select id="e-conf"><option' + (w.conf === '확정' ? ' selected' : '') + '>확정</option><option' + (w.conf !== '확정' ? ' selected' : '') + '>미확정</option></select></label>' +
       '<label class="f"><span>적용공사 태그</span><input id="e-tag" value="' + esc(w.tag) + '"></label></div>' +
@@ -3353,6 +3397,14 @@ table.tbl thead th{border-bottom:1px solid var(--line);box-shadow:0 1px 0 var(--
         });
         break;
       }
+      case 'shortjob': {
+        if (!p) break;
+        p.shortJob = !p.shortJob;
+        if (p.shortJob && p.bidRate === null) p.bidRate = 100;
+        saveProject(p); renderSheet(); render();
+        toast(p.shortJob ? '단기·무계약으로 바꿨어요 · 총액만으로 실행금액을 잡습니다' : '정식 계약 공사로 되돌렸어요');
+        break;
+      }
       case 'subtype': {
         if (!p) break;
         var stv = el.getAttribute('data-v') === '직영' ? '직영' : '하도급';
@@ -3559,6 +3611,7 @@ table.tbl thead th{border-bottom:1px solid var(--line);box-shadow:0 1px 0 var(--
       case 'dl-wl': state.wlPidF = state.sheet.id; go('worklog'); break;      case 'go-wl-here': {
         var pid = state.sheet.id;
         state.wlPid = pid; state.wlPidF = pid;
+        state.wlItems = null; state.wlActive = 0; state.wlTag = '';
         go('worklog');
         break;
       }
@@ -3627,6 +3680,11 @@ table.tbl thead th{border-bottom:1px solid var(--line);box-shadow:0 1px 0 var(--
         put('sub:' + p.id, { id: p.id, rate: r / 100 });
         stampSaved(); renderSheet(); render();
         toast('하도급률을 ' + r + '%로 저장했어요');
+      } else if (tid === 'd-short') {
+        p.shortJob = !!e.target.checked;
+        if (p.shortJob && p.bidRate === null) p.bidRate = 100;
+        saveProject(p); renderSheet(); render();
+        toast(p.shortJob ? '단기·무계약 · 총액만으로 실행금액을 잡습니다' : '정식 계약 공사로 되돌렸어요');
       } else if (tid === 'd-docs') {
         p.docs = e.target.value; saveProject(p);
       } else if (tid === 'bid-rate') {
