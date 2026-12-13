@@ -130,6 +130,17 @@ h1,h2,h3{margin:0;line-height:1.3;letter-spacing:-.02em}
 }
 .topbar>.tb-l,.topbar>.tb-r{position:relative;z-index:1}
 .tb-l{display:flex;align-items:center;gap:10px;min-width:0;position:relative}
+.tb-back{
+  display:flex;align-items:center;justify-content:center;flex:0 0 auto;
+  width:32px;height:32px;border-radius:10px;color:#fff;margin-right:-2px;
+  background:rgba(255,255,255,.15);box-shadow:0 0 0 1px rgba(255,255,255,.2) inset;
+  transition:background .12s ease,transform .06s ease;
+}
+.tb-back svg{width:17px;height:17px;stroke-width:2.4}
+.tb-back:hover{background:rgba(255,255,255,.24)}
+.tb-back:active{transform:translateY(1px)}
+.tb-back[hidden]{display:none}
+.tb-l.backed .dbmark{display:none}
 .dbmark{
   display:flex;align-items:center;justify-content:center;flex:0 0 auto;
   width:40px;height:31px;color:#fff;border-radius:8px;
@@ -529,7 +540,25 @@ table.tbl tfoot td{
   box-shadow:var(--shadow-lg);animation:rise .22s cubic-bezier(.2,.8,.3,1);
 }
 @keyframes rise{from{transform:translateY(30px);opacity:.55}to{transform:translateY(0);opacity:1}}
-.sheet-bar{display:flex;align-items:center;justify-content:space-between;padding:8px 14px 4px;flex:0 0 auto}
+.sheet-bar{
+  display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px;
+  padding:9px 12px 8px;flex:0 0 auto;position:sticky;top:0;z-index:3;
+  background:var(--paper);border-bottom:1px solid var(--line2);
+}
+.sheet-goback{
+  display:inline-flex;align-items:center;gap:2px;flex:0 0 auto;min-width:0;
+  background:var(--navy);color:#fff;border-radius:999px;
+  padding:7px 13px 7px 8px;font-size:12.5px;font-weight:750;letter-spacing:-.02em;
+  white-space:nowrap;box-shadow:var(--shadow),0 10px 20px -14px rgba(11,65,110,.9);
+  transition:transform .06s ease,filter .12s ease;
+}
+.sheet-goback svg{width:16px;height:16px;flex:0 0 auto;stroke-width:2.5}
+.sheet-goback span{overflow:hidden;text-overflow:ellipsis;max-width:132px}
+.sheet-goback:hover{filter:brightness(1.12)}
+.sheet-goback:active{transform:translateY(1px)}
+@media (prefers-color-scheme: dark){
+  .sheet-goback{background:var(--navy2);box-shadow:0 0 0 1px rgba(255,255,255,.16) inset}
+}
 .grab{width:38px;height:4px;border-radius:99px;background:var(--line);margin:0 auto;display:block}
 .sheet-close{
   border:none;background:var(--paper3);border-radius:999px;font-size:12px;font-weight:700;
@@ -675,6 +704,9 @@ button:focus-visible,.chip:focus-visible,.tab:focus-visible,.kind:focus-visible,
   .dash-2col .quick{padding-left:0;padding-right:0}
   .sheet{align-items:center;padding:28px}
   .sheet-panel{max-width:900px;height:auto;max-height:88vh;border-radius:20px;padding-top:0}
+  .sheet-bar{padding:12px 18px 10px}
+  .sheet-goback{padding:8px 16px 8px 10px;font-size:13px}
+  .sheet-goback span{max-width:220px}
   .sheet-body{padding:6px 26px 28px}
   .grab{display:none}
   .d-name{font-size:23px}
@@ -717,7 +749,8 @@ button:focus-visible,.chip:focus-visible,.tab:focus-visible,.kind:focus-visible,
   <main class="main">
     <header class="topbar">
       <svg class="skyline" viewBox="0 0 420 40" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 40V27h9v-6h7v6h8V19h6v8h9v-5h7v5h8V13h6v14h9v-6h7v6h8V21h6v6h9V9h6v19h9v-5h7v5h8V16h6v12h9v-7h7v7h8V11h6v16h9v-6h7v6h8V22h6v5h9V14h6v13h9v-4h7v4h8V18h6v9h9v-5h7v5h8V12h6v15h9v-6h7v6h8V24h6v3h9V16h6v11h9v-4h7v4h8V20h6v7h9v-6h7v6h9v-9h6v16z"/></svg>
-      <div class="tb-l">
+      <div class="tb-l" id="tb-l">
+        <button class="tb-back" id="tb-back" data-act="nav-back" aria-label="이전 화면으로" title="이전 화면으로" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
         <span class="dbmark" aria-hidden="true"><svg viewBox="0 0 40 30" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 4.5h6.6a10.5 10.5 0 0 1 0 21H4.5z"/><path d="M23.4 4.5v21"/><path d="M23.4 4.5h6.2a5.4 5.4 0 0 1 0 10.8h-6.2"/><path d="M23.4 15.3h7.2a5.1 5.1 0 0 1 0 10.2h-7.2"/></svg></span>
         <div class="tb-t">
           <span class="tb-brand">주식회사 도방건설</span>
@@ -736,7 +769,8 @@ button:focus-visible,.chip:focus-visible,.tab:focus-visible,.kind:focus-visible,
 <div class="sheet" id="sheet" hidden>
   <div class="sheet-back" id="sheet-back"></div>
   <div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
-    <div class="sheet-bar">
+    <div class="sheet-bar" id="sheet-bar">
+      <button class="sheet-goback" id="sheet-goback" data-act="back" aria-label="뒤로 가기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span id="sheet-goback-label">뒤로</span></button>
       <span class="grab" aria-hidden="true"></span>
       <button class="sheet-close" id="sheet-close">닫기</button>
     </div>
@@ -1130,7 +1164,121 @@ button:focus-visible,.chip:focus-visible,.tab:focus-visible,.kind:focus-visible,
   }
   function phOf(pid) { return PH.filter(function (x) { return x.pid === pid; }); }
 
+  /* ================= 화면 뒤로가기 스택 ================= */
+  /* 하위 화면(상세·일보수정·거래처·사진·새 공사)을 열 때마다 이전 화면을 스택에 쌓고,
+     ← 뒤로 버튼 / Escape / 브라우저 뒤로가기(popstate) 어느 쪽으로도 한 단계씩 돌아온다. */
+  var HIST_OK = (function () {
+    try { return !!(window.history && typeof window.history.pushState === 'function'); }
+    catch (e) { return false; }
+  })();
+  var STACK = [];   // 지금 화면 아래에 쌓인 이전 화면들
+  var BASE = null;  // 첫 화면(히스토리 기본값)
+  var PEND = 0, PENDT = 0;   // ← 뒤로 버튼으로 이미 되돌린 히스토리 수(중복 popstate 무시용)
+
+  function currentLayer() {
+    if (state.sheet) return { t: 'sheet', kind: state.sheet.kind, id: state.sheet.id };
+    return { t: 'view', v: state.view };
+  }
+  function sameLayer(a, b) {
+    if (!a || !b || a.t !== b.t) return false;
+    if (a.t === 'sheet') return a.kind === b.kind && String(a.id || '') === String(b.id || '');
+    return a.v === b.v;
+  }
+  function layerOK(l) {
+    if (!l) return false;
+    if (l.t === 'view') return !!VIEW_META[l.v];
+    if (l.kind === 'detail') return !!P.byId[l.id];
+    if (l.kind === 'wl') return WL.list.some(function (x) { return x.id === l.id; });
+    if (l.kind === 'photo') return PH.some(function (x) { return x.id === l.id; });
+    return true;
+  }
+  function histState(layer) {
+    return { dp: STACK.length, screen: layer, stack: STACK.slice() };
+  }
+  function pushHistory(layer) {
+    if (!HIST_OK) return;
+    try { window.history.pushState(histState(layer), ''); }
+    catch (e) { HIST_OK = false; }
+  }
+  function replaceHistory(layer) {
+    if (!HIST_OK) return;
+    try { window.history.replaceState(histState(layer), ''); } catch (e) { HIST_OK = false; }
+  }
+  function setScreen(layer) {
+    if (!layerOK(layer)) layer = null;
+    if (!layer || layer.t !== 'sheet') {
+      var v = (layer && layer.v) || state.view;
+      hideSheet();
+      state.view = v;
+      render();
+      return;
+    }
+    showSheet(layer.kind, layer.id);
+  }
+  function navigateTo(layer) {
+    var cur = currentLayer();
+    if (sameLayer(cur, layer)) { setScreen(layer); return; }
+    STACK.push(cur);
+    setScreen(layer);
+    pushHistory(layer);
+  }
+  function back() {
+    if (!STACK.length) {
+      if (state.sheet) { hideSheet(); render(); }
+      return false;
+    }
+    var prev = STACK.pop();
+    setScreen(prev);
+    if (HIST_OK) {
+      PEND++;
+      clearTimeout(PENDT);
+      PENDT = setTimeout(function () { PEND = 0; }, 500);
+      try { window.history.back(); } catch (e) { PEND--; }
+    }
+    return true;
+  }
+  function onPop(e) {
+    var st = e && e.state;
+    var scr = (st && st.screen) ? st.screen : (BASE || { t: 'view', v: 'dash' });
+    var stack = (st && Array.isArray(st.stack)) ? st.stack : [];
+    var cur = currentLayer();
+    if (PEND > 0) {
+      // ← 뒤로 버튼이 이미 화면을 되돌렸다. 같은 화면이면 추가 이동 없이 상태만 맞춘다.
+      PEND--;
+      if (sameLayer(cur, scr)) { STACK = stack.slice(); return; }
+    }
+    if (sameLayer(cur, scr) && STACK.length === stack.length) return;
+    STACK = stack.slice();
+    setScreen(scr);
+  }
+  function backLabel() {
+    var prev = STACK.length ? STACK[STACK.length - 1] : null;
+    if (prev && prev.t === 'view') return VIEW_BACK[prev.v] || '뒤로';
+    return '뒤로';
+  }
+  function updateChrome() {
+    var tb = $('tb-back'), tl = $('tb-l'), lbl = $('sheet-goback-label');
+    var canBack = !state.sheet && STACK.length > 0;
+    if (tb) {
+      tb.hidden = !canBack;
+      if (canBack) {
+        tb.setAttribute('title', backLabel() + '로 돌아가기');
+        tb.setAttribute('aria-label', backLabel() + '로 돌아가기');
+      }
+    }
+    if (tl) {
+      if (canBack) tl.classList.add('backed'); else tl.classList.remove('backed');
+    }
+    if (lbl) {
+      var to = backLabel();
+      lbl.textContent = to;
+      var b = $('sheet-goback');
+      if (b) b.setAttribute('aria-label', to === '뒤로' ? '뒤로 가기' : to + '로 돌아가기');
+    }
+  }
+
   /* ================= shell ================= */
+  var VIEW_BACK = { dash: '총괄', projects: '공사 목록', worklog: '일보 목록', sites: '현장 집계', vendors: '거래처 목록', hq: '본사 지출', docs: '서류·사진' };
   var VIEW_META = {
     dash: ['총괄 현황', '계약 · 청구 · 수금 · 투입 · 차액'],
     projects: ['공사현황 및 상세', '샘플 10건 · 검색 · 청구·수금 · 서류 · 일보'],
@@ -1151,10 +1299,7 @@ button:focus-visible,.chip:focus-visible,.tab:focus-visible,.kind:focus-visible,
     $('tabbar').innerHTML = th;
   }
   function go(v) {
-    state.view = v;
-    state.sheet = null;
-    closeSheet();
-    render();
+    navigateTo({ t: 'view', v: v });
     try { document.documentElement.scrollTop = 0; document.body.scrollTop = 0; } catch (e) {}
   }
   function render() {
@@ -1169,6 +1314,7 @@ button:focus-visible,.chip:focus-visible,.tab:focus-visible,.kind:focus-visible,
     else if (state.view === 'vendors') viewVendors();
     else if (state.view === 'hq') viewHq();
     else if (state.view === 'docs') viewDocs();
+    updateChrome();
   }
 
   /* ================= dashboard ================= */
@@ -1816,19 +1962,26 @@ button:focus-visible,.chip:focus-visible,.tab:focus-visible,.kind:focus-visible,
 
   /* ================= sheet ================= */
   function openSheet(kind, id) {
+    navigateTo({ t: 'sheet', kind: kind, id: id });
+  }
+  function showSheet(kind, id) {
+    if (!layerOK({ t: 'sheet', kind: kind, id: id })) { hideSheet(); render(); return; }
     state.sheet = { kind: kind, id: id };
     if (kind === 'detail') state.billForm = false;
     renderSheet();
     $('sheet').hidden = false;
     document.body.classList.add('locked');
     $('sheet-body').scrollTop = 0;
+    updateChrome();
   }
-  function closeSheet() {
+  function hideSheet() {
     var s = $('sheet');
     if (s) s.hidden = true;
     document.body.classList.remove('locked');
-    if (state.sheet) state.sheet = null;
+    state.sheet = null;
+    updateChrome();
   }
+  function closeSheet() { hideSheet(); }
   function renderSheet() {
     var s = state.sheet;
     if (!s) return;
@@ -1839,6 +1992,7 @@ button:focus-visible,.chip:focus-visible,.tab:focus-visible,.kind:focus-visible,
     else if (s.kind === 'vendor') renderVendor(s.id);
     else if (s.kind === 'photo') renderPhoto(s.id);
     $('sheet-body').scrollTop = keep;
+    updateChrome();
   }
   function openDetail(id) { if (P.byId[id]) openSheet('detail', id); }
 
@@ -1975,14 +2129,14 @@ button:focus-visible,.chip:focus-visible,.tab:focus-visible,.kind:focus-visible,
     var r = Number(digits($('n-rate').value));
     if (!isNaN(r)) { PRATE[id] = r / 100; put('sub:' + id, { id: id, rate: r / 100 }); }
     rebuild();
-    closeSheet();
+    back();
     render();
     toast('공사를 등록했어요');
   }
 
   function renderWLEdit(id) {
     var w = WL.list.filter(function (x) { return x.id === id; })[0];
-    if (!w) { closeSheet(); return; }
+    if (!w) { hideSheet(); render(); return; }
     $('sheet-body').innerHTML =
       '<h2 class="d-name" id="sheet-title">일보 수정</h2>' +
       '<p class="d-client">' + esc((P.byId[w.pid] || {}).name || w.pid) + ' · ' + esc(w.date) + '</p>' +
@@ -2010,7 +2164,7 @@ button:focus-visible,.chip:focus-visible,.tab:focus-visible,.kind:focus-visible,
     w.amt = amt; w.conf = $('e-conf').value; w.tag = $('e-tag').value.trim(); w.note = $('e-note').value.trim();
     saveWL(w);
     rebuild();
-    closeSheet();
+    back();
     render();
     toast('일보를 고쳤어요');
   }
@@ -2054,7 +2208,7 @@ button:focus-visible,.chip:focus-visible,.tab:focus-visible,.kind:focus-visible,
   }
   function renderPhoto(id) {
     var ph = PH.filter(function (x) { return x.id === id; })[0];
-    if (!ph) { closeSheet(); return; }
+    if (!ph) { hideSheet(); render(); return; }
     var p = P.byId[ph.pid];
     $('sheet-body').innerHTML = '<h2 class="d-name" id="sheet-title" style="font-size:15px">' + esc(p ? p.name : ph.pid) + '</h2>' +
       '<p class="d-client">' + esc(ph.date) + ' · ' + esc(ph.tag) + '</p>' +
@@ -2092,9 +2246,12 @@ button:focus-visible,.chip:focus-visible,.tab:focus-visible,.kind:focus-visible,
             }
             keys.forEach(function (k) { localStorage.removeItem(k); });
           } catch (e) {}
+          STACK = [];
           loadAll();
-          closeSheet();
+          state.view = 'dash';
+          hideSheet();
           render();
+          replaceHistory({ t: 'view', v: 'dash' });
           toast('처음 상태로 되돌렸어요');
         });
         break;
@@ -2119,13 +2276,13 @@ button:focus-visible,.chip:focus-visible,.tab:focus-visible,.kind:focus-visible,
           removeWL(w);
           WL.list = WL.list.filter(function (x) { return x.id !== id; });
           rebuild();
-          if (state.sheet && state.sheet.kind === 'wl') closeSheet();
-          render();
+          if (state.sheet && state.sheet.kind === 'wl') back();
+          else render();
           toast('일보를 삭제했어요');
         });
         break;
       }
-      case 'wl-edit-cancel': closeSheet(); break;
+      case 'wl-edit-cancel': back(); break;
       case 'wl-edit-save': saveWLEdit(id); break;
       case 'v-filter': state.vendorFilter = el.getAttribute('data-f'); viewVendors(); break;
       case 'v-open': openSheet('vendor', name); break;
@@ -2280,20 +2437,22 @@ button:focus-visible,.chip:focus-visible,.tab:focus-visible,.kind:focus-visible,
           drop('p:' + p.id);
           var ix = readJSON(IDX) || [];
           writeJSON(IDX, ix.filter(function (x) { return x !== p.id; }));
-          closeSheet(); render(); toast('공사를 삭제했어요');
+          back(); render(); toast('공사를 삭제했어요');
         });
         break;
       }
-      case 'dl-wl': state.wlPidF = state.sheet.id; closeSheet(); go('worklog'); break;
+      case 'dl-wl': state.wlPidF = state.sheet.id; go('worklog'); break;
       case 'go-wl-here': {
         var pid = state.sheet.id;
         state.wlPid = pid; state.wlPidF = pid;
-        closeSheet(); go('worklog');
+        go('worklog');
         break;
       }
-      case 'dl-docs': state.docPid = state.sheet.id; closeSheet(); go('docs'); break;
+      case 'dl-docs': state.docPid = state.sheet.id; go('docs'); break;
       case 'new-save': saveNew(); break;
-      case 'new-cancel': closeSheet(); break;
+      case 'new-cancel': back(); break;
+      case 'back': back(); break;
+      case 'nav-back': back(); break;
     }
   }
   function toggleWLConf(id) {
@@ -2328,10 +2487,15 @@ button:focus-visible,.chip:focus-visible,.tab:focus-visible,.kind:focus-visible,
       var pid = e.target.closest('[data-pid]');
       if (pid && !e.target.closest('[data-act]')) { openDetail(pid.getAttribute('data-pid')); }
     });
-    $('sheet-close').addEventListener('click', closeSheet);
-    $('sheet-back').addEventListener('click', closeSheet);
+    $('sheet-close').addEventListener('click', function () { back(); });
+    $('sheet-back').addEventListener('click', function () { back(); });
+    window.addEventListener('popstate', onPop);
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && !$('sheet').hidden) closeSheet();
+      if (e.key !== 'Escape' && e.key !== 'Esc') return;
+      var t = e.target;
+      var typing = t && t.tagName && /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName);
+      if (!$('sheet').hidden) { e.preventDefault(); back(); return; }
+      if (STACK.length && !typing) { e.preventDefault(); back(); }
     });
     // 상세 시트 안의 입력값(계약금액·하도급률)은 포커스를 잃을 때 저장
     $('sheet-body').addEventListener('change', function (e) {
@@ -2369,6 +2533,16 @@ button:focus-visible,.chip:focus-visible,.tab:focus-visible,.kind:focus-visible,
   loadAll();
   bind();
   render();
+  BASE = { t: 'view', v: state.view };
+  var savedHist = null;
+  try { savedHist = window.history ? window.history.state : null; } catch (e) {}
+  if (savedHist && savedHist.screen && savedHist.screen.t) {
+    // 새로고침해도 열어 둔 하위 화면으로 되돌아온다
+    STACK = Array.isArray(savedHist.stack) ? savedHist.stack.slice() : [];
+    setScreen(savedHist.screen);
+  } else {
+    replaceHistory(BASE);
+  }
   $('save-stamp').textContent = '자동 저장';
 })();
 
