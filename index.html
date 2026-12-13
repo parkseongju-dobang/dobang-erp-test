@@ -722,15 +722,89 @@ button:focus-visible,.chip:focus-visible,.tab:focus-visible,.kind:focus-visible,
 .pendck{display:flex;align-items:center;gap:6px;font-size:10.5px;color:var(--muted);margin:0 0 10px;cursor:pointer;letter-spacing:-.01em}
 .pendck input{width:15px;height:15px;accent-color:var(--amber);flex:0 0 auto}
 .pendbadge{font-size:9.5px;font-weight:800;padding:2px 6px;border-radius:5px;background:var(--amberS);color:var(--amber);border:1px solid var(--amberL);white-space:nowrap}
-.crewbar{background:var(--blueS);border:1px solid var(--line);border-radius:12px;padding:10px 11px;margin:0 0 12px}
-.crew-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:7px;flex-wrap:wrap}
+.crewbar{background:var(--blueS);border:1px solid var(--line);border-radius:13px;padding:11px 12px;margin:0 0 10px}
+.crew-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:8px;flex-wrap:wrap}
 .crew-h b{font-size:11.5px;font-weight:750;color:var(--blue-ink);letter-spacing:-.01em}
-.crew-h span{font-size:10px;color:var(--muted)}
-.crew{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:0}
+.crew-h span{font-size:10px;color:var(--muted);letter-spacing:-.01em}
+.crew{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:0 0 1px}
 .crew::-webkit-scrollbar{display:none}
-.crewchip{background:var(--paper);border:1px solid var(--line);color:var(--ink2);display:inline-flex;align-items:center;gap:5px}
+.crewcell{display:inline-flex;align-items:center;flex:0 0 auto}
+.crewchip{background:var(--paper);border:1px solid var(--line);color:var(--ink2);display:inline-flex;align-items:center;gap:5px;height:32px;padding:0 11px;font-size:11.5px}
 .crewchip:hover{background:var(--paper2)}
 .crewchip em{font-style:normal;font-family:var(--mono);font-size:9.5px;color:var(--faint);letter-spacing:-.02em}
+.crew-addchip{background:transparent;border:1px dashed var(--blue);color:var(--blue);font-weight:700}
+.crew-x{width:19px;height:32px;border:none;background:transparent;color:var(--faint);font-size:9.5px;padding:0 0 0 2px;line-height:1}
+.crew-x:hover{color:var(--rose)}
+.crew-addbox{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:8px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.crew-addbox .f{margin-bottom:0}
+.crew-addbox .f input{height:40px;padding:0 11px;font-size:13.5px}
+.crew-addbox .form-actions{grid-column:1/3;margin-top:0}
+.crew-addbox .form-actions .btn{height:38px;font-size:12px}
+@media (max-width:359px){.crew-addbox{grid-template-columns:1fr}.crew-addbox .form-actions{grid-column:1/2}}
+
+/* ---- 작업일보 입력 4구획 ---- */
+.wl-card .card-b{padding:14px 14px 16px}
+.wl-sec{margin:0 0 15px;padding:0;min-width:0}
+.wl-sec+.wl-sec{border-top:1px solid var(--line2);padding-top:14px}
+.wl-sec:last-child{margin-bottom:0;padding-bottom:2px}
+.wl-h{display:flex;align-items:center;gap:7px;margin:0 0 10px;min-width:0}
+.wl-h .wno{width:19px;height:19px;flex:0 0 auto;border-radius:6px;background:var(--navy);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:0}
+.wl-h b{font-size:12px;font-weight:750;color:var(--ink);letter-spacing:-.01em;white-space:nowrap;flex:0 0 auto}
+.wl-h em{font-style:normal;margin-left:auto;font-size:10px;color:var(--faint);letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;text-align:right}
+.wl-grid2{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:8px;margin:0 0 2px}
+.wl-card .f{margin-bottom:9px}
+.wl-card .f>span{font-size:10px;margin-bottom:4px}
+.wl-card .f input,.wl-card .f select{height:44px;padding:0 12px;font-size:14px;border-radius:10px}
+.wl-card .f select{padding-right:30px}
+.wl-grid2 .f{margin-bottom:0}
+.wl-card .sitechips{margin:8px 0 9px}
+.wl-card .sitechip{height:32px;padding:0 11px;display:inline-flex;align-items:center;font-size:11.5px}
+.wl-card .preview{margin:2px 0 0;padding:11px 13px;font-size:11.5px}
+.wl-addbox{background:var(--paper2);border:1px solid var(--line2);border-radius:13px;padding:12px 12px 13px;min-width:0}
+.wl-addbox .fld-lab{margin:0 0 6px}
+.wl-addbox .fld-lab:not(:first-child){margin-top:12px}
+.wl-addbox .kind-row{gap:5px;margin:0 0 2px}
+.wl-addbox .kind{height:38px;padding:0;border-radius:9px;font-size:11.5px;display:inline-flex;align-items:center;justify-content:center}
+.wl-addbox .ichips,.wl-addbox .vchips{padding:0;margin:0;gap:6px}
+.wl-addbox .ichip,.wl-addbox .vchip{height:32px;padding:0 11px;display:inline-flex;align-items:center;font-size:11.5px;border-radius:999px}
+.wl-addbox .ichip.addchip{background:transparent;border:1px dashed var(--blue);color:var(--blue);font-weight:700}
+.wl-addbox .f{margin-bottom:10px}
+.wl-card .wl-addbox .f:last-of-type{margin-bottom:8px}
+.wl-nums{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.05fr);gap:8px;margin:0 0 8px}
+.wl-num{display:block;min-width:0}
+.wl-num>span{display:block;font-size:10px;font-weight:700;color:var(--muted);margin:0 0 5px;letter-spacing:.01em}
+.wl-num>input{width:100%;height:44px;border:1px solid var(--line);border-radius:10px;background:var(--paper);padding:0 10px;font-family:var(--mono);font-size:14px;letter-spacing:-.02em;text-align:right;outline:none}
+.wl-num>input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(31,106,168,.16)}
+.wl-num>input:disabled{background:var(--paper2);color:var(--muted)}
+.wl-num .step{display:grid;grid-template-columns:28px minmax(0,1fr) 28px;height:44px;border:1px solid var(--line);border-radius:10px;background:var(--paper);overflow:hidden}
+.wl-num .step .stepb{height:42px;border:none;border-radius:0;background:var(--paper2);font-size:16px;font-weight:700;color:var(--ink2);display:flex;align-items:center;justify-content:center;padding:0;line-height:1}
+.wl-num .step .stepb:active{background:var(--blueS);color:var(--blue-ink)}
+.wl-num .step input{width:100%;min-width:0;height:42px;border:none;border-radius:0;background:transparent;padding:0;text-align:center;font-family:var(--mono);font-size:14px;outline:none;-webkit-appearance:none;appearance:none}
+.wl-addbox .pendck{margin:0 0 11px}
+.wl-addbtn{height:46px;font-size:13.5px;border-radius:11px}
+.wl-cancelbtn{height:40px;font-size:12px;margin-top:7px;border-radius:11px}
+@media (max-width:359px){.wl-nums{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.wl-nums .wl-num:last-child{grid-column:1/3}}
+
+.wrecs{background:var(--paper);border:1px solid var(--line);border-radius:13px;overflow:hidden;margin:0 0 9px}
+.wrec{display:grid;grid-template-columns:auto minmax(0,1fr) auto 26px;align-items:center;gap:9px;padding:11px 12px;border-top:1px dashed var(--line2);cursor:pointer;min-width:0}
+.wrec:first-child{border-top:none}
+.wrec:hover{background:var(--paper2)}
+.wrec.on{background:var(--blueS);box-shadow:inset 3px 0 0 var(--blue)}
+.wrec-m{min-width:0}
+.wrec-m b{display:block;font-size:12.5px;font-weight:650;letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wrec-m em{display:block;font-style:normal;font-size:10.5px;color:var(--muted);margin-top:2px;letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wrec-a{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:13px;font-weight:600;letter-spacing:-.03em;text-align:right;white-space:nowrap}
+.wrec-a.pend{font-family:var(--sans);font-size:9.5px;font-weight:800;color:var(--amber);background:var(--amberS);border:1px solid var(--amberL);border-radius:5px;padding:3px 6px;letter-spacing:-.01em}
+.wrec-x{width:26px;height:26px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--faint);font-size:10px;display:flex;align-items:center;justify-content:center;padding:0;line-height:1}
+.wrec-x:hover{color:var(--rose);border-color:var(--rose);background:var(--roseS)}
+.wrec-empty{padding:18px 14px;text-align:center;border:1px dashed var(--line);border-radius:13px;background:var(--paper2)}
+.wrec-empty b{display:block;font-size:12px;font-weight:700;color:var(--ink2)}
+.wrec-empty span{display:block;font-size:10.5px;color:var(--faint);margin-top:4px;line-height:1.6}
+.wl-card .day-total{margin:0 0 9px}
+.wl-card .addbtn{height:42px;margin-top:0;padding:0;display:flex;align-items:center;justify-content:center;font-size:12px;border-radius:11px}
+.wlsave{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.wlsave .btn{height:48px;padding:0 10px;font-size:12.5px;border-radius:11px}
+@media (max-width:359px){.wlsave{grid-template-columns:1fr}}
 
 .step{display:grid;grid-template-columns:36px minmax(0,1fr) 36px;gap:4px;align-items:center}
 .step .stepb{height:41px;border:1px solid var(--line);border-radius:9px;background:var(--paper2);font-size:17px;font-weight:700;color:var(--ink2);line-height:1;display:flex;align-items:center;justify-content:center}
@@ -971,7 +1045,7 @@ table.tbl thead th{border-bottom:1px solid var(--line);box-shadow:0 1px 0 var(--
   /* ② 비목별 세부 품목 칩 — 단가표에 없는 항목은 기본 단가(고쳐 쓸 수 있음) */
   var ITEM_EXTRA = {
     '인건비': [
-      { label: '직영 반장', price: 220000 }, { label: '보통인부', price: 165000 },
+      { label: '보통인부', price: 165000 },
       { label: '기능공', price: 250000 }, { label: '신호수', price: 160000 }
     ],
     '장비비': [
@@ -1118,7 +1192,8 @@ table.tbl thead th{border-bottom:1px solid var(--line);box-shadow:0 1px 0 var(--
   var state = {
     view: 'dash', group: '전체', status: '전체', q: '', sort: 'urgent', ddayAll: false,
     wlPidF: '', wlMonth: '', wlKindF: '전체', wlUnconf: false, wlLimit: 60,
-    wlKindForm: '인건비', wlConf: '확정', wlPid: '', wlDate: '', wlItems: null, wlActive: 0, wlPend: false,
+    wlKindForm: '인건비', wlConf: '확정', wlPid: '', wlDate: '', wlItems: null, wlDraft: null, wlEdit: null,
+    crewAdd: false, wlPend: false,
     billForm: false, prEdit: null,
     siteMode: '전체', siteSort: 'rate',
     vendorFilter: '전체', showPrice: false,
@@ -1884,13 +1959,91 @@ table.tbl thead th{border-bottom:1px solid var(--line);box-shadow:0 1px 0 var(--
     PAY.forEach(function (x) { if (x.vendor) names[x.vendor] = 1; });
     return Object.keys(names).sort(function (a, b) { return a.localeCompare(b, 'ko'); });
   }
-  /* ---------- 하루치 다중 품목 입력 ---------- */
-  function wlRowModel() {
-    return { kind: state.wlKindForm || '인건비', vendor: '', item: '', qty: '', price: '', amt: '', pend: false };
+  /* ================= 직영인력 명단 ================= */
+  /* 「현장관리 프로그램」 인건비사용원장(2026-11·12)에 실제로 오른 직영인력 성명·일당.
+     4일 이상 투입된 15명을 많이 쓴 순서로 둔다. 여기 없는 인력은 「+ 직영인력 추가」로
+     넣고 이 기기에 저장해 계속 쓴다. */
+  var CREW_BASE = [
+    { name: '김반장', price: 165000 },
+    { name: '이반장', price: 180000 },
+    { name: '박기사', price: 200000 },
+    { name: '최기사', price: 170000 },
+    { name: '정반장', price: 175000 },
+    { name: '강기사', price: 210000 }
+  ];
+  function crewExtras() {
+    return scan('crew:').filter(function (x) { return x && x.name; })
+      .sort(function (a, b) { return (a.ts || 0) - (b.ts || 0); });
   }
-  /* 직영 인건비 빠른 등록 — 단가표의 인건비 항목 + 기본 직영 인력 */
+  function crewRoster() {
+    var order = [], price = {}, added = {};
+    CREW_BASE.forEach(function (c) {
+      if (order.indexOf(c.name) < 0) order.push(c.name);
+      price[c.name] = Number(c.price) || 0;
+    });
+    crewExtras().forEach(function (c) {
+      var nm = String(c.name).replace(/\s+/g, ' ').trim();
+      if (!nm) return;
+      added[nm] = 1;
+      if (order.indexOf(nm) < 0) order.push(nm);
+      price[nm] = Number(c.price) || 0;
+    });
+    return order.map(function (nm) { return { name: nm, price: price[nm], added: !!added[nm] }; });
+  }
+  function addCrew(name, price) {
+    var nm = String(name || '').replace(/\s+/g, ' ').trim();
+    if (!nm) { toast('성명을 먼저 넣어 주세요'); return; }
+    var pr = Number(digits(price)) || 0;
+    if (!pr) { toast('일당을 넣어 주세요'); return; }
+    var had = crewRoster().filter(function (c) { return c.name === nm; })[0];
+    if (!put('crew:' + nm, { name: nm, price: pr, ts: Date.now() })) return;
+    if ($('w-item')) readDraft();
+    state.crewAdd = false;
+    renderCrewBar();
+    renderWlAddBox();
+    toast(had ? nm + ' 일당을 ' + fmt(pr) + '원으로 고쳤어요'
+      : nm + '님을 직영인력에 추가했어요 · 일당 ' + fmt(pr) + '원');
+  }
+  function delCrew(name) {
+    drop('crew:' + name);
+    if ($('w-item')) readDraft();
+    renderCrewBar();
+    renderWlAddBox();
+    toast(name + '님을 명단에서 뺐어요');
+  }
+
+  /* ---------- 하루치 품목 입력 — 입력 폼(초안) + 오늘 담은 품목(전표) ---------- */
+  function wlDraftModel() {
+    return {
+      kind: KC[state.wlKindForm] ? state.wlKindForm : '인건비',
+      vendor: '직영', item: '', qty: '1', price: '', amt: '', pend: false
+    };
+  }
+  function ensureWlDraft() {
+    if (!Array.isArray(state.wlItems)) state.wlItems = [];
+    if (!state.wlDraft) state.wlDraft = wlDraftModel();
+    return state.wlDraft;
+  }
+  function readDraft() {
+    var dr = ensureWlDraft();
+    var it = $('w-item'), q = $('w-qty'), p = $('w-price'), a = $('w-amt'), v = $('w-vendor'), pk = $('w-pend');
+    if (it) dr.item = it.value;
+    if (q) dr.qty = q.value;
+    if (p) dr.price = p.value;
+    if (a) dr.amt = a.value;
+    if (v) dr.vendor = v.value;
+    if (pk) dr.pend = !!pk.checked;
+    return dr;
+  }
   function itemChips(kind) {
     var out = [], seen = {};
+    if (kind === '인건비') {
+      crewRoster().forEach(function (c) {
+        if (seen[c.name]) return;
+        seen[c.name] = 1;
+        out.push({ label: c.name, price: Number(c.price) || 0 });
+      });
+    }
     PRICE.forEach(function (p) {
       if (p.kind !== kind) return;
       var label = p.name + (p.spec ? ' ' + p.spec : '');
@@ -1907,41 +2060,253 @@ table.tbl thead th{border-bottom:1px solid var(--line);box-shadow:0 1px 0 var(--
     });
     return out;
   }
-  function crewPresets() {
-    return itemChips('인건비').slice(0, 6);
-  }
   function vendorQuick() {
     var n = {};
     WL.list.forEach(function (w) { if (w.vendor && w.vendor !== '직영') n[w.vendor] = (n[w.vendor] || 0) + 1; });
     return Object.keys(n).sort(function (a, b) { return n[b] - n[a]; }).slice(0, 5);
   }
-  function crewBarHtml() {
-    return '<div class="crewbar"><div class="crew-h"><b>직영 인건비 빠른 등록</b><span>누르면 인건비 1줄이 들어갑니다</span></div><div class="crew">' +
-      crewPresets().map(function (p) {
-        return '<button class="chip crewchip" data-act="wl-preset" data-name="' + esc(p.label) + '" data-price="' + p.price + '">' + esc(p.label) + '<em>' + compact(p.price) + '</em></button>';
-      }).join('') + '</div></div>';
+  function draftAmt(dr) {
+    var a = Number(digits(dr.amt)) || 0;
+    var q = Number(digits(dr.qty)) || 0, p = Number(digits(dr.price)) || 0;
+    if (!a && q && p) a = q * p;
+    return a;
   }
-  function renderItemChips() {
-    var box = $('w-ichips'); if (!box) return;
-    var rows = ensureWlItems();
-    var it = rows[state.wlActive] || rows[0] || {};
-    var k = KC[it.kind] ? it.kind : '인건비';
-    var cur = String(it.item || '').trim();
-    box.innerHTML = itemChips(k).map(function (x) {
+  function addBtnLabel(dr) {
+    if (state.wlEdit != null) {
+      var ea = dr.pend ? 0 : draftAmt(dr);
+      return '수정 반영' + (ea ? ' · ' + fmt(ea) + '원' : '');
+    }
+    var a = dr.pend ? 0 : draftAmt(dr);
+    return '+ 이 품목 담기' + (a ? ' · ' + fmt(a) + '원' : '');
+  }
+  function wlAddBoxHtml(dr) {
+    var k = KC[dr.kind] ? dr.kind : '인건비';
+    var cur = String(dr.item || '').trim();
+    var chips = itemChips(k).map(function (x) {
       return '<button class="chip mini ichip" data-act="wl-item" data-v="' + esc(x.label) + '" data-price="' + (x.price || 0) + '" aria-pressed="' + (cur === x.label) + '">' +
         esc(x.label) + (x.price ? '<em>' + compact(x.price) + '</em>' : '') + '</button>';
     }).join('');
+    if (k === '인건비') {
+      chips += '<button class="chip mini ichip addchip" data-act="crew-add">+ 직영인력 추가</button>';
+    }
+    var vchips = ['직영'].concat(vendorQuick()).map(function (v) {
+      return '<button class="chip mini vchip" data-act="wl-vendor" data-v="' + esc(v) + '" aria-pressed="' + (dr.vendor === v) + '">' + esc(v) + '</button>';
+    }).join('');
+    return '<div class="fld-lab">비목 <em>줄의 성격</em></div>' +
+      '<div class="kind-row" id="w-kind">' + KINDS.map(function (x) {
+        return '<button class="kind" data-k="' + x + '" data-act="w-kind" aria-pressed="' + (k === x) + '">' + x + '</button>';
+      }).join('') + '</div>' +
+      '<div class="fld-lab">세부 품목 · 직영인력 <em>누르면 품목·단가가 들어갑니다</em></div>' +
+      '<div class="chips ichips" id="w-ichips">' + chips + '</div>' +
+      '<label class="f"><span>품목 / 내용</span><input id="w-item" list="dl-item" value="' + esc(dr.item) + '" placeholder="예: 김반장, 미니굴삭기 03W" autocomplete="off"></label>' +
+      '<div class="wl-nums">' +
+      '<label class="wl-num"><span>수량</span><div class="step"><button class="stepb" data-act="wl-step" data-d="-1" aria-label="수량 줄이기">−</button>' +
+      '<input id="w-qty" inputmode="numeric" value="' + esc(dr.qty) + '" placeholder="1">' +
+      '<button class="stepb" data-act="wl-step" data-d="1" aria-label="수량 늘리기">+</button></div></label>' +
+      '<label class="wl-num"><span>단가</span><input id="w-price" inputmode="numeric" value="' + esc(dr.price) + '" placeholder="0"></label>' +
+      '<label class="wl-num"><span>금액</span><input id="w-amt" inputmode="numeric" value="' + esc(dr.pend ? '' : dr.amt) + '" placeholder="0"' + (dr.pend ? ' disabled' : '') + '></label>' +
+      '</div>' +
+      '<label class="pendck"><input type="checkbox" id="w-pend"' + (dr.pend ? ' checked' : '') + '><span>금액 미정 · 사무실에서 입력</span></label>' +
+      '<div class="fld-lab sub">거래처 <em>마지막에 고르기</em></div>' +
+      '<div class="chips vchips" id="w-vchips">' + vchips + '</div>' +
+      '<label class="f wl-vendor"><span class="sr">거래처 / 작업자</span><input id="w-vendor" list="dl-vendor" value="' + esc(dr.vendor) + '" placeholder="예: 한빛포장, 대성인력(4)" autocomplete="off"></label>' +
+      '<button class="btn btn-amber btn-block wl-addbtn" id="wl-add-btn" data-act="wl-add-item">' + addBtnLabel(dr) + '</button>' +
+      (state.wlEdit != null ? '<button class="btn btn-line btn-block wl-cancelbtn" data-act="wl-cancel-edit">수정 취소</button>' : '');
   }
-  function addPresetRow(item, price) {
-    readWlRows();
-    ensureWlItems();
-    var rows = state.wlItems;
-    var blank = rows.length === 1 && !String(rows[0].item || '').trim() && !(Number(digits(rows[0].amt)) || 0);
-    var row = { kind: '인건비', vendor: '직영', item: item, qty: '1', price: fmt(price), amt: fmt(price), pend: false };
-    if (blank) { state.wlItems[0] = row; state.wlActive = 0; }
-    else if (rows.length < 12) { rows.push(row); state.wlActive = rows.length - 1; }
-    else { toast('한 번에 12줄까지 넣을 수 있어요'); return; }
-    renderWlItems();
+  function renderWlAddBox() {
+    var box = $('wl-addbox'); if (!box) return;
+    var dr = ensureWlDraft();
+    box.innerHTML = wlAddBoxHtml(dr);
+    var h = $('wl-edit-hint');
+    if (h) h.textContent = state.wlEdit != null ? '3번 품목 수정 중' : '품목을 담으면 3번에 쌓입니다';
+  }
+  function updateAddBtn() {
+    var b = $('wl-add-btn'); if (!b) return;
+    b.textContent = addBtnLabel(ensureWlDraft());
+  }
+  function crewBarHtml() {
+    var list = crewRoster();
+    return '<div class="crewbar"><div class="crew-h"><b>직영인력 빠른 등록</b><span>성명을 누르면 인건비 1줄이 담깁니다</span></div>' +
+      '<div class="crew">' + list.map(function (c) {
+        return '<span class="crewcell"><button class="chip crewchip" data-act="wl-preset" data-name="' + esc(c.name) + '" data-price="' + (c.price || 0) + '">' +
+          esc(c.name) + (c.price ? '<em>' + compact(c.price) + '</em>' : '') + '</button>' +
+          (c.added ? '<button class="crew-x" data-act="crew-del" data-name="' + esc(c.name) + '" aria-label="' + esc(c.name) + ' 명단에서 빼기">✕</button>' : '') +
+          '</span>';
+      }).join('') +
+      '<button class="chip crewchip crew-addchip" data-act="crew-add">+ 직영인력 추가</button></div>' +
+      (state.crewAdd ? crewAddHtml() : '') + '</div>';
+  }
+  function crewAddHtml() {
+    return '<div class="crew-addbox">' +
+      '<label class="f"><span>성명</span><input id="crew-name" placeholder="예: 홍길동" autocomplete="off"></label>' +
+      '<label class="f"><span>일당 (공급가)</span><input id="crew-price" inputmode="numeric" placeholder="180,000"></label>' +
+      '<div class="form-actions"><button class="btn btn-solid btn-sm" data-act="crew-add-save">명단에 추가</button>' +
+      '<button class="btn btn-line btn-sm" data-act="crew-add-cancel">닫기</button></div></div>';
+  }
+  function renderCrewBar() {
+    var box = $('wl-crew'); if (!box) return;
+    box.innerHTML = crewBarHtml();
+  }
+  function openCrewAdd() {
+    if (!state.crewAdd) { state.crewAdd = true; renderCrewBar(); }
+    var el = $('crew-name');
+    if (el) { try { el.focus(); } catch (e) {} }
+    var bar = $('wl-crew');
+    if (bar && typeof bar.scrollIntoView === 'function') {
+      try { bar.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) {}
+    }
+  }
+  function addCrewRow(name, price) {
+    ensureWlDraft();
+    if (state.wlEdit == null && $('w-item')) readDraft();
+    if (state.wlItems.length >= 12) { toast('한 번에 12줄까지 담을 수 있어요'); return; }
+    var nm = String(name || '').trim() || '직영인력';
+    var pr = Number(price) || 0;
+    state.wlItems.push({
+      kind: '인건비', vendor: '직영', item: nm, qty: '1',
+      price: pr ? fmt(pr) : '', amt: pr ? fmt(pr) : '', pend: !pr
+    });
+    renderWlList();
+    toast(nm + (pr ? ' · ' + fmt(pr) + '원 담았어요' : ' 담았어요 · 단가를 확인하세요'));
+  }
+  function setDraftKind(k) {
+    if (!KC[k]) return;
+    var dr = readDraft();
+    dr.kind = k;
+    state.wlKindForm = k;
+    renderWlAddBox();
+  }
+  function setDraftVendor(v) {
+    var dr = readDraft();
+    dr.vendor = String(v || '');
+    renderWlAddBox();
+  }
+  function applyItemChip(label, price) {
+    var dr = readDraft();
+    dr.item = String(label || '');
+    if (price) {
+      dr.qty = Number(digits(dr.qty)) ? dr.qty : '1';
+      dr.price = fmt(price);
+      dr.amt = fmt(price * (Number(digits(dr.qty)) || 1));
+      dr.pend = false;
+    }
+    renderWlAddBox();
+  }
+  function stepDraftQty(d) {
+    var dr = readDraft();
+    var cur = Number(digits(dr.qty)) || 0;
+    var nv = Math.max(0, cur + d);
+    dr.qty = nv ? String(nv) : '';
+    var p = Number(digits(dr.price)) || 0;
+    if (p && !dr.pend) dr.amt = fmt(p * nv);
+    renderWlAddBox();
+  }
+  function commitDraft(silent) {
+    var dr = readDraft();
+    var item = String(dr.item || '').trim();
+    var q = Number(digits(dr.qty)) || 0;
+    var p = Number(digits(dr.price)) || 0;
+    var a = Number(digits(dr.amt)) || 0;
+    if (!a && q && p) a = q * p;
+    if (!item && !a) { if (!silent) toast('품목과 금액을 넣어 주세요'); return false; }
+    if (!item) item = '투입';
+    var pend = !!dr.pend || !a;
+    if (!silent && !a && !dr.pend) toast('금액이 비어 「금액 미정」으로 담았어요');
+    var row = {
+      kind: KC[dr.kind] ? dr.kind : '인건비', vendor: String(dr.vendor || '').trim(), item: item,
+      qty: q ? String(q) : '1', price: p ? fmt(p) : '', amt: pend ? '' : fmt(a), pend: pend
+    };
+    if (state.wlEdit != null && state.wlItems[state.wlEdit]) {
+      state.wlItems[state.wlEdit] = row;
+      state.wlEdit = null;
+      state.wlDraft = wlDraftModel();
+      state.wlDraft.kind = row.kind;
+      state.wlDraft.vendor = row.vendor || '직영';
+      renderWlAddBox(); renderWlList();
+      toast(item + ' 품목을 고쳤어요');
+      return true;
+    }
+    if (state.wlItems.length >= 12) { toast('한 번에 12줄까지 담을 수 있어요'); return false; }
+    state.wlItems.push(row);
+    state.wlKindForm = row.kind;
+    state.wlDraft = wlDraftModel();
+    state.wlDraft.kind = row.kind;
+    state.wlDraft.vendor = row.vendor || '직영';
+    renderWlAddBox(); renderWlList();
+    return true;
+  }
+  function editRow(i) {
+    var r = (state.wlItems || [])[i];
+    if (!r) return;
+    state.wlEdit = i;
+    state.wlKindForm = KC[r.kind] ? r.kind : '인건비';
+    state.wlDraft = {
+      kind: state.wlKindForm, vendor: r.vendor || '직영', item: r.item || '',
+      qty: r.qty || '1', price: r.price || '', amt: r.pend ? '' : (r.amt || ''), pend: !!r.pend
+    };
+    renderWlAddBox(); renderWlList();
+    var box = $('wl-addbox');
+    if (box && typeof box.scrollIntoView === 'function') {
+      try { box.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) {}
+    }
+  }
+  function cancelEdit() {
+    if (state.wlEdit == null) return;
+    state.wlEdit = null;
+    state.wlDraft = wlDraftModel();
+    renderWlAddBox(); renderWlList();
+  }
+  function delRow(i) {
+    ensureWlDraft();
+    if (!state.wlItems[i]) return;
+    if (state.wlEdit == null && $('w-item')) readDraft();
+    state.wlItems.splice(i, 1);
+    if (state.wlEdit === i) { state.wlEdit = null; state.wlDraft = wlDraftModel(); }
+    else if (state.wlEdit != null && state.wlEdit > i) state.wlEdit--;
+    renderWlAddBox(); renderWlList();
+  }
+  function rowAmount(r) {
+    var q = Number(digits(r.qty)) || 0, p = Number(digits(r.price)) || 0, a = Number(digits(r.amt)) || 0;
+    if (!a && q && p) return q * p;
+    return a;
+  }
+  function wrecHtml(r, i) {
+    var k = KC[r.kind] ? r.kind : '인건비';
+    var amt = rowAmount(r);
+    var pend = !!r.pend || !amt;
+    var q = Number(digits(r.qty)) || 0, p = Number(digits(r.price)) || 0;
+    var calc = q && p ? q + ' × ' + fmt(p) : (q > 1 ? q + '개' : '');
+    var sub = [r.vendor || '거래처 없음', calc].filter(Boolean).join(' · ');
+    return '<div class="wrec' + (state.wlEdit === i ? ' on' : '') + '" data-act="wl-edit-row" data-i="' + i + '" role="button" tabindex="0">' +
+      '<span class="kbadge ' + KC[k] + '">' + esc(k) + '</span>' +
+      '<span class="wrec-m"><b>' + esc(r.item || '투입') + '</b><em>' + esc(sub) + '</em></span>' +
+      '<span class="wrec-a' + (pend ? ' pend' : '') + '">' + (pend ? '금액 미정' : fmt(amt)) + '</span>' +
+      '<button class="wrec-x" data-act="wl-del-row" data-i="' + i + '" aria-label="' + esc(r.item || '') + ' 삭제">✕</button>' +
+      '</div>';
+  }
+  function renderWlList() {
+    var box = $('wl-items'); if (!box) return;
+    ensureWlDraft();
+    var list = state.wlItems;
+    box.innerHTML = list.length ? list.map(function (r, i) { return wrecHtml(r, i); }).join('')
+      : '<div class="wrec-empty"><b>아직 담은 품목이 없습니다</b><span>2번에서 비목·품목을 고르고 「이 품목 담기」를 누르면 여기에 쌓입니다.</span></div>';
+    updateDayTotal();
+  }
+  function updateDayTotal() {
+    var rows = state.wlItems || [], sum = 0, n = 0, pendN = 0;
+    rows.forEach(function (r) {
+      var a = rowAmount(r);
+      n++;
+      if (r.pend || !a) pendN++;
+      else sum += a;
+    });
+    var el = $('w-day');
+    if (el) {
+      el.innerHTML = '<span>오늘 누계 <b id="w-day-sum">' + fmt(sum) + '</b>원 <em class="wday-vat">(공급가)</em></span>' +
+        '<span class="wday-n">' + n + '건' + (pendN ? ' · 금액 미정 ' + pendN : '') + '</span>';
+    }
+    var c = $('wl-cnt');
+    if (c) c.textContent = n ? n + '건 · ' + fmt(sum) + '원' : '0건';
   }
   function copyLastWorklog() {
     var pid = $('w-pid') ? $('w-pid').value : '';
@@ -1950,180 +2315,60 @@ table.tbl thead th{border-bottom:1px solid var(--line);box-shadow:0 1px 0 var(--
     if (!list.length) { toast('이 현장에 복사할 지난 일보가 없어요'); return; }
     var lastDate = list[0].date;
     var items = list.filter(function (w) { return w.date === lastDate; }).slice(0, 12);
-    state.wlItems = items.map(function (w) {
-      return {
+    ensureWlDraft();
+    if (state.wlEdit == null && $('w-item')) readDraft();
+    if (state.wlItems.length + items.length > 12) { toast('한 번에 12줄까지 담을 수 있어요'); return; }
+    items.forEach(function (w) {
+      state.wlItems.push({
         kind: w.kind, vendor: w.vendor, item: w.item,
-        qty: w.qty ? String(w.qty) : '', price: w.price ? fmt(w.price) : '',
+        qty: w.qty ? String(w.qty) : '1', price: w.price ? fmt(w.price) : '',
         amt: w.amt ? fmt(w.amt) : '', pend: !!(w.pend || !w.amt)
-      };
+      });
     });
-    state.wlActive = 0;
-    state.wlTag = (items[0] && items[0].tag) || '';
-    var tagEl = $('w-tag'); if (tagEl) tagEl.value = state.wlTag;
-    renderWlItems();
-    toast('지난 일보(' + md(lastDate) + ') ' + items.length + '품목 불러옴 · 날짜·수량만 고쳐 저장하세요');
-  }
-  function ensureWlItems() {
-    if (!Array.isArray(state.wlItems) || !state.wlItems.length) {
-      state.wlItems = [wlRowModel()];
-      state.wlActive = 0;
-    }
-    return state.wlItems;
-  }
-  function fid(base, i) { return i ? base + '-' + i : base; }
-  function rowEl(i, base) { return $(fid(base, i)); }
-  function wlItemHtml(it, i) {
-    var k = KC[it.kind] ? it.kind : '인건비';
-    var vs = vendorQuick();
-    return '<div class="wli' + (i === state.wlActive ? ' on' : '') + '" data-act="wl-row" data-i="' + i + '">' +
-      '<div class="wli-h"><span class="kbadge ' + KC[k] + '" data-kb="' + i + '">' + esc(k) + '</span>' +
-      '<span class="wli-n">' + (i + 1) + '번째 품목</span>' +
-      (state.wlItems.length > 1 ? '<button class="bill-x wli-rm" data-act="wl-del-row" data-i="' + i + '">줄 삭제</button>' : '') +
-      '</div>' +
-      '<label class="f"><span>품목 / 내용</span><input id="' + fid('w-item', i) + '" list="dl-item" value="' + esc(it.item) + '" placeholder="예: 미니굴삭기 03W, 아스콘 표층" autocomplete="off"></label>' +
-      '<div class="f3"><label class="f"><span>수량</span><div class="step"><button class="stepb" data-act="wl-step" data-i="' + i + '" data-d="-1" aria-label="수량 줄이기">−</button><input id="' + fid('w-qty', i) + '" inputmode="numeric" value="' + esc(it.qty) + '" placeholder="1"><button class="stepb" data-act="wl-step" data-i="' + i + '" data-d="1" aria-label="수량 늘리기">+</button></div></label>' +
-      '<label class="f"><span>단가 (공급가)</span><input id="' + fid('w-price', i) + '" inputmode="numeric" value="' + esc(it.price) + '" placeholder="0"></label>' +
-      '<label class="f"><span>금액 (공급가)</span><input id="' + fid('w-amt', i) + '" inputmode="numeric" value="' + esc(it.pend ? '' : it.amt) + '" placeholder="0"' + (it.pend ? ' disabled' : '') + '></label></div>' +
-      '<label class="pendck"><input type="checkbox" id="' + fid('w-pend', i) + '"' + (it.pend ? ' checked' : '') + '><span>금액 미정 · 사무실에서 입력</span></label>' +
-      '<div class="fld-lab sub">④ 거래처 <em>마지막에 고르기</em></div>' +
-      '<div class="chips vchips">' + ['직영'].concat(vs).map(function (v) {
-        return '<button class="chip mini vchip" data-act="wl-vendor" data-i="' + i + '" data-v="' + esc(v) + '" aria-pressed="' + (it.vendor === v) + '">' + esc(v) + '</button>';
-      }).join('') + '</div>' +
-      '<label class="f"><span>거래처 / 작업자</span><input id="' + fid('w-vendor', i) + '" list="dl-vendor" value="' + esc(it.vendor) + '" placeholder="예: 한빛포장, 대성인력(4)" autocomplete="off"></label>' +
-      '</div>';
-  }
-  function renderWlItems() {
-    var box = $('wl-items'); if (!box) return;
-    var rows = ensureWlItems();
-    if (state.wlActive >= rows.length) state.wlActive = rows.length - 1;
-    if (state.wlActive < 0) state.wlActive = 0;
-    box.innerHTML = rows.map(wlItemHtml).join('');
-    updateDayTotal();
-    syncKindChips();
-    renderItemChips();
-  }
-  function readWlRows() {
-    var rows = ensureWlItems();
-    rows.forEach(function (it, i) {
-      var v = rowEl(i, 'w-vendor'), im = rowEl(i, 'w-item'), q = rowEl(i, 'w-qty'), pr = rowEl(i, 'w-price'), am = rowEl(i, 'w-amt');
-      if (!v) return;
-      it.vendor = v.value;
-      it.item = im ? im.value : '';
-      it.qty = q ? q.value : '';
-      it.price = pr ? pr.value : '';
-      it.pend = !!(rowEl(i, 'w-pend') && rowEl(i, 'w-pend').checked);
-      it.amt = it.pend ? '' : (am ? am.value : '');
-    });
-    return rows;
-  }
-  function rowAmtOf(i) {
-    var q = rowEl(i, 'w-qty'), pr = rowEl(i, 'w-price'), am = rowEl(i, 'w-amt');
-    var qv = Number(digits(q ? q.value : '')) || 0;
-    var pv = Number(digits(pr ? pr.value : '')) || 0;
-    var av = Number(digits(am ? am.value : '')) || 0;
-    if (!av && qv && pv) return qv * pv;
-    return av;
-  }
-  function calcRowAmt(i) {
-    var q = rowEl(i, 'w-qty'), pr = rowEl(i, 'w-price'), am = rowEl(i, 'w-amt');
-    if (!q || !pr || !am) return;
-    var qv = Number(digits(q.value)) || 0, pv = Number(digits(pr.value)) || 0;
-    if (qv && pv) am.value = fmt(qv * pv);
-  }
-  function updateDayTotal() {
-    var rows = ensureWlItems(), sum = 0, n = 0;
-    rows.forEach(function (it, i) { var a = rowAmtOf(i); sum += a; if (a) n++; });
-    var el = $('w-day');
-    if (el) {
-      el.innerHTML = '<span>하루치 누계 <b id="w-day-sum">' + fmt(sum) + '</b>원 <em class="wday-vat">(공급가)</em></span>' +
-        '<span class="wday-n">품목 ' + n + '건 · ' + (state.wlConf === '확정' ? '확정 저장' : '미확정 저장(오전 예정)') + '</span>';
-    }
-  }
-  function syncKindChips() {
-    var rows = ensureWlItems();
-    var k = (rows[state.wlActive] || rows[0] || {}).kind || state.wlKindForm;
-    var box = $('w-kind'); if (!box) return;
-    box.querySelectorAll('[data-act="w-kind"]').forEach(function (x) {
-      x.setAttribute('aria-pressed', String(x.getAttribute('data-k') === k));
-    });
-  }
-  function setActiveRow(i) {
-    var rows = ensureWlItems();
-    if (!rows[i]) return;
-    state.wlActive = i;
-    var box = $('wl-items');
-    if (box) box.querySelectorAll('.wli').forEach(function (el) {
-      el.classList.toggle('on', Number(el.getAttribute('data-i')) === i);
-    });
-    syncKindChips();
-    renderItemChips();
-  }
-  function setRowKind(i, k) {
-    var rows = ensureWlItems();
-    if (!rows[i] || !KC[k]) return;
-    rows[i].kind = k;
-    state.wlKindForm = k;
-    var b = document.querySelector('[data-kb="' + i + '"]');
-    if (b) { b.className = 'kbadge ' + KC[k]; b.textContent = k; }
-    syncKindChips();
-    renderItemChips();
-  }
-  function addWlRow() {
-    readWlRows();
-    ensureWlItems();
-    if (state.wlItems.length >= 12) { toast('한 번에 12줄까지 넣을 수 있어요'); return; }
-    state.wlItems.push(wlRowModel());
-    state.wlActive = state.wlItems.length - 1;
-    renderWlItems();
-  }
-  function delWlRow(i) {
-    readWlRows();
-    ensureWlItems();
-    if (state.wlItems.length <= 1) { toast('마지막 한 줄은 지울 수 없어요'); return; }
-    state.wlItems.splice(i, 1);
-    state.wlActive = Math.min(state.wlActive, state.wlItems.length - 1);
-    renderWlItems();
+    renderWlList();
+    toast('지난 일보(' + md(lastDate) + ') ' + items.length + '품목을 담았어요 · 수량만 고쳐 저장하세요');
   }
   function saveModeLabel() {
     return state.wlConf === '확정' ? '하루치 저장 · 오후 마감(확정)' : '하루치 저장 · 오전 예정(미확정)';
   }
   function refreshSaveMode() {
-    var b = $('wl-save-btn'); if (b) b.textContent = saveModeLabel();
-    var m = $('wl-mode'); if (m) m.textContent = state.wlConf === '확정' ? '오후 마감 · 확정' : '오전 예정 · 미확정';
-    var box = $('w-conf');
-    if (box) box.querySelectorAll('[data-v]').forEach(function (x) {
-      x.setAttribute('aria-pressed', String(x.getAttribute('data-v') === state.wlConf));
-    });
+    var m = $('wl-mode');
+    if (m) m.textContent = state.wlConf === '확정' ? '오후 마감 · 확정' : '오전 예정 · 미확정';
     updateDayTotal();
   }
 
   function viewWorklog() {
-    ensureWlItems();
+    ensureWlDraft();
     var html = '';
-    html += '<section class="card" style="margin-top:12px"><div class="card-h"><h2>하루치 투입일보 <em>현장 × 날짜 × 품목</em></h2><span class="r" id="wl-mode">' +
+    html += '<section class="card wl-card" style="margin-top:12px"><div class="card-h"><h2>하루치 투입일보 <em>현장 × 날짜 × 품목</em></h2><span class="r" id="wl-mode">' +
       (state.wlConf === '확정' ? '오후 마감 · 확정' : '오전 예정 · 미확정') + '</span></div><div class="card-b">';
-    html += '<div class="f2"><label class="f"><span>현장</span><select id="w-pid">' + projectOptions(state.wlPid) + '</select></label>' +
-      '<label class="f"><span>작업일자</span><input type="date" id="w-date" value="' + esc(state.wlDate || todayISO()) + '"></label></div>';
-    html += siteChipsHtml();
-    html += '<label class="f"><span>적용공사 태그 (하루 공통)</span><input id="w-tag" value="' + esc(state.wlTag || '') + '" placeholder="단가계약 차수·구간 (선택)"></label>';
-    html += crewBarHtml();
-    html += '<div class="fld-lab">① 비목 <em>줄을 눌러 고른 뒤 적용</em></div>' +
-      '<div class="kind-row" id="w-kind">' + KINDS.map(function (k) {
-        return '<button class="kind" data-k="' + k + '" data-act="w-kind" aria-pressed="' + (state.wlKindForm === k) + '">' + k + '</button>';
-      }).join('') + '</div>';
-    html += '<div class="fld-lab">② 세부 품목 · 장비 <em>누르면 품목·단가가 들어갑니다</em></div>' +
-      '<div class="chips ichips" id="w-ichips"></div>';
-    html += '<div id="wl-items"></div>';
-    html += '<div class="rowbtns"><button class="addbtn" data-act="wl-add-row">+ 품목 추가</button>' +
-      '<button class="addbtn copybtn" data-act="wl-copy-last">직전 일보 복사</button></div>';
-    html += '<div class="day-total" id="w-day"></div>';
-    html += '<div class="fld-lab">저장 구분 <em>오전엔 미확정, 오후 마감 때 확정</em></div>' +
-      '<div class="kind-row" id="w-conf">' +
-      '<button class="kind k-unconf" data-act="w-conf" data-v="미확정" aria-pressed="' + (state.wlConf === '미확정') + '">오전 예정 · 미확정</button>' +
-      '<button class="kind k-conf" data-act="w-conf" data-v="확정" aria-pressed="' + (state.wlConf === '확정') + '">오후 마감 · 확정</button></div>';
-    html += '<div class="preview" id="w-preview">현장을 고르면 이 공사의 확정 투입액과 잔액이 바로 나옵니다.</div>';
-    html += '<button class="btn btn-amber btn-block" id="wl-save-btn" data-act="wl-save">' + saveModeLabel() + '</button>';
-    html += '<p class="hint" style="margin:8px 0 0">일보 금액은 <b>공급가(부가세 제외)</b>로 적습니다. 이 금액을 공사실행금액(공급가)에서 그대로 빼서 투입률을 계산합니다.</p>';
+
+    /* ① 현장 · 작업일자 */
+    html += '<div class="wl-sec" id="wl-sec1"><div class="wl-h"><span class="wno">1</span><b>현장 · 작업일자</b><em>현장부터 고르세요</em></div>' +
+      '<div class="wl-grid2">' +
+      '<label class="f wl-cell"><span>현장</span><select id="w-pid">' + projectOptions(state.wlPid) + '</select></label>' +
+      '<label class="f wl-cell"><span>작업일자</span><input type="date" id="w-date" value="' + esc(state.wlDate || todayISO()) + '"></label>' +
+      '</div>' + siteChipsHtml() +
+      '<label class="f wl-cell"><span>적용공사 태그</span><input id="w-tag" value="' + esc(state.wlTag || '') + '" placeholder="단가계약 차수·구간 (선택)"></label>' +
+      '<div class="preview" id="w-preview">현장을 고르면 이 공사의 확정 투입액과 잔액이 바로 나옵니다.</div></div>';
+
+    /* ② 빠른 등록 · 품목 추가 */
+    html += '<div class="wl-sec" id="wl-sec2"><div class="wl-h"><span class="wno">2</span><b>빠른 등록 · 품목 추가</b><em id="wl-edit-hint">품목을 담으면 3번에 쌓입니다</em></div>' +
+      '<div id="wl-crew"></div><div class="wl-addbox" id="wl-addbox"></div></div>';
+
+    /* ③ 오늘 담은 품목 */
+    html += '<div class="wl-sec" id="wl-sec3"><div class="wl-h"><span class="wno">3</span><b>오늘 담은 품목</b><em id="wl-cnt">0건</em></div>' +
+      '<div class="wrecs" id="wl-items"></div>' +
+      '<div class="day-total" id="w-day"></div>' +
+      '<button class="addbtn" data-act="wl-copy-last">직전 일보 복사</button></div>';
+
+    /* ④ 저장 */
+    html += '<div class="wl-sec" id="wl-sec4"><div class="wl-h"><span class="wno">4</span><b>저장</b><em>오전엔 미확정 · 오후 마감 때 확정</em></div>' +
+      '<div class="wlsave" id="w-conf">' +
+      '<button class="btn btn-line" data-act="wl-save" data-v="미확정">오전 예정(미확정) 저장</button>' +
+      '<button class="btn btn-amber" id="wl-save-btn" data-act="wl-save" data-v="확정">오후 마감(확정) 저장</button>' +
+      '</div><p class="hint" style="margin:9px 0 0">일보 금액은 <b>공급가(부가세 제외)</b>로 적습니다. 이 금액을 공사실행금액(공급가)에서 그대로 빼서 투입률을 계산합니다.</p></div>';
+
     html += '</div></section>';
 
     var months = {};
@@ -2150,7 +2395,9 @@ table.tbl thead th{border-bottom:1px solid var(--line);box-shadow:0 1px 0 var(--
     html += '<datalist id="dl-vendor">' + vendorList().map(function (v) { return '<option value="' + esc(v) + '"></option>'; }).join('') + '</datalist>';
     html += '<datalist id="dl-item">' + PRICE.map(function (x) { return '<option value="' + esc(x.name) + '"></option>'; }).join('') + '</datalist>';
     $('view').innerHTML = html;
-    renderWlItems();
+    renderCrewBar();
+    renderWlAddBox();
+    renderWlList();
     renderWLList();
     renderBulk();
     wlPreview();
@@ -2162,40 +2409,44 @@ table.tbl thead th{border-bottom:1px solid var(--line);box-shadow:0 1px 0 var(--
     });
     $('w-date').addEventListener('change', function (e) { state.wlDate = e.target.value; });
     $('w-tag').addEventListener('change', function (e) { state.wlTag = e.target.value; });
-    var box = $('wl-items');
-    box.addEventListener('input', function (e) {
-      var t = e.target;
-      if (!t || !t.id) return;
-      var m = /^w-(qty|price|amt)(-\d+)?$/.exec(t.id);
-      if (!m) {
-        if (/^w-pend(-\d+)?$/.test(t.id)) {
-          var pi = /-\d+$/.test(t.id) ? Number(t.id.replace(/^w-pend-/, '')) : 0;
-          var am = rowEl(pi, 'w-amt');
-          if (am) { am.disabled = !!t.checked; if (t.checked) am.value = ''; }
-          updateDayTotal();
+
+    var ab = $('wl-addbox');
+    ab.addEventListener('input', function (e) {
+      var t = e.target; if (!t || !t.id) return;
+      if (t.id === 'w-qty' || t.id === 'w-price') {
+        var dr = readDraft();
+        if (!dr.pend) {
+          var qv = Number(digits(dr.qty)) || 0, pv = Number(digits(dr.price)) || 0;
+          var aEl = $('w-amt');
+          if (qv && pv && aEl) { aEl.value = fmt(qv * pv); dr.amt = aEl.value; }
         }
-        return;
+        updateAddBtn();
+      } else if (t.id === 'w-amt' || t.id === 'w-item' || t.id === 'w-vendor') {
+        readDraft();
+        updateAddBtn();
       }
-      var i = m[2] ? Number(m[2].slice(1)) : 0;
-      if (m[1] !== 'amt') calcRowAmt(i);
-      updateDayTotal();
     });
-    box.addEventListener('change', function (e) {
-      var t = e.target;
-      if (!t || !t.id) return;
-      if (/^w-pend(-\d+)?$/.test(t.id)) {
-        var pi = /-\d+$/.test(t.id) ? Number(t.id.replace(/^w-pend-/, '')) : 0;
-        var am = rowEl(pi, 'w-amt');
-        if (am) { am.disabled = !!t.checked; if (t.checked) am.value = ''; }
-        updateDayTotal();
+    ab.addEventListener('change', function (e) {
+      var t = e.target; if (!t || !t.id) return;
+      if (t.id === 'w-pend') {
+        var dr = readDraft();
+        var aEl = $('w-amt');
+        if (aEl) { aEl.disabled = !!dr.pend; if (dr.pend) { aEl.value = ''; dr.amt = ''; } }
+        updateAddBtn();
         return;
       }
-      var m = /^w-item(-\d+)?$/.exec(t.id);
-      if (!m) return;
-      var i = m[1] ? Number(m[1].slice(1)) : 0;
-      var hit = PRICE.filter(function (x) { return x.name === t.value.trim(); })[0];
-      var pe = rowEl(i, 'w-price');
-      if (hit && pe && !digits(pe.value)) { pe.value = fmt(hit.price); calcRowAmt(i); updateDayTotal(); }
+      if (t.id === 'w-item') {
+        var d2 = readDraft();
+        var nm = String(d2.item || '').trim();
+        var hit = PRICE.filter(function (x) { return (x.name + (x.spec ? ' ' + x.spec : '')) === nm; })[0];
+        if (hit && !digits(d2.price)) {
+          d2.qty = Number(digits(d2.qty)) ? d2.qty : '1';
+          d2.price = fmt(hit.price);
+          d2.amt = fmt(hit.price * (Number(digits(d2.qty)) || 1));
+          d2.pend = false;
+          renderWlAddBox();
+        }
+      }
     });
     $('w-fpid').addEventListener('change', function (e) { state.wlPidF = e.target.value; state.wlLimit = 60; renderWLList(); });
     $('w-fmonth').addEventListener('change', function (e) { state.wlMonth = e.target.value; state.wlLimit = 60; renderWLList(); });
@@ -2215,6 +2466,7 @@ table.tbl thead th{border-bottom:1px solid var(--line);box-shadow:0 1px 0 var(--
       bb.querySelector('[data-act="w-pend"]').setAttribute('aria-pressed', String(state.wlPend));
     });
   }
+
   function wlPreview() {
     var el = $('w-preview'); if (!el) return;
     var pid = $('w-pid') ? $('w-pid').value : '';
@@ -2320,16 +2572,16 @@ table.tbl thead th{border-bottom:1px solid var(--line);box-shadow:0 1px 0 var(--
     var date = ($('w-date') && $('w-date').value) || todayISO();
     var tag = $('w-tag') ? $('w-tag').value.trim() : '';
     state.wlDate = date; state.wlTag = tag;
-    var rows = readWlRows(), made = 0, sum = 0, pendN = 0;
+    commitDraft(true);
+    var rows = state.wlItems || [], made = 0, sum = 0, pendN = 0;
     rows.forEach(function (it, i) {
-      var item = String(it.item || '').trim();
-      var qty = Number(digits(it.qty)) || 0;
-      var price = Number(digits(it.price)) || 0;
-      var amt = Number(digits(it.amt)) || 0;
-      if (!amt) amt = Math.round(qty * price);
+      var amt = rowAmount(it);
       var pend = !!it.pend || !amt;
+      var item = String(it.item || '').trim();
       if (!item && !amt) return;
       if (!item) item = '투입';
+      var price = Number(digits(it.price)) || 0;
+      var qty = Number(digits(it.qty)) || 0;
       var w = normWL({
         id: 'WU-' + Date.now().toString(36) + Math.floor(Math.random() * 900 + 100) + i,
         pid: pid, date: date, kind: KC[it.kind] ? it.kind : state.wlKindForm,
@@ -2343,8 +2595,10 @@ table.tbl thead th{border-bottom:1px solid var(--line);box-shadow:0 1px 0 var(--
     });
     if (!made) { toast('품목과 금액을 한 줄 이상 넣어 주세요'); return; }
     rebuild();
-    state.wlItems = [wlRowModel()];
-    state.wlActive = 0;
+    state.wlItems = [];
+    state.wlDraft = wlDraftModel();
+    state.wlEdit = null;
+    state.crewAdd = false;
     viewWorklog();
     toast(made + '건 저장 · ' + (state.wlConf === '확정' ? '확정' : '미확정(오전 예정)') +
       (pendN ? ' · 금액 미확인 ' + pendN + '건은 사무실 입력 대기' : ' · ' + fmt(sum) + '원'));
@@ -3218,13 +3472,20 @@ table.tbl thead th{border-bottom:1px solid var(--line);box-shadow:0 1px 0 var(--
       case 'new-project': openSheet('new'); break;
       case 'dday-all': state.ddayAll = !state.ddayAll; viewDash(); break;
       case 'group': state.group = el.getAttribute('data-g'); state.status = '전체'; state.q = ''; go('projects'); break;
-      case 'w-kind': setRowKind(state.wlActive, el.getAttribute('data-k')); break;
-      case 'w-conf':
-        state.wlConf = el.getAttribute('data-v') === '미확정' ? '미확정' : '확정';
-        refreshSaveMode();
-        break;
-      case 'wl-row': setActiveRow(Number(el.getAttribute('data-i'))); break;
-      case 'wl-preset': addPresetRow(el.getAttribute('data-name') || '인력', Number(el.getAttribute('data-price')) || 0); break;
+      case 'w-kind': setDraftKind(el.getAttribute('data-k')); break;
+      case 'wl-row': editRow(Number(el.getAttribute('data-i'))); break;
+      case 'wl-preset': addCrewRow(el.getAttribute('data-name') || '직영인력', Number(el.getAttribute('data-price')) || 0); break;
+      case 'wl-item': applyItemChip(el.getAttribute('data-v') || '', Number(el.getAttribute('data-price')) || 0); break;
+      case 'wl-vendor': setDraftVendor(el.getAttribute('data-v') || ''); break;
+      case 'wl-step': stepDraftQty(Number(el.getAttribute('data-d')) || 0); break;
+      case 'wl-add-item': commitDraft(false); break;
+      case 'wl-cancel-edit': cancelEdit(); break;
+      case 'wl-edit-row': editRow(Number(el.getAttribute('data-i'))); break;
+      case 'wl-del-row': delRow(Number(el.getAttribute('data-i'))); break;
+      case 'crew-add': openCrewAdd(); break;
+      case 'crew-add-save': addCrew($('crew-name') ? $('crew-name').value : '', $('crew-price') ? $('crew-price').value : ''); break;
+      case 'crew-add-cancel': state.crewAdd = false; renderCrewBar(); break;
+      case 'crew-del': delCrew(el.getAttribute('data-name') || ''); break;
       case 'wl-site': {
         var sp = el.getAttribute('data-pid');
         state.wlPid = sp;
@@ -3235,52 +3496,10 @@ table.tbl thead th{border-bottom:1px solid var(--line);box-shadow:0 1px 0 var(--
         wlPreview();
         break;
       }
-      case 'wl-step': {
-        var si = Number(el.getAttribute('data-i')) || 0;
-        var dl = Number(el.getAttribute('data-d')) || 0;
-        var qEl = rowEl(si, 'w-qty');
-        if (!qEl) break;
-        var cur = Number(digits(qEl.value)) || 0;
-        var nv = Math.max(0, cur + dl);
-        qEl.value = nv ? String(nv) : '';
-        calcRowAmt(si); updateDayTotal();
-        break;
-      }
       case 'wl-copy-last': copyLastWorklog(); break;
-      case 'wl-item': {
-        var ai = state.wlActive;
-        readWlRows();
-        var arows = ensureWlItems();
-        var arow = arows[ai];
-        if (!arow) break;
-        var label = el.getAttribute('data-v') || '';
-        var apr = Number(el.getAttribute('data-price')) || 0;
-        arow.item = label;
-        if (apr) {
-          arow.qty = arow.qty || '1';
-          arow.price = fmt(apr);
-          arow.amt = fmt(apr * (Number(digits(arow.qty)) || 1));
-          arow.pend = false;
-        }
-        renderWlItems();
-        break;
-      }
-      case 'wl-vendor': {
-        var vi = Number(el.getAttribute('data-i')) || 0;
-        readWlRows();
-        var vrows = ensureWlItems();
-        var vr = vrows[vi];
-        if (!vr) break;
-        vr.vendor = el.getAttribute('data-v') || '';
-        renderWlItems();
-        setActiveRow(vi);
-        break;
-      }
-      case 'wl-add-row': addWlRow(); break;
-      case 'wl-del-row': delWlRow(Number(el.getAttribute('data-i'))); break;
       case 'wl-bulk': bulkConfirm(el.getAttribute('data-pid'), el.getAttribute('data-date')); break;
       case 'wl-bulk-all': bulkConfirm('', ''); break;
-      case 'wl-save': saveWorklogForm(); break;
+      case 'wl-save': state.wlConf = el.getAttribute('data-v') === '미확정' ? '미확정' : '확정'; saveWorklogForm(); break;
       case 'wl-more': state.wlLimit += 60; renderWLList(); break;
       case 'wl-open': openSheet('wl', id); break;
       case 'wl-edit': openSheet('wl', id); break;
@@ -3611,7 +3830,7 @@ table.tbl thead th{border-bottom:1px solid var(--line);box-shadow:0 1px 0 var(--
       case 'dl-wl': state.wlPidF = state.sheet.id; go('worklog'); break;      case 'go-wl-here': {
         var pid = state.sheet.id;
         state.wlPid = pid; state.wlPidF = pid;
-        state.wlItems = null; state.wlActive = 0; state.wlTag = '';
+        state.wlItems = []; state.wlDraft = null; state.wlEdit = null; state.wlTag = '';
         go('worklog');
         break;
       }
