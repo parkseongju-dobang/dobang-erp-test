@@ -698,6 +698,10 @@ button:focus-visible,.chip:focus-visible,.tab:focus-visible,.kind:focus-visible,
 .ins-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;padding:8px 0 4px;border-bottom:1px dashed var(--line2)}
 .ins-grid .f{margin-bottom:0}
 .ins-grid .f>span{font-size:9.5px}
+/* 건설기계(대여보증)·석면분담금·임금채권부담금 — 보험료와 구분해 보이게 */
+.ins-grid.ded{padding:8px;border:1px dashed var(--amberL);border-radius:10px;background:var(--amberS);margin-bottom:6px}
+.ins-grid.ded .f>span{color:var(--amber);font-weight:700}
+.chg-file{display:block;margin-top:2px;color:var(--emerald);font-weight:650}
 .ins-grid .f input{padding:8px 9px;font-size:13px}
 .filebox{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border:1px dashed var(--line);border-radius:10px;padding:10px 11px;font-size:11.5px;color:var(--muted);background:var(--paper2);margin-top:10px}
 .file-ok{color:var(--ink2);font-weight:650;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -1146,8 +1150,45 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
   /* 데이터 세대 값 — 올리면 예전 시드 데이터에서 남은 저장분만 지우고
      사용자가 새로 등록한 공사·일보는 그대로 둔다. */
   var INIT_VER = '2026-12-13-empty.1';
-  var GROUPS = ['도방직영', '직영외', '협력사A', '협력사B'];
-  var GL = { '도방직영': '도방', '직영외': '직영외', '협력사A': '협력A', '협력사B': '협력B' };
+  /* 회사구분 = 계약서의 계약상대자(수급인·시공사) 회사명. 예전 저장값은 아래 표로 옮겨 읽는다. */
+  var GROUPS = ['도방건설', '청솔토건', '한빛포장', '대성개발'];
+  var GL = { '도방건설': '도방', '청솔토건': '청솔', '한빛포장': '한빛', '대성개발': '대성' };
+  var GROUP_OLD = { '도방직영': '도방건설', '도방직영외': '도방건설', '직영외': '도방건설', '신우협력': '청솔토건', '광평협력': '한빛포장' };
+  function gshort(g) { return GL[g] || String(g || ''); }
+  /* 회사명 다듬기 — '(주)'·'주식회사'·대표 이름을 떼고, 아는 회사는 정식 이름으로 맞춘다 */
+  function normCompany(s) {
+    var t = String(s == null ? '' : s).replace(/\s+/g, ' ').trim();
+    if (!t) return '';
+    t = t.replace(/^[\(（]주[\)）]\s*|^주식회사\s*|^㈜\s*|^[\(（]유[\)）]\s*|^유한회사\s*/, '').trim();
+    t = t.split(/\s*(?:대표|사장|대표이사|이사|소장|현장대리인|인\b|\()[\s\S]*/)[0].trim();
+    t = t.replace(/[\s,·]+$/, '').trim();
+    if (!t) return '';
+    if (GROUPS.indexOf(t) >= 0) return t;
+    if (/도방/.test(t)) return '도방건설';
+    if (/청솔/.test(t)) return '청솔토건';
+    if (/한빛/.test(t)) return '한빛포장';
+    if (/대성/.test(t)) return '대성개발';
+    return t.slice(0, 30);
+  }
+  /* 저장된 예전 구분값 → 회사명 (협력사 이름이 있으면 그 회사로) */
+  function normGroup(g, partner) {
+    var s = String(g == null ? '' : g).trim();
+    if (!s) return GROUPS[0];
+    if (GROUP_OLD[s]) {
+      if (/직영외/.test(s)) {
+        var pn = normCompany(partner);
+        if (pn && pn !== '도방건설') return pn;
+      }
+      return GROUP_OLD[s];
+    }
+    return normCompany(s) || GROUPS[0];
+  }
+  /* 화면에 보일 회사 목록 — 기본 회사 + 직접 입력한 회사 */
+  function groupsAll() {
+    var out = GROUPS.slice();
+    P.list.forEach(function (p) { if (p.group && out.indexOf(p.group) < 0) out.push(p.group); });
+    return out;
+  }
   var STATUSES = ['진행중', '대금청구예정', '청구완료', '준공완료', '중지'];
   var SC = { '진행중': 'live', '대금청구예정': 'bill', '청구완료': 'collect', '준공완료': 'done', '중지': 'stop' };
   var KINDS = ['자재', '폐기물', '장비', '직영 인력', '외주 인력', '외주업체', '경비'];
@@ -1165,6 +1206,10 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
   var DOC_ITEMS = DOC_START.concat(DOC_END);
   var SUPPLY_TYPES = ['관급', '사급'];
   var INS_ITEMS = [['jae', '산재보험'], ['goyong', '고용보험'], ['health', '건강보험'], ['pension', '국민연금'], ['retire', '퇴직공제'], ['etc', '기타']];
+  /* 건설기계대여보증·석면분담금·임금채권부담금 — 보험료와 따로 눌리지만 공사실행금액에서는 함께 빠진다 */
+  var DED_ITEMS = [['machinery', '건설기계(대여보증)'], ['asbestos', '석면분담금'], ['wageclaim', '임금채권부담금']];
+  var DED_KEYS = ['machinery', 'asbestos', 'wageclaim'];
+  function isDedKey(k) { return DED_KEYS.indexOf(String(k)) >= 0; }
   var CHG_KINDS = ['금액변경', '공기연장', '둘다'];
   var SUB_TYPES = ['직영', '하도급'];
   var WASTE_TYPES = ['사급', '관급', '해당없음'];
@@ -1362,6 +1407,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
       return { date: b.date || '', amount: Number(b.amount) || 0, paidDate: b.paidDate || '', paid: Number(b.paid) || 0, note: b.note || '' };
     });
     out.custom = !!p.custom;
+    out.group = normGroup(p.group, p.partner);
     out.supply = p.supply === '사급' ? '사급' : '관급';
     out.contractDate = p.contractDate || '';
     out.cfile = (p.cfile && typeof p.cfile === 'object') ? p.cfile : null;
@@ -1371,7 +1417,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     out.bidRate = (typeof p.bidRate === 'number' && isFinite(p.bidRate)) ? p.bidRate : null;
     out.changes = Array.isArray(p.changes) ? p.changes.map(normChange) : [];
     out.settle = (p.settle && typeof p.settle === 'object') ? p.settle : null;
-    out.subType = p.subType === '직영' || p.subType === '하도급' ? p.subType : (p.group === '도방직영' ? '직영' : '하도급');
+    out.subType = p.subType === '직영' || p.subType === '하도급' ? p.subType : (out.group === '도방건설' ? '직영' : '하도급');
     out.subPartner = p.subPartner || '';
     out.agent = (p.agent && typeof p.agent === 'object') ? { name: p.agent.name || '', phone: p.agent.phone || '' } : { name: '', phone: '' };
     out.fees = (p.fees && typeof p.fees === 'object') ? p.fees : {};
@@ -1538,7 +1584,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
   function subRate(p) {
     var r = PRATE[p.id];
     if (typeof r === 'number' && !isNaN(r)) return r;
-    return p.group === '도방직영' ? 1 : 0.95;
+    return p.group === '도방건설' ? 1 : 0.95;
   }
   /* --- 3단계: 보험료 공제 → 공급가 → 낙찰률 → 적용 기준액 --- */
   function insSum(ins) {
@@ -1546,19 +1592,31 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     INS_ITEMS.forEach(function (it) { s += Number((ins || {})[it[0]]) || 0; });
     return s;
   }
-  /* 당초 보험료: 직접 입력한 합계가 있으면 그것, 없으면 세부 항목 합 */
-  function p0Of(p) {
+  function dedSumOf(ins) {
+    var s = 0;
+    DED_ITEMS.forEach(function (it) { s += Number((ins || {})[it[0]]) || 0; });
+    return s;
+  }
+  /* 보험료 공제액 — 직접 입력한 합계가 있으면 그것, 없으면 세부 항목 합 */
+  function insBaseOf(p) {
     var direct = Number(p.insDirect) || 0;
     return direct > 0 ? direct : insSum(p.ins);
   }
-  /* 실제 정산 보험료: 정산 입력이 없으면 null */
-  function settleInsOf(p) {
+  /* 당초 공제 합계 = 보험료 + 건설기계·분담금 */
+  function p0Of(p) { return insBaseOf(p) + dedSumOf(p.ins); }
+  function settleInsBaseOf(p) {
     var st = p.settle;
     if (!st) return null;
     var direct = Number(st.direct) || 0;
     if (direct > 0) return direct;
     if (st.ins && typeof st.ins === 'object') return insSum(st.ins);
     return null;
+  }
+  /* 실제 정산 보험료 + 건설기계·분담금: 정산 입력이 없으면 null */
+  function settleInsOf(p) {
+    var base = settleInsBaseOf(p);
+    if (base === null) return null;
+    return base + dedSumOf(p.settle ? p.settle.ins : null);
   }
   function hasCost(p) {
     return p0Of(p) > 0 || (typeof p.bidRate === 'number');
@@ -1593,11 +1651,15 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
   }
   /* 적용 기준금액 = 공사실행금액(공급가) × 낙찰률 */
   function stdOf(p) { return Math.round(supplyOf(p) * bidRateOf(p)); }
-  /* 최종 대금청구 확정액(총액) = 적용 기준금액 × 1.1 + 보험료·관리비 정산 차액 */
+  /* 최종 대금청구 확정액(총액) = 적용 기준금액 × 1.1 + 보험료·건설기계·분담금·관리비 정산 차액 */
   function finalClaimOf(p) {
-    var p0 = p0Of(p), p1 = settleInsOf(p);
+    var ib0 = insBaseOf(p), ib1 = settleInsBaseOf(p);
+    var d0 = dedSumOf(p.ins), d1 = p.settle ? dedSumOf(p.settle.ins) : null;
     var f0 = feeSum(p), f1 = settleFeeOf(p);
-    return Math.round(stdOf(p) * 1.1) + ((p1 === null ? p0 : p1) - p0) + ((f1 === null ? f0 : f1) - f0);
+    return Math.round(stdOf(p) * 1.1) +
+      ((ib1 === null ? ib0 : ib1) - ib0) +
+      ((d1 === null ? d0 : d1) - d0) +
+      ((f1 === null ? f0 : f1) - f0);
   }
   function confOf(pid) {
     var a = WL.byPid[pid], s = 0;
@@ -1912,13 +1974,13 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     dday += '</section>';
 
     var grp = '<section class="card"><div class="card-h"><h2>회사별 요약</h2><span class="r">확정투입 기준</span></div><div class="grp">';
-    GROUPS.forEach(function (g) {
+    groupsAll().forEach(function (g) {
       var list = P.list.filter(function (p) { return p.group === g; });
       if (!list.length) return;
       var cAmt = 0, cf = 0, arS = 0, std = 0;
       list.forEach(function (p) { cAmt += p.contract; cf += confOf(p.id); arS += Math.max(ar(p), 0); std += stdOf(p); });
       grp += '<button class="grp-row" data-act="group" data-g="' + esc(g) + '">' +
-        '<span class="grp-tag">' + esc(GL[g]) + '</span>' +
+        '<span class="grp-tag">' + esc(gshort(g)) + '</span>' +
         '<span class="grp-name"><b>' + list.length + '건 · ' + compact(cAmt) + '</b><span>투입 ' + compact(cf) + ' · 원가율 ' + rateTxt(std ? cf / std : 0) + '</span></span>' +
         '<span class="grp-r"><b>' + compact(arS) + '</b><span>미수</span></span></button>';
     });
@@ -1972,12 +2034,14 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     return '<span class="row-tag ' + cls + '">완료</span>';
   }
   var RANK = { '대금청구예정': 0, '진행중': 1, '청구완료': 2, '중지': 3, '준공완료': 4 };
-  var GKEY = { '도방직영': 'navy', '직영외': 'teal', '협력사A': 'violet', '협력사B': 'amber' };
+  var GKEY = { '도방건설': 'navy', '청솔토건': 'teal', '한빛포장': 'violet', '대성개발': 'amber' };
   var GCOLORS = ['navy', 'teal', 'violet', 'amber'];
+  /* 목록에 없는 회사도 이름으로 색을 정해 준다(같은 회사는 늘 같은 색) */
   function gkey(g) {
     if (GKEY[g]) return GKEY[g];
-    var i = GROUPS.indexOf(g);
-    return GCOLORS[(i >= 0 ? i : 0) % GCOLORS.length];
+    var s = String(g || ''), n = 0;
+    for (var i = 0; i < s.length; i++) n += s.charCodeAt(i);
+    return GCOLORS[n % GCOLORS.length];
   }
   var STEP_NAMES = ['등록', '착공세팅', '투입', '변경', '정산'];
   function stepState(p) {
@@ -2022,7 +2086,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
   }
   function projectRow(p) {
     var cf = confOf(p.id);
-    var sub = p.client + ' · ' + p.supply + ' · ' + (p.group === '직영외' ? p.partner : GL[p.group]) + (cf ? ' · 투입 ' + compact(cf) : '');
+    var sub = p.client + ' · ' + p.supply + ' · ' + gshort(p.group) + (cf ? ' · 투입 ' + compact(cf) : '');
     return '<button class="row g-' + gkey(p.group) + ' s-' + SC[p.status] + '" data-pid="' + esc(p.id) + '">' +
       '<span class="row-main">' +
       '<span class="row-name"><span class="code">' + esc(p.id) + '</span>' +
@@ -2044,8 +2108,8 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
       '<div class="list-meta"><span id="pcount">—</span><select id="psort" aria-label="정렬">' +
       '<option value="urgent">급한 순</option><option value="amount">금액 큰 순</option>' +
       '<option value="end">준공일 빠른 순</option><option value="name">이름 순</option></select></div></div>';
-    html += '<div class="glegend">' + GROUPS.map(function (g) {
-      return '<span><i class="gd ' + gkey(g) + '"></i>' + esc(GL[g]) + ' ' + esc(g) + '</span>';
+    html += '<div class="glegend">' + groupsAll().map(function (g) {
+      return '<span><i class="gd ' + gkey(g) + '"></i>' + esc(g) + '</span>';
     }).join('') + '<em>좌측 색 = 회사 구분 · 아래 5칸 = 등록→착공세팅→투입→변경→정산</em></div>';
     html += '<section class="card" style="margin-top:6px"><div class="rows-head two"><span>현장 / 공사코드</span><span>계약금액 (총액) · 공급가 · 상태</span></div><div class="rows" id="prows"></div></section>';
     $('view').innerHTML = html;
@@ -2070,8 +2134,8 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
   function renderChips() {
     var gc = { '전체': P.list.length }, sc = { '전체': P.list.length };
     P.list.forEach(function (p) { gc[p.group] = (gc[p.group] || 0) + 1; sc[p.status] = (sc[p.status] || 0) + 1; });
-    $('chips-g').innerHTML = ['전체'].concat(GROUPS).map(function (k) {
-      return '<button class="chip" data-group="' + esc(k) + '" aria-pressed="' + (state.group === k) + '">' + esc(k === '전체' ? '전체' : GL[k]) + '<span class="n">' + (gc[k] || 0) + '</span></button>';
+    $('chips-g').innerHTML = ['전체'].concat(groupsAll()).map(function (k) {
+      return '<button class="chip" data-group="' + esc(k) + '" aria-pressed="' + (state.group === k) + '">' + esc(k) + '<span class="n">' + (gc[k] || 0) + '</span></button>';
     }).join('');
     $('chips-s').innerHTML = ['전체'].concat(STATUSES).map(function (k) {
       return '<button class="chip" data-status="' + esc(k) + '" aria-pressed="' + (state.status === k) + '">' + esc(k) + '<span class="n">' + (sc[k] || 0) + '</span></button>';
@@ -2092,7 +2156,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
   function projectOptions(sel) {
     var out = '<option value="">현장 선택…</option>';
     var FRM = { '진행중': 0, '대금청구예정': 1, '청구완료': 2, '중지': 3, '준공완료': 4 };
-    GROUPS.forEach(function (g) {
+    groupsAll().forEach(function (g) {
       var list = P.list.filter(function (p) { return p.group === g; })
         .sort(function (a, b) { return (FRM[a.status] + 9) - (FRM[b.status] + 9) || b.contract - a.contract; });
       if (!list.length) return;
@@ -2927,7 +2991,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
       body = '<div class="rows">' + rows.map(function (r) {
         return '<button class="site g-' + gkey(r.p.group) + '" data-pid="' + esc(r.p.id) + '"><span class="site-n"><span class="code">' + esc(r.p.id) + '</span>' + esc(r.p.name) + '</span>' +
           '<span class="site-r">' + compact(r.p.contract) + '</span>' +
-          '<span class="site-s">' + esc(r.p.client) + ' · ' + esc(GL[r.p.group]) + '</span>' +
+          '<span class="site-s">' + esc(r.p.client) + ' · ' + esc(gshort(r.p.group)) + '</span>' +
           '<span class="site-b"><span>적용 <b>' + fmt(r.std) + '</b></span><span>투입 <b>' + (r.conf ? fmt(r.conf) : '—') + '</b></span>' +
           '<span>원가율 <b>' + (r.conf ? rateTxt(r.rate) : '—') + '</b></span><span>차액 <b>' + (r.conf ? fmt(r.diff) : '—') + '</b></span><span>일보 <b>' + r.n + '</b></span></span></button>';
       }).join('') + '</div>';
@@ -3101,7 +3165,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
       html += '<label class="f" style="margin-top:10px"><span>서류 메모</span><textarea id="dv-docs" placeholder="예: 하자보증서 미발급 · 안전관리비 발행일 공란">' + esc(p.docs || '') + '</textarea></label>';
       html += '</div></section>';
 
-      html += '<section class="card"><div class="card-h"><h2>공정사진 <em>' + phs.length + '장</em></h2><span class="r">' + esc(GL[p.group]) + '</span></div><div class="card-b" style="padding-bottom:4px">' +
+      html += '<section class="card"><div class="card-h"><h2>공정사진 <em>' + phs.length + '장</em></h2><span class="r">' + esc(p.group) + '</span></div><div class="card-b" style="padding-bottom:4px">' +
         '<div class="chips" id="ph-tag" style="padding-top:0">' + PH_TAGS.map(function (k) {
           return '<button class="chip mini" data-act="ph-tag" data-k="' + k + '" aria-pressed="' + (state.phTag === k) + '">' + k + '</button>';
         }).join('') + '</div></div>';
@@ -3241,6 +3305,13 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
       return '<label class="f"><span>' + it[1] + '</span><input id="' + prefix + '-' + it[0] + '" inputmode="numeric" value="' + (v ? fmt(v) : '') + '" placeholder="0"></label>';
     }).join('') + '</div>';
   }
+  /* 건설기계(대여보증)·석면분담금·임금채권부담금 — 보험료와 구분해 따로 보여 준다 */
+  function dedFieldsHtml(prefix, obj) {
+    return '<div class="ins-grid ded">' + DED_ITEMS.map(function (it) {
+      var v = Number((obj || {})[it[0]]) || 0;
+      return '<label class="f"><span>' + it[1] + '</span><input id="' + prefix + '-' + it[0] + '" inputmode="numeric" value="' + (v ? fmt(v) : '') + '" placeholder="0"></label>';
+    }).join('') + '</div>';
+  }
   function fileBox(kind, rec) {
     var fname = kind === 'cfile' ? 'r-cfile' : 'r-efile';
     var pick = kind === 'cfile' ? '계약서 파일 선택' : '내역서 파일 선택';
@@ -3300,15 +3371,18 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
       '<div class="cl"><span>총공사비 (부가세 포함)</span><b id="cv-total">' + fmt(p.contract) + '</b></div>' +
       '<div class="cl"><span>공급가 (총액 ÷ 1.1)</span><b id="cv-vat">' + fmt(vatBase(p)) + '</b></div>' +
       insFieldsHtml('is', p.ins) +
-      '<div class="cl"><span>공제 보험료 합계</span><b id="cv-ins">' + fmt(p0) + '</b></div>' +
+      '<div class="cl"><span>공제 보험료 합계</span><b id="cv-ins">' + fmt(insBaseOf(p)) + '</b></div>' +
       '<div class="cl"><span>보험료 합계 직접 입력 <em class="mini">비우면 세부 합계</em></span><input id="is-direct" inputmode="numeric" value="' + (p.insDirect ? fmt(p.insDirect) : '') + '" placeholder="0"></div>' +
       feeFieldsHtml(p.fees) +
       '<div class="cl"><span>법정 관리비 합계</span><b id="cv-fees">' + fmt(f0) + '</b></div>' +
+      '<div class="sec-sub" style="margin:10px 0 4px">건설기계 · 분담금 공제 <em class="mini">실행금액에서 함께 뺍니다</em></div>' +
+      dedFieldsHtml('is', p.ins) +
+      '<div class="cl"><span>건설기계·분담금 합계</span><b id="cv-ded">' + fmt(dedSumOf(p.ins)) + '</b></div>' +
       '<div class="cl strong"><span>공사실행금액 (공급가 기준)</span><b id="cv-base">' + fmt(run) + '</b></div>' +
       '<div class="cl"><span>낙찰률 / 하도급 적용률 (%)</span><input id="bid-rate" inputmode="numeric" value="' + bidRateText(p) + '"></div>' +
       '<div class="cl strong"><span>적용 기준금액 (공급가 기준)</span><b id="cv-std">' + fmt(std) + '</b></div>' +
       '</div>' +
-      '<p class="hint" style="margin:6px 0 0">총액은 그대로 보여 주고, 계산은 공급가(총액 ÷ 1.1)에서 보험료·관리비를 뺀 뒤 낙찰률을 곱해 잡습니다. 투입금액도 공급가 기준으로 봅니다.</p>';
+      '<p class="hint" style="margin:6px 0 0">총액은 그대로 보여 주고, 계산은 공급가(총액 ÷ 1.1)에서 보험료·법정관리비·건설기계·분담금을 뺀 뒤 낙찰률을 곱해 잡습니다. 투입금액도 공급가 기준으로 봅니다.</p>';
   }
   /* ② 단기·무계약 — 총액만으로 실행금액 */
   function shortSecHtml(p, c) {
@@ -3421,20 +3495,27 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
   function settleBodyHtml(p) {
     var p0 = p0Of(p), f0 = feeSum(p), std = stdOf(p), bills = billed(p);
     var st = p.settle;
-    var p1 = settleInsOf(p), f1 = settleFeeOf(p);
-    var di = (p1 === null ? 0 : p1 - p0), df = (f1 === null ? 0 : f1 - f0);
-    var diff = di + df, fin = Math.round(std * 1.1) + diff, left = fin - bills;
+    var ib0 = insBaseOf(p), ib1 = settleInsBaseOf(p);
+    var d0 = dedSumOf(p.ins), d1 = st ? dedSumOf(st.ins) : null;
+    var f1 = settleFeeOf(p);
+    var di = (ib1 === null ? 0 : ib1 - ib0), dd = (d1 === null ? 0 : d1 - d0), df = (f1 === null ? 0 : f1 - f0);
+    var diff = di + dd + df, fin = Math.round(std * 1.1) + diff, left = fin - bills;
     return '<div class="calc">' +
-      '<div class="cl"><span>당초 보험료 (계약 시 공제)</span><b>' + fmt(p0) + '</b></div>' +
+      '<div class="cl"><span>당초 보험료 (계약 시 공제)</span><b>' + fmt(ib0) + '</b></div>' +
+      '<div class="cl"><span>당초 건설기계·분담금</span><b>' + fmt(d0) + '</b></div>' +
       '<div class="cl"><span>당초 법정관리비</span><b>' + fmt(f0) + '</b></div>' +
       '<div class="sec-sub" style="margin:12px 0 4px">실제 사용 · 정산액</div>' +
       insFieldsHtml('sf', st ? st.ins : null) +
       '<div class="cl"><span>보험료 정산 합계 <em class="mini">직접 입력 시 우선</em></span><input id="sf-direct" inputmode="numeric" value="' + (st && st.direct ? fmt(st.direct) : '') + '" placeholder="0"></div>' +
+      '<div class="sec-sub" style="margin:10px 0 4px">건설기계 · 분담금 실사용</div>' +
+      dedFieldsHtml('sf', st ? st.ins : null) +
       feeFieldsSettleHtml(st ? st.fees : null) +
       '<div class="cl"><span>관리비 정산 합계 <em class="mini">직접 입력 시 우선</em></span><input id="sf-fee-direct" inputmode="numeric" value="' + (st && st.feeDirect ? fmt(st.feeDirect) : '') + '" placeholder="0"></div>' +
-      '<div class="cl"><span>실제 보험료</span><b id="sv-ins">' + (p1 === null ? '—' : fmt(p1)) + '</b></div>' +
+      '<div class="cl"><span>실제 보험료</span><b id="sv-ins">' + (ib1 === null ? '—' : fmt(ib1)) + '</b></div>' +
+      '<div class="cl"><span>실제 건설기계·분담금</span><b id="sv-ded">' + (d1 === null ? '—' : fmt(d1)) + '</b></div>' +
       '<div class="cl"><span>실제 법정관리비</span><b id="sv-fees">' + (f1 === null ? '—' : fmt(f1)) + '</b></div>' +
       '<div class="cl"><span>보험료 정산 차액</span><b id="sv-diff-ins" class="' + (di > 0 ? 'plus' : (di < 0 ? 'neg' : '')) + '">' + (di > 0 ? '+' : '') + fmt(di) + '</b></div>' +
+      '<div class="cl"><span>건설기계·분담금 정산 차액</span><b id="sv-diff-ded" class="' + (dd > 0 ? 'plus' : (dd < 0 ? 'neg' : '')) + '">' + (dd > 0 ? '+' : '') + fmt(dd) + '</b></div>' +
       '<div class="cl"><span>관리비 정산 차액</span><b id="sv-diff-fees" class="' + (df > 0 ? 'plus' : (df < 0 ? 'neg' : '')) + '">' + (df > 0 ? '+' : '') + fmt(df) + '</b></div>' +
       '<div class="cl"><span>정산 차액 합계 (감액·증액)</span><b id="sv-diff" class="' + (diff > 0 ? 'plus' : (diff < 0 ? 'neg' : '')) + '">' + (diff > 0 ? '+' : '') + fmt(diff) + '</b></div>' +
       '<div class="cl"><span>적용 기준금액 (공급가 기준)</span><b id="sv-std">' + fmt(std) + '</b></div>' +
@@ -3479,7 +3560,8 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     var p0 = p0Of(p), base = supplyOf(p), std = stdOf(p), c = confOf(p.id);
     var rate = std ? c / std : 0;
     set('cv-total', fmt(p.contract));
-    set('cv-ins', fmt(p0));
+    set('cv-ins', fmt(insBaseOf(p)));
+    set('cv-ded', fmt(dedSumOf(p.ins)));
     set('cv-fees', fmt(feeSum(p)));
     set('cv-base', fmt(base));
     set('cv-std', fmt(std));
@@ -3492,14 +3574,17 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     set('iv-bal', fmt(std - c));
     set('iv-rate', rateTxt(rate));
     var iv = $('iv-prog'); if (iv) iv.style.width = Math.min(100, Math.round(rate * 100)) + '%';
-    var st = p.settle, p1 = settleInsOf(p), f1 = settleFeeOf(p);
-    var f0 = feeSum(p);
-    var di = (p1 === null ? 0 : p1 - p0), df = (f1 === null ? 0 : f1 - f0);
-    var diff = di + df, fin = Math.round(std * 1.1) + diff, bills = billed(p), left = fin - bills;
-    set('sv-ins', p1 === null ? '—' : fmt(p1));
+    var st = p.settle, ib1 = settleInsBaseOf(p), f1 = settleFeeOf(p);
+    var f0 = feeSum(p), d0 = dedSumOf(p.ins), d1 = st ? dedSumOf(st.ins) : null;
+    var di = (ib1 === null ? 0 : ib1 - insBaseOf(p)), dd = (d1 === null ? 0 : d1 - d0), df = (f1 === null ? 0 : f1 - f0);
+    var diff = di + dd + df, fin = Math.round(std * 1.1) + diff, bills = billed(p), left = fin - bills;
+    set('sv-ins', ib1 === null ? '—' : fmt(ib1));
+    set('sv-ded', d1 === null ? '—' : fmt(d1));
     set('sv-fees', f1 === null ? '—' : fmt(f1));
     var diEl = $('sv-diff-ins');
     if (diEl) { diEl.textContent = (di > 0 ? '+' : '') + fmt(di); diEl.className = di > 0 ? 'plus' : (di < 0 ? 'neg' : ''); }
+    var ddEl = $('sv-diff-ded');
+    if (ddEl) { ddEl.textContent = (dd > 0 ? '+' : '') + fmt(dd); ddEl.className = dd > 0 ? 'plus' : (dd < 0 ? 'neg' : ''); }
     var dfEl = $('sv-diff-fees');
     if (dfEl) { dfEl.textContent = (df > 0 ? '+' : '') + fmt(df); dfEl.className = df > 0 ? 'plus' : (df < 0 ? 'neg' : ''); }
     var dEl = $('sv-diff');
@@ -3527,11 +3612,11 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     }).join('') + '</ul>' : '<p class="bills-empty">메모가 없습니다.</p>';
 
     $('sheet-body').innerHTML =
-      '<div class="d-tags"><span class="tag">' + esc(GL[p.group]) + '</span>' +
+      '<div class="d-tags"><span class="tag">' + esc(p.group) + '</span>' +
       '<span class="tagtype' + (p.supply === '사급' ? ' sagup' : '') + '">' + esc(p.supply) + '</span>' +
       (p.shortJob ? '<span class="tagtype short">단기</span>' : '') +
       '<span class="tag mono">' + esc(p.id) + '</span>' +
-      (p.group === '직영외' && p.partner ? '<span class="tag">' + esc(p.partner) + '</span>' : '') +
+      (p.partner && p.partner !== p.group ? '<span class="tag">' + esc(p.partner) + '</span>' : '') +
       (hasCost(p) ? '<span class="tag">낙찰 ' + rateTxt(bidRateOf(p)) + '</span>' : (subRate(p) !== 1 ? '<span class="tag">하도급 ' + rateTxt(subRate(p)) + '</span>' : '<span class="tag">직영</span>')) + '</div>' +
       '<h2 class="d-name" id="sheet-title">' + esc(p.name) + '</h2>' +
       '<p class="d-client">' + esc(p.client) + (p.contractDate ? ' · 계약 ' + esc(p.contractDate) : '') + '</p>' +
@@ -3624,8 +3709,10 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     var LBL_PERIOD = ['공사기간', '계약기간', '수행기간', '용역기간'];
     var LBL_START = ['착공일자', '공사착공일', '실착공일', '착공예정일', '착공일', '착수일', '공사착수일'];
     var LBL_END = ['준공일자', '공사준공일', '준공예정일', '준공일', '공사완료일', '완료일'];
+    /* 회사구분 = 계약상대자(수급인·시공사) — 도급받는 회사. 발주처(수요기관)와 다르다. */
+    var LBL_COMPANY = ['계약상대자', '계약상대방', '계약상대업체', '수급인', '수급자', '시공사', '시공업체', '도급받는자', '계약업체', '회사명'];
     var ALL = [];
-    [LBL_NAME, LBL_CLIENT, LBL_AMOUNT, LBL_CDATE, LBL_PERIOD, LBL_START, LBL_END].forEach(function (a) {
+    [LBL_NAME, LBL_CLIENT, LBL_AMOUNT, LBL_CDATE, LBL_PERIOD, LBL_START, LBL_END, LBL_COMPANY].forEach(function (a) {
       a.forEach(function (k) { if (ALL.indexOf(k) < 0) ALL.push(k); });
     });
     /* 긴 이름부터 잘라야 '계약금액'이 '금액'보다 먼저 잡힌다 */
@@ -3768,7 +3855,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
       var lines = raw.split('\n').map(function (l) {
         return l.replace(/\t/g, ' ').replace(/ {2,}/g, ' ').trim();
       });
-      var out = { name: '', client: '', amount: 0, cdate: '', start: '', end: '', supply: '', hits: [] };
+      var out = { name: '', client: '', company: '', amount: 0, cdate: '', start: '', end: '', supply: '', hits: [] };
 
       var nameVals = valuesOf(lines, LBL_NAME);
       for (var i = 0; i < nameVals.length; i++) {
@@ -3802,7 +3889,8 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
         }
       }
       out.supply = supplyIn(raw, out.client);
-      ['name', 'client', 'amount', 'cdate', 'start', 'end', 'supply'].forEach(function (k) {
+      out.company = normCompany(valueOf(lines, LBL_COMPANY));
+      ['name', 'client', 'company', 'amount', 'cdate', 'start', 'end', 'supply'].forEach(function (k) {
         if (out[k]) out.hits.push(k);
       });
       return out;
@@ -3817,7 +3905,8 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
       cdate: ['계약일', '계약일자', '계약체결일', 'contractdate', 'cdate', 'signeddate'],
       start: ['착공일', '착수일', '시작일', 'start', 'startdate', 'begindate'],
       end: ['준공일', '완료일', '종료일', 'end', 'enddate', 'finishdate'],
-      supply: ['관급사급', '구분', 'supply', 'supplytype']
+      supply: ['관급사급', '구분', 'supply', 'supplytype'],
+      company: ['회사', '회사명', '시공사', '시공업체', '계약상대자', '수급인', 'contractor', 'company', 'vendor']
     };
     function flatPairs(obj, out, depth) {
       if (!obj || depth > 4) return out;
@@ -3838,7 +3927,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
       try { obj = JSON.parse(String(text)); } catch (e) { return null; }
       if (!obj || typeof obj !== 'object') return null;
       var pairs = flatPairs(obj, [], 0);
-      var out = { name: '', client: '', amount: 0, cdate: '', start: '', end: '', supply: '', hits: [] };
+      var out = { name: '', client: '', company: '', amount: 0, cdate: '', start: '', end: '', supply: '', hits: [] };
       function find(keys) {
         for (var i = 0; i < pairs.length; i++) {
           if (keys.indexOf(pairs[i][0]) < 0) continue;
@@ -3850,6 +3939,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
       }
       out.name = String(find(JK.name) || '').trim();
       out.client = String(find(JK.client) || '').trim();
+      out.company = normCompany(String(find(JK.company) || ''));
       var av = find(JK.amount);
       out.amount = typeof av === 'number' ? Math.round(av) : amountIn(String(av || ''));
       if (out.amount && out.amount < 10000) out.amount = 0;
@@ -3859,7 +3949,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
       var sv = String(find(JK.supply) || '');
       out.supply = /사급/.test(sv) ? '사급' : (/관급/.test(sv) ? '관급' : '');
       if (!out.supply) out.supply = supplyIn('', out.client);
-      ['name', 'client', 'amount', 'cdate', 'start', 'end', 'supply'].forEach(function (k) {
+      ['name', 'client', 'company', 'amount', 'cdate', 'start', 'end', 'supply'].forEach(function (k) {
         if (out[k]) out.hits.push(k);
       });
       return out;
@@ -4232,6 +4322,84 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
       { key: 'safe', labels: ['안전관리비'] },
       { key: 'quality', labels: ['품질관리비', '품질시험비'] }
     ];
+    /* 건설기계대여보증·석면분담금·임금채권부담금 — '건설기계 경비' 같은 공사비 줄과 헷갈리지 않게
+       같은 줄에 보증·분담금 같은 글자가 함께 있을 때만 공제액으로 본다. */
+    var DED_RULES = [
+      { key: 'machinery', labels: ['건설기계'], need: /대여|보증|보증서|보증금|공제/ },
+      { key: 'asbestos', labels: ['석면'], need: /분담금|부담금|보험료|공제/ },
+      { key: 'wageclaim', labels: ['임금채권'], need: /분담금|부담금|보장|공제/ }
+    ];
+    /* 표에서 '실사용' 열이 있으면 그 열의 값을, 없으면 그 줄의 마지막 금액을 쓴다 */
+    function dedFromGrids(grids) {
+      var out = {};
+      (grids || []).forEach(function (g) {
+        var col = usageColOf(g);
+        var rows = g.rows || [];
+        for (var r = 0; r < rows.length; r++) {
+          var row = rows[r] || [];
+          var joined = nospace(row.join(' '));
+          if (!joined) continue;
+          for (var i = 0; i < DED_RULES.length; i++) {
+            var rule = DED_RULES[i];
+            if (out[rule.key]) continue;
+            var hit = false;
+            for (var j = 0; j < rule.labels.length; j++) { if (joined.indexOf(rule.labels[j]) >= 0) { hit = true; break; } }
+            if (!hit || !rule.need.test(joined)) continue;
+            var v = 0;
+            if (col >= 0) {
+              var labelCol = -1;
+              for (var c = 0; c < row.length; c++) {
+                var cn = nospace(row[c]);
+                if (!cn) continue;
+                for (var k = 0; k < rule.labels.length; k++) { if (cn.indexOf(rule.labels[k]) >= 0) { labelCol = c; break; } }
+                if (labelCol >= 0) break;
+              }
+              if (labelCol >= 0 && col > labelCol) {
+                var cv = cellNum(row[col]);
+                if (cv) v = Math.abs(cv);
+              }
+            }
+            if (!v) v = bigMoney(row.join(' '));
+            if (v >= 1000) out[rule.key] = v;
+          }
+        }
+      });
+      return out;
+    }
+    function dedFromRows(rows) {
+      var out = {};
+      (rows || []).forEach(function (row) {
+        var cells = row || [];
+        var joined = cells.map(function (x) { return String(x == null ? '' : x); }).join(' ');
+        var flat = nospace(joined);
+        if (!flat) return;
+        for (var i = 0; i < DED_RULES.length; i++) {
+          var rule = DED_RULES[i];
+          if (out[rule.key]) continue;
+          var hit = false;
+          for (var j = 0; j < rule.labels.length; j++) { if (flat.indexOf(rule.labels[j]) >= 0) { hit = true; break; } }
+          if (!hit || !rule.need.test(flat)) continue;
+          var v = bigMoney(joined);
+          if (v >= 1000) out[rule.key] = v;
+        }
+      });
+      return out;
+    }
+    /* 엑셀 시트 하나의 총공사비/도급액 — 시트 고를 때 계약금액과 맞춰 본다 */
+    function gridTotal(grid) {
+      var rows = (grid && grid.rows) || [];
+      var best = 0;
+      for (var r = 0; r < rows.length; r++) {
+        var row = rows[r] || [];
+        var joined = nospace(row.join(' '));
+        if (!/총공사비|도급금액|계약금액|공사금액|총공사금액|합계금액/.test(joined)) continue;
+        for (var c = 0; c < row.length; c++) {
+          var v = cellNum(row[c]);
+          if (v && v >= 100000 && v > best) best = v;
+        }
+      }
+      return best;
+    }
     var INS_SPECS = [
       { key: 'jae', labels: ['산재보험료', '산재보험'] },
       { key: 'goyong', labels: ['고용보험료', '고용보험'] },
@@ -4354,6 +4522,11 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
       /* 개별 보험료가 있으면 합계(보험료) 항목은 버린다 */
       var indiv = ['jae', 'goyong', 'retire', 'pension', 'health'].filter(function (k) { return out.ins[k]; }).length;
       if (indiv >= 2) delete out.ins.etc;
+      /* 건설기계대여보증·석면분담금·임금채권부담금 */
+      var ded = (src.grids && src.grids.length) ? dedFromGrids(src.grids) : {};
+      var dedL = dedFromRows(rowsOf(src));
+      Object.keys(dedL).forEach(function (k) { if (!ded[k]) ded[k] = dedL[k]; });
+      Object.keys(ded).forEach(function (k) { out.ins[k] = ded[k]; });
 
       out.bidRate = rateNear(lines, ['낙찰률', '낙찰율', '투찰률', '투찰율']);
       out.waste = wasteIn(text);
@@ -4387,6 +4560,10 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
       ['jae', 'goyong', 'retire', 'pension', 'health', 'etc'].forEach(function (k) { if (got[k]) out.ins[k] = got[k]; });
       var indiv = ['jae', 'goyong', 'retire', 'pension', 'health'].filter(function (k) { return out.ins[k]; }).length;
       if (indiv >= 2) delete out.ins.etc;
+      var dedS = (src.grids && src.grids.length) ? dedFromGrids(src.grids) : {};
+      var dedS2 = dedFromRows(rowsOf(src));
+      Object.keys(dedS2).forEach(function (k) { if (!dedS[k]) dedS[k] = dedS2[k]; });
+      Object.keys(dedS).forEach(function (k) { out.ins[k] = dedS[k]; });
       /* 정산 차액 — '차액'이 적힌 줄을 먼저, 없으면 합계 줄의 마지막 음수 */
       var fromDiff = 0, fromSum = 0;
       for (var i = 0; i < lines.length; i++) {
@@ -4743,6 +4920,12 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
       out.quality = Math.round(Number(f.qualityCost) || 0);
       var other = Math.round(Number(f.otherInsurance) || 0);
       if (other > 0) out.ins.etc = other;
+      var dm = Math.round(Number(f.machineryGuarantee) || 0);
+      var da = Math.round(Number(f.asbestosFee) || 0);
+      var dw = Math.round(Number(f.wageClaimFee) || 0);
+      if (dm > 0) out.ins.machinery = dm;
+      if (da > 0) out.ins.asbestos = da;
+      if (dw > 0) out.ins.wageclaim = dw;
       out.bidRate = Number(f.bidRate) || 0;
       out.waste = WASTE_TYPES.indexOf(String(f.wasteType || '')) >= 0 ? String(f.wasteType) : '';
       out.agentName = String(f.siteManagerName || '').trim();
@@ -4765,6 +4948,12 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
       out.quality = Math.round(Number(f.usedQualityCost) || 0);
       var other = Math.round(Number(f.usedOtherInsurance) || 0);
       if (other > 0) out.ins.etc = other;
+      var dm2 = Math.round(Number(f.usedMachineryGuarantee) || 0);
+      var da2 = Math.round(Number(f.usedAsbestosFee) || 0);
+      var dw2 = Math.round(Number(f.usedWageClaimFee) || 0);
+      if (dm2 > 0) out.ins.machinery = dm2;
+      if (da2 > 0) out.ins.asbestos = da2;
+      if (dw2 > 0) out.ins.wageclaim = dw2;
       out.settledAmount = Math.round(Number(f.settledAmount) || 0);
       out.note = String(f.note || '').trim();
       ['safety', 'env', 'safe', 'quality'].forEach(function (k) { if (out[k]) out.hits.push(k); });
@@ -4872,9 +5061,10 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     }
     function fromOcr(f) {
       f = f || {};
-      var out = { name: '', client: '', amount: 0, cdate: '', start: '', end: '', supply: '', hits: [] };
+      var out = { name: '', client: '', company: '', amount: 0, cdate: '', start: '', end: '', supply: '', hits: [] };
       out.name = String(f.name || '').trim();
       out.client = String(f.client || '').trim();
+      out.company = normCompany(String(f.company || f.contractor || ''));
       out.amount = Math.round(Number(f.contract) || 0);
       if (out.amount < 10000) out.amount = 0;
       out.cdate = firstDate([String(f.contractDate || '')]);
@@ -4883,7 +5073,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
       var t = String(f.type || '');
       out.supply = /사급/.test(t) ? '사급' : (/관급/.test(t) ? '관급' : '');
       if (!out.supply) out.supply = supplyIn('', out.client);
-      ['name', 'client', 'amount', 'cdate', 'start', 'end', 'supply'].forEach(function (k) {
+      ['name', 'client', 'company', 'amount', 'cdate', 'start', 'end', 'supply'].forEach(function (k) {
         if (out[k]) out.hits.push(k);
       });
       return out;
@@ -4914,7 +5104,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
         var opts = {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ mode: mode || 'contract', mimeType: pack.mime, base64: pack.b64, filename: file.name || '' })
+          body: JSON.stringify({ mode: (mode === 'settle' ? 'settlement' : (mode || 'contract')), mimeType: pack.mime, base64: pack.b64, filename: file.name || '' })
         };
         if (ctrl) opts.signal = ctrl.signal;
         return fetch(OCR_URL, opts).then(function (res) {
@@ -4938,13 +5128,13 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
       ocr: ocr, fromOcr: fromOcr,
       parseCost: parseCost, parseSettle: parseSettle, fromCost: fromCost, fromSettle: fromSettle,
       parseAmend: parseAmend, parseAmendJSON: parseAmendJSON, fromOcrAmend: fromOcrAmend,
-      hasXLSX: hasXLSX, sheetGrids: sheetGrids, gridLines: gridLines,
-      labels: { name: LBL_NAME, client: LBL_CLIENT, amount: LBL_AMOUNT, cdate: LBL_CDATE, start: LBL_START, end: LBL_END }
+      hasXLSX: hasXLSX, sheetGrids: sheetGrids, gridLines: gridLines, gridTotal: gridTotal,
+      labels: { name: LBL_NAME, client: LBL_CLIENT, company: LBL_COMPANY, amount: LBL_AMOUNT, cdate: LBL_CDATE, start: LBL_START, end: LBL_END }
     };
   })();
 
-  var CT_LABELS = { name: '공사명', client: '발주처', amount: '계약금액', cdate: '계약일', start: '착공일', end: '준공일', supply: '관급/사급' };
-  var CT_INPUTS = { name: 'n-name', client: 'n-client', amount: 'n-amount', cdate: 'n-cdate', start: 'n-start', end: 'n-end', supply: 'n-supply' };
+  var CT_LABELS = { name: '공사명', client: '발주처', company: '회사구분', amount: '계약금액', cdate: '계약일', start: '착공일', end: '준공일', supply: '관급/사급' };
+  var CT_INPUTS = { name: 'n-name', client: 'n-client', company: 'n-group', amount: 'n-amount', cdate: 'n-cdate', start: 'n-start', end: 'n-end', supply: 'n-supply' };
   var ctTimer = null;
   var ctSeq = 0;   // 파일을 바꾸거나 화면을 닫으면 늦게 온 AI 응답을 버린다
 
@@ -5371,7 +5561,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
   }
   function mergeDoc(dst, r) {
     if (!r) return dst;
-    ['safety', 'env', 'safe', 'quality', 'bidRate', 'waste', 'agentName', 'agentPhone', 'subcontract', 'partnerName', 'settledAmount', 'note', 'totalCost'].forEach(function (k) {
+    ['safety', 'env', 'safe', 'quality', 'bidRate', 'waste', 'agentName', 'agentPhone', 'subcontract', 'partnerName', 'settledAmount', 'note', 'totalCost', 'sheetNote'].forEach(function (k) {
       if (!dst[k] && r[k]) dst[k] = r[k];
     });
     Object.keys(r.ins || {}).forEach(function (k) { if (!dst.ins[k]) dst.ins[k] = r.ins[k]; });
@@ -5406,8 +5596,15 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
   function applyDocResult(p, r, mode) {
     var out = { lines: [], totalCost: 0, note: '' };
     var insKeys = Object.keys(r.ins || {});
-    var insSum = 0;
-    insKeys.forEach(function (k) { insSum += Number(r.ins[k]) || 0; });
+    var insSum = 0, dedSum = 0;
+    insKeys.forEach(function (k) {
+      var v = Number(r.ins[k]) || 0;
+      if (isDedKey(k)) dedSum += v; else insSum += v;
+    });
+    var insLine = function (into) {
+      if (insSum) into.push('보험료 ' + fmt(insSum) + '원');
+      if (dedSum) into.push('건설기계·분담금 공제 ' + fmt(dedSum) + '원');
+    };
     if (mode === 'cost') {
       var fee = {};
       if (r.safety) { fee.safety = r.safety; out.lines.push('산업안전보건관리비 ' + fmt(r.safety) + '원'); }
@@ -5420,9 +5617,10 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
       }
       if (insKeys.length) {
         /* 보험료는 한 서류에서 온 값으로 통째로 바꿈다(항목별 ↔ 합계가 섞여 두 번 잡히지 않게) */
-        p.ins = {};
+        p.ins = p.ins || {};
+        Object.keys(p.ins).forEach(function (k) { if (!isDedKey(k)) delete p.ins[k]; });
         insKeys.forEach(function (k) { p.ins[k] = r.ins[k]; });
-        out.lines.push('보험료 ' + fmt(insSum) + '원');
+        insLine(out.lines);
       }
       if (r.bidRate) { p.bidRate = Math.round(r.bidRate * 1000) / 1000; out.lines.push('낙찰률 ' + rateTxt(p.bidRate / 100)); }
       if (r.waste) { p.waste = r.waste; out.lines.push('폐기물 ' + r.waste); }
@@ -5438,7 +5636,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     if (r.env) { sf.env = r.env; out.lines.push('환경보전비 ' + fmt(r.env) + '원'); }
     if (r.safe) { sf.safe = r.safe; out.lines.push('안전관리비 ' + fmt(r.safe) + '원'); }
     if (r.quality) { sf.quality = r.quality; out.lines.push('품질관리비 ' + fmt(r.quality) + '원'); }
-    if (insKeys.length) out.lines.push('보험료 ' + fmt(insSum) + '원');
+    if (insKeys.length) insLine(out.lines);
     if (Object.keys(sf).length || insKeys.length || r.settledAmount || r.note) {
       p.settle = p.settle || {};
       if (Object.keys(sf).length) {
@@ -5446,7 +5644,8 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
         Object.keys(sf).forEach(function (k) { p.settle.fees[k] = sf[k]; });
       }
       if (insKeys.length) {
-        p.settle.ins = {};
+        p.settle.ins = p.settle.ins || {};
+        Object.keys(p.settle.ins).forEach(function (k) { if (!isDedKey(k)) delete p.settle.ins[k]; });
         insKeys.forEach(function (k) { p.settle.ins[k] = r.ins[k]; });
       }
       if (r.note) { p.settle.note = r.note; out.note = r.note; }
@@ -5455,6 +5654,28 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     return out;
   }
 
+  /* 엑셀 한 파일에 설계내역서·착공내역서가 함께 있으면 착공내역서를 읽는다.
+     ① 이름에 '착공'이 들어간 시트 → ② 총공사비가 등록 계약금액과 1% 안으로 맞는 시트 → ③ 그냥 첫 시트 */
+  function pickCostGrids(grids, contract) {
+    var list = (grids || []).slice();
+    if (list.length <= 1) return { grids: list, note: '' };
+    var named = list.filter(function (g) { return /착공/.test(String(g.name || '')); });
+    var pool = named.length ? named : list;
+    var best = null, bestDiff = Infinity, bestTotal = 0;
+    var c = Number(contract) || 0;
+    pool.forEach(function (g) {
+      var t = CT.gridTotal(g);
+      if (!t || !c) return;
+      var d = Math.abs(t - c) / c;
+      if (d < bestDiff) { bestDiff = d; best = g; bestTotal = t; }
+    });
+    var chosen = best || pool[0];
+    var name = String(chosen.name || '').trim();
+    var note = name ? "'" + name + "' 시트에서 읽음" : '';
+    if (best && bestDiff <= 0.01) note += ' · 계약금액 ' + fmt(bestTotal) + '원과 일치';
+    else if (named.length) note += ' (설계 시트 건너뜀)';
+    return { grids: [chosen], note: note };
+  }
   /* 여러 파일을 차례로 읽어 결과를 합친다. seq 가 바뀌면(다른 화면·새 읽기) 늦게 온 응답은 버린다. */
   function docRead(p, files, mode) {
     var pid = p.id;
@@ -5480,6 +5701,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
         docMsgSet(mode, 'warn', head + '에서 금액을 찾지 못했습니다.<br>아래 칸에 직접 넣거나, 내용을 복사해 붙여넣고 [붙여넣은 내용에서 자동 읽기]를 눌러 주세요.' + tail);
       } else if (mode === 'cost') {
         var msg = '<b>' + (aiOk ? '🤖 AI가 ' : '') + head + '에서 ' + info.lines.length + '개 항목을 채웠습니다</b> — ' + esc(info.lines.join(' · ')) + '. 눈으로 확인해 주세요.';
+        if (merged.sheetNote) msg += '<br>📑 ' + esc(merged.sheetNote);
         if (info.totalCost && p.contract && Math.abs(info.totalCost - p.contract) > Math.max(1000, p.contract * 0.002)) {
           msg += '<br>문서의 총공사비 ' + fmt(info.totalCost) + '원이 등록된 계약금액 ' + fmt(p.contract) + '원과 다릅니다 — ①에서 확인해 주세요.';
         }
@@ -5527,10 +5749,23 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
       CT.read(file).then(function (res) {
         if (!alive()) return;
         if (res && res.ok && res.text && String(res.text).replace(/\s/g, '').length > 4) {
+          var useGrids = res.grids || null;
+          var sheetNote = '';
+          if (mode === 'cost' && useGrids && useGrids.length) {
+            var pick = pickCostGrids(useGrids, p.contract);
+            useGrids = pick.grids;
+            sheetNote = pick.note;
+          }
+          var srcLines = (useGrids && useGrids.length) ? CT.gridLines(useGrids) : String(res.text).split('\n');
           var r = mode === 'cost'
-            ? CT.parseCost({ lines: String(res.text).split('\n'), grids: res.grids || null })
-            : CT.parseSettle({ lines: String(res.text).split('\n'), grids: res.grids || null });
-          if (r && r.hits.length >= 2) { mergeDoc(merged, r); next(); return; }
+            ? CT.parseCost({ lines: srcLines, grids: useGrids })
+            : CT.parseSettle({ lines: srcLines, grids: useGrids });
+          if (r && r.hits.length >= 2) {
+            if (sheetNote) merged.sheetNote = sheetNote;
+            mergeDoc(merged, r);
+            next();
+            return;
+          }
         }
         if (!canAiFile(file)) { failed.push(file.name || '파일'); next(); return; }
         aiStep(file, 1);
@@ -5604,9 +5839,8 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     var mode = state.newMode || '';
     var dv = function (id, def) { return d[id] !== undefined && d[id] !== '' ? d[id] : (def === undefined ? '' : def); };
     var dateDef = function (id) { return dv(id, todayISO()); };
-    var opts = GROUPS.map(function (g) {
-      return '<option value="' + esc(g) + '"' + (g === dv('n-group', GROUPS[0]) ? ' selected' : '') + '>' + esc(g) + '</option>';
-    }).join('');
+    /* 회사구분 = 계약서의 계약상대자(시공사) 회사명 — 목록에 없으면 그대로 입력하면 된다 */
+    var glist = groupsAll();
     var sopts = STATUSES.map(function (s) {
       return '<option value="' + esc(s) + '"' + (s === dv('n-status', '진행중') ? ' selected' : '') + '>' + esc(s) + '</option>';
     }).join('');
@@ -5647,7 +5881,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
       html += '<section class="sec ct-step"><div class="sec-head"><h3>③ 확인하고 등록</h3>' +
         '<span class="sum">자동으로 채운 값도 고칠 수 있습니다</span></div>' +
         '<div class="f2"><label class="f"><span>관급 / 사급' + ctBadge('supply') + '</span><select id="n-supply">' + typopts + '</select></label>' +
-        '<label class="f"><span>회사 구분</span><select id="n-group">' + opts + '</select></label></div>' +
+        '<label class="f"><span>회사 구분' + ctBadge('company') + '</span><input type="text" id="n-group" list="n-group-list" value="' + esc(dv('n-group', GROUPS[0])) + '" placeholder="계약서의 회사명"><datalist id="n-group-list">' + glist.map(function (g) { return '<option value="' + esc(g) + '"></option>'; }).join('') + '</datalist></label></div>' +
         '<label class="f"><span>공사명 *' + ctBadge('name') + '</span><input type="text" id="n-name" value="' + esc(dv('n-name')) + '" placeholder="예: 2027년 상반기 보도정비공사"></label>' +
         '<label class="f"><span>발주처 *' + ctBadge('client') + '</span><input type="text" id="n-client" value="' + esc(dv('n-client')) + '" placeholder="예: A구청"></label>' +
         '<label class="f"><span>계약금액 (원, 부가세 포함) *' + ctBadge('amount') + '</span><input type="text" inputmode="numeric" id="n-amount" value="' + esc(dv('n-amount')) + '" placeholder="0"></label>' +
@@ -5657,7 +5891,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
         '<div class="f2"><label class="f"><span>준공일 *' + ctBadge('end') + '</span><input type="date" id="n-end" value="' + esc(dateDef('n-end')) + '"></label>' +
         '<label class="f"><span>진행상태</span><select id="n-status">' + sopts + '</select></label></div>' +
         '<div class="f2"><label class="f"><span>하도급률 (%)</span><input type="text" inputmode="numeric" id="n-rate" value="' + esc(dv('n-rate', '95')) + '"></label>' +
-        '<label class="f"><span>협력사 (직영외)</span><input type="text" id="n-partner" value="' + esc(dv('n-partner')) + '" placeholder="예: 협력사A"></label></div>' +
+        '<label class="f"><span>시공사·협력사 (선택)</span><input type="text" id="n-partner" value="' + esc(dv('n-partner', '')) + '" placeholder="예: 청솔토건"></label></div>' +
         '<label class="f"><span>메모</span><textarea id="n-memo" placeholder="계약 조건, 담당자 등">' + esc(dv('n-memo')) + '</textarea></label>' +
         '</section>';
     } else if (mode === 'no') {
@@ -5669,7 +5903,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
         '<p class="hint ct-split" id="n-amt-split"></p>' +
         '<div class="f2"><label class="f"><span>착공일 *</span><input type="date" id="n-start" value="' + esc(dateDef('n-start')) + '"></label>' +
         '<label class="f"><span>준공일 *</span><input type="date" id="n-end" value="' + esc(dateDef('n-end')) + '"></label></div>' +
-        '<div class="f2"><label class="f"><span>회사 구분</span><select id="n-group">' + opts + '</select></label>' +
+        '<div class="f2"><label class="f"><span>회사 구분</span><input type="text" id="n-group" list="n-group-list" value="' + esc(dv('n-group', GROUPS[0])) + '" placeholder="회사명"><datalist id="n-group-list">' + glist.map(function (g) { return '<option value="' + esc(g) + '"></option>'; }).join('') + '</datalist></label>' +
         '<label class="f"><span>진행상태</span><select id="n-status">' + sopts + '</select></label></div>' +
         '<p class="hint" style="margin-top:-2px">단기·무계약으로 등록되어 계약서·원가계산서 단계는 생략됩니다.</p>' +
         '</section>';
@@ -5696,7 +5930,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     if (!start || !end) { toast('착공일과 준공일을 넣어 주세요'); return; }
     if (end < start) { toast('준공일이 착공일보다 빠릅니다'); return; }
     var id = 'NEW-' + String(Date.now()).slice(-6);
-    var group = $('n-group') ? $('n-group').value : GROUPS[0];
+    var group = normCompany($('n-group') ? $('n-group').value : '') || GROUPS[0];
     var supply = $('n-supply') && $('n-supply').value === '사급' ? '사급' : '관급';
     var partner = ($('n-partner') && $('n-partner').value.trim()) || group;
     var cDate = ($('n-cdate') && $('n-cdate').value) || start;

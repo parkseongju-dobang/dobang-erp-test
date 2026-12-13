@@ -23,6 +23,9 @@
   **사진(jpg·png)·글자 없는 스캔 PDF**는 Supabase 서버의 AI(Gemini)가 읽습니다 — 「🤖 AI가 스캔 계약서를 읽는 중...」 표시 뒤 10~20초면 7개 칸이 채워집니다.
   바깥 네트워크가 막힌 환경에서 AI 호출이 실패하면 「스캔 파일은 PC 웹 버전에서 AI로 읽을 수 있습니다」 안내가 뜨고 직접 입력하면 됩니다.
   ③ 자동으로 채운 값을 눈으로 확인·수정하고 **등록**하면 끝. **계약서 없음(단기·무계약)** 은 공사명·발주처·총액·기간만 입력합니다.
+- **회사구분 = 계약서의 회사명**: 새 공사 등록의 `회사 구분`이 `도방건설`·`주원종합토건`·`신우토건`·`광평산업개발` 같은 **계약상대자(시공사) 회사명**으로 바뀌었습니다(직영·협력 구분 없음). 계약서를 올리면 **계약상대자 회사명이 자동으로 채워지고**, 목록에 없는 회사도 그대로 입력해 쓸 수 있습니다(목록·필터·회사별 요약에 자동 추가).
+- **② 착공서류 — 설계내역서가 아니라 착공내역서**: 엑셀 한 파일에 `설계내역서`와 `착공내역서`가 같이 있으면 **이름에 '착공'이 들어간 시트**를 먼저 읽고, 없으면 **총공사비가 등록된 계약금액과 1% 안으로 맞는 시트**를 읽습니다. 어느 시트를 읽었는지 안내줄에 `📑 '착공내역서' 시트에서 읽음 · 계약금액 121,000,000원과 일치`처럼 표시됩니다.
+- **건설기계·석면분담금·임금채권부담금 공제**: ② 공제 영역과 ⑤ 정산 영역에 **건설기계(대여보증)·석면분담금·임금채권부담금** 칸이 생겼습니다(기타 보험료와 구분). 넣거나 자동으로 읽으면 **공사실행금액(공급가)에서 함께 빠지고**, ⑤에서는 실사용 정산액과의 차액이 최종 대금청구액에 반영됩니다.
 - **② 착공세팅 — 착공서류 자동 읽기**: 원가계산서·내역서뿐 아니라 **착공계·현장대리인계·하도급계약서를 한 묶음으로(여러 파일·여러 장, 큰 PDF까지)** 올릴 수 있습니다.
   엑셀·글자 PDF는 브라우저에서 바로, 사진·스캔 PDF는 AI가 읽어 **법정관리비 4종(산업안전보건·환경보전·안전·품질관리비) · 보험료(산재·고용·퇴직공제 등) · 낙찰률 · 폐기물 구분(관급/사급/해당없음) · 현장대리인 성명·연락처 · 하도급/직영 · 협력사명**을 채우고 **공사실행금액(공급가)을 바로 다시 계산**합니다.
   올린 파일명은 공사에 기록되고, 같은 서류를 다시 올려도 값이 겹치지 않습니다.
@@ -37,10 +40,10 @@
 
 | 단계 | 받는 파일 | 채우는 값 |
 |---|---|---|
-| ① 새 공사 등록 | `.xlsx` `.xls` `.csv` `.pdf` `.txt` `.json` · 사진·스캔 PDF(AI) | 공사명·발주처·관급/사급·계약금액·계약일·착공일·준공일 |
-| ② 착공세팅 | `.xlsx` `.xls` `.csv` `.pdf` · 사진·스캔 PDF(AI) · 붙여넣기 · 여러 파일 | 법정관리비 4종·보험료·낙찰률·폐기물 구분·현장대리인·하도급/직영·협력사 |
+| ① 새 공사 등록 | `.xlsx` `.xls` `.csv` `.pdf` `.txt` `.json` · 사진·스캔 PDF(AI) | 공사명·발주처·**회사구분(계약상대자 회사명)**·관급/사급·계약금액·계약일·착공일·준공일 |
+| ② 착공세팅 | `.xlsx` `.xls` `.csv` `.pdf` · 사진·스캔 PDF(AI) · 붙여넣기 · 여러 파일 | 법정관리비 4종·보험료·**건설기계(대여보증)·석면분담금·임금채권부담금**·낙찰률·폐기물 구분·현장대리인·하도급/직영·협력사 |
 | ④ 변경계약 | `.xlsx` `.xls` `.csv` `.pdf` `.txt` `.json` · 사진·스캔 PDF(AI) · 붙여넣기 | 변경 후 계약금액(또는 증감액)·변경 준공일·변경일자·변경사유·변경 구분 |
-| ⑤ 준공정산 | `.xlsx` `.xls` `.csv` `.pdf` · 사진·스캔 PDF(AI) · 붙여넣기 · 여러 파일 | 실사용 관리비 4종·실사용 보험료·정산 차액 대조 |
+| ⑤ 준공정산 | `.xlsx` `.xls` `.csv` `.pdf` · 사진·스캔 PDF(AI) · 붙여넣기 · 여러 파일 | 실사용 관리비 4종·실사용 보험료·**건설기계·석면·임금채권 실사용**·정산 차액 대조 |
 
 - 엑셀은 SheetJS(Apache-2.0)로 **페이지 안에서** 읽습니다 — 서버에 올리지 않습니다.
 - 사진·스캔 PDF만 Supabase AI(`ocr-contract`)로 보내고, 미니앱처럼 바깥 네트워크가 막힌 곳에서는 엑셀·글자 PDF만 읽습니다(안내 문구 표시).
@@ -66,16 +69,16 @@ python3 build_empty_site.py test     # dobang-erp-test/index.html (가명·누�
 ```
 
 테스트 빌드는 실제 협력사 이름을 가명(협력사A/B)으로 바꾸고, 실제 공사명·발주처·거래처·계약 총액이 들어 있지 않은지 빌드 때 점검합니다.
-검증: `node .test/empty_state_test.js draft` (또는 `test`) — 0건 초기화, 예전 시드 정리, 새 공사 등록(① 계약서 유무 · ② 계약서 자동 읽기) → 착공세팅 → 일보 → 변경 → 정산 → 청구 흐름 **138개 검사**(일보 날짜×현장 하루 묶음 카드·접기/펼치기·하루치 확정 포함).
-자동 읽기는 붙여넣기·TXT·JSON·PDF(압축 스트림·ToUnicode 글꼴·UTF-16 문자)에 더해 **엑셀 계약서(.xlsx)·원가계산서(.xlsx/.xls)·정산내역서(.xlsx)·변경계약서(.xlsx) → 관리비·보험료·낙찰률·현장대리인·실사용액·변경금액 채움과 즉시 재계산**, 스캔본 AI OCR(계약/착공/정산/변경 모드·호출 본문·여러 장 묶음·네트워크 차단 안내)까지 시험합니다.
+검증: `node .test/empty_state_test.js draft` (또는 `test`) — 0건 초기화, 예전 시드 정리, 새 공사 등록(① 계약서 유무 · ② 계약서 자동 읽기) → 착공세팅 → 일보 → 변경 → 정산 → 청구 흐름 **158개 검사**(일보 날짜×현장 하루 묶음 카드·접기/펼치기·하루치 확정 포함).
+자동 읽기는 붙여넣기·TXT·JSON·PDF(압축 스트림·ToUnicode 글꼴·UTF-16 문자)에 더해 **엑셀 계약서(.xlsx)·원가계산서(.xlsx/.xls)·정산내역서(.xlsx)·변경계약서(.xlsx) → 관리비·보험료·낙찰률·현장대리인·실사용액·변경금액 채움과 즉시 재계산**, 스캔본 AI OCR(계약/착공/정산/변경 모드·호출 본문·여러 장 묶음·네트워크 차단 안내), **설계내역서+착공내역서 공존 시트 선택**, **건설기계·석면분담금·임금채권부담금 3종 공제(②·⑤·AI)**까지 시험합니다.
 테스트용 엑셀·PDF는 `.test/make_xlsx_fixtures.py` · `.test/make_pdf_fixtures.py` 로 만듭니다(전부 가상 자료).
 
 ## AI OCR 서버 (Supabase Edge Function)
 
 - 주소: `https://bootynkreubgttkahely.supabase.co/functions/v1/ocr-contract` (프로젝트 `dobang-erp`)
 - 입력 `{ mode?, mimeType, base64, filename }` (약 10MB까지) → 출력 `{ ok: true, mode, fields: {...}, meta }`
-  - `mode: "contract"`(기본) → `{ name, client, type, contract, contractDate, start, end }`
-  - `mode: "cost"` → `{ totalCost, bidRate, safetyCost, envCost, safeMgmtCost, qualityCost, otherInsurance, wasteType, siteManagerName, siteManagerPhone, subcontract, partnerName }`
-  - `mode: "settlement"` → `{ usedSafetyCost, usedEnvCost, usedSafeMgmtCost, usedQualityCost, usedOtherInsurance, settledAmount, note }`
+  - `mode: "contract"`(기본) → `{ name, client, company, type, contract, contractDate, start, end }`
+  - `mode: "cost"` → `{ totalCost, bidRate, safetyCost, envCost, safeMgmtCost, qualityCost, otherInsurance, machineryGuarantee, asbestosFee, wageClaimFee, wasteType, siteManagerName, siteManagerPhone, subcontract, partnerName }`
+  - `mode: "settlement"`(별칭 `settle`) → `{ usedSafetyCost, usedEnvCost, usedSafeMgmtCost, usedQualityCost, usedOtherInsurance, usedMachineryGuarantee, usedAsbestosFee, usedWageClaimFee, settledAmount, note }`
   - `mode: "amendment"` → `{ beforeContract, afterContract, changeAmount, beforeEnd, changeEnd, amendDate, reason, kind }`
 - Gemini API 키는 Supabase Edge Function 시크릿(`GEMINI_API_KEY`)에만 있고, 이 페이지에는 URL 외에 아무 키도 들어 있지 않습니다.
