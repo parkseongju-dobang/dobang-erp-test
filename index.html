@@ -1385,6 +1385,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     costText: '', costMsg: '', costMsgKind: '', costAuto: false,
     settleText: '', settleMsg: '', settleMsgKind: '', settleAuto: false,
     chgFile: null, chgText: '', chgMsg: '', chgMsgKind: '', chgAuto: false,
+    claimEdit: null,
     docSeq: 0,
     sheet: null
   };
@@ -1651,15 +1652,25 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
   }
   /* 적용 기준금액 = 공사실행금액(공급가) × 낙찰률 */
   function stdOf(p) { return Math.round(supplyOf(p) * bidRateOf(p)); }
-  /* 최종 대금청구 확정액(총액) = 적용 기준금액 × 1.1 + 보험료·건설기계·분담금·관리비 정산 차액 */
+  /* 최종 대금청구 확정액(총액) = 최종 계약총액(부가세 포함) ± 정산 차액.
+     실행투입대비율(적용 기준액)은 투입률·잔액을 보는 값이지 청구액의 기준이 아니다. */
   function finalClaimOf(p) {
     var ib0 = insBaseOf(p), ib1 = settleInsBaseOf(p);
     var d0 = dedSumOf(p.ins), d1 = p.settle ? dedSumOf(p.settle.ins) : null;
     var f0 = feeSum(p), f1 = settleFeeOf(p);
-    return Math.round(stdOf(p) * 1.1) +
+    return (Number(p.contract) || 0) +
       ((ib1 === null ? ib0 : ib1) - ib0) +
       ((d1 === null ? d0 : d1) - d0) +
       ((f1 === null ? f0 : f1) - f0);
+  }
+  /* ⑤ 청구 적용 금액 — 기본은 최종 계약총액 ± 정산 차액, 수기로 고친 값이 있으면 그 값 */
+  function claimAmountOf(p) {
+    var e = state.claimEdit;
+    if (e && e.pid === p.id) {
+      var v = Number(digits(e.value)) || 0;
+      if (v > 0) return v;
+    }
+    return finalClaimOf(p);
   }
   function confOf(pid) {
     var a = WL.byPid[pid], s = 0;
@@ -3277,6 +3288,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
         state.costText = ''; state.costMsg = ''; state.costMsgKind = ''; state.costAuto = false;
         state.settleText = ''; state.settleMsg = ''; state.settleMsgKind = ''; state.settleAuto = false;
         chgClearForm();
+        state.claimEdit = null;
         state.docSeq++;
       }
       renderDetail(s.id);
@@ -3499,7 +3511,9 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     var d0 = dedSumOf(p.ins), d1 = st ? dedSumOf(st.ins) : null;
     var f1 = settleFeeOf(p);
     var di = (ib1 === null ? 0 : ib1 - ib0), dd = (d1 === null ? 0 : d1 - d0), df = (f1 === null ? 0 : f1 - f0);
-    var diff = di + dd + df, fin = Math.round(std * 1.1) + diff, left = fin - bills;
+    var diff = di + dd + df, fin = (Number(p.contract) || 0) + diff;
+    var applyAmt = claimAmountOf(p), left = applyAmt - bills;
+    var applyShown = (state.claimEdit && state.claimEdit.pid === p.id) ? state.claimEdit.value : fmt(Math.max(applyAmt, 0));
     return '<div class="calc">' +
       '<div class="cl"><span>당초 보험료 (계약 시 공제)</span><b>' + fmt(ib0) + '</b></div>' +
       '<div class="cl"><span>당초 건설기계·분담금</span><b>' + fmt(d0) + '</b></div>' +
@@ -3518,9 +3532,9 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
       '<div class="cl"><span>건설기계·분담금 정산 차액</span><b id="sv-diff-ded" class="' + (dd > 0 ? 'plus' : (dd < 0 ? 'neg' : '')) + '">' + (dd > 0 ? '+' : '') + fmt(dd) + '</b></div>' +
       '<div class="cl"><span>관리비 정산 차액</span><b id="sv-diff-fees" class="' + (df > 0 ? 'plus' : (df < 0 ? 'neg' : '')) + '">' + (df > 0 ? '+' : '') + fmt(df) + '</b></div>' +
       '<div class="cl"><span>정산 차액 합계 (감액·증액)</span><b id="sv-diff" class="' + (diff > 0 ? 'plus' : (diff < 0 ? 'neg' : '')) + '">' + (diff > 0 ? '+' : '') + fmt(diff) + '</b></div>' +
-      '<div class="cl"><span>적용 기준금액 (공급가 기준)</span><b id="sv-std">' + fmt(std) + '</b></div>' +
-      '<div class="cl"><span>적용 기준금액의 총액 (×1.1)</span><b id="sv-gross">' + fmt(Math.round(std * 1.1)) + '</b></div>' +
+      '<div class="cl"><span>최종 계약금액 (총액, 부가세 포함)</span><b id="sv-contract">' + fmt(p.contract) + '</b></div>' +
       '<div class="cl strong"><span>최종 대금청구 확정액 (총액)</span><b id="sv-final">' + fmt(fin) + '</b></div>' +
+      '<div class="cl"><span>청구 적용 금액 <em class="mini">수기 수정 가능 · 기본 = 최종 계약총액 ± 정산 차액</em></span><input id="sv-apply" inputmode="numeric" value="' + esc(applyShown) + '" placeholder="' + fmt(Math.max(fin, 0)) + '"></div>' +
       '<div class="cl"><span>이미 청구한 금액</span><b id="sv-billed">' + fmt(bills) + '</b></div>' +
       '<div class="cl"><span>청구에 적용할 잔액</span><b id="sv-left">' + (left > 0 ? fmt(left) : '—') + '</b></div>' +
       '</div>' +
@@ -3549,7 +3563,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
       '<p class="hint" style="margin:0 0 8px">보험료·법정관리비의 실사용·정산액을 넣으면 당초 공제액과의 차액이 최종 대금청구액에 반영됩니다.</p>' +
       settleBodyHtml(p) +
       (applied ? '<p class="hint" style="margin:6px 0 0">' + esc(applied.date) + '에 ' + fmt(applied.amount) + '원을 최종 청구로 넣었습니다. 아래 청구 이력에서 고칠 수 있어요.</p>'
-        : '<p class="hint" style="margin:6px 0 0">최종 청구액(총액) = 적용 기준금액 × 1.1 + 보험료·법정관리비 정산 차액.</p>') +
+        : '<p class="hint" style="margin:6px 0 0">최종 청구액(총액) = <b>최종 계약총액 ± 정산 차액</b>(감액이면 빼고 증액이면 더합니다). 실행투입대비율·적용 기준액은 투입률과 잔액을 보는 값이고, 청구액은 계약총액 기준입니다.</p>') +
       '<div class="sec-sub">대금청구 · 수금 이력</div>' +
       '<div class="bills">' + bills + '</div>' +
       (state.billForm ? form : '<button class="addbtn" data-act="bill-new">+ 청구 · 수금 행 추가</button>') +
@@ -3577,7 +3591,8 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     var st = p.settle, ib1 = settleInsBaseOf(p), f1 = settleFeeOf(p);
     var f0 = feeSum(p), d0 = dedSumOf(p.ins), d1 = st ? dedSumOf(st.ins) : null;
     var di = (ib1 === null ? 0 : ib1 - insBaseOf(p)), dd = (d1 === null ? 0 : d1 - d0), df = (f1 === null ? 0 : f1 - f0);
-    var diff = di + dd + df, fin = Math.round(std * 1.1) + diff, bills = billed(p), left = fin - bills;
+    var diff = di + dd + df, fin = (Number(p.contract) || 0) + diff, bills = billed(p);
+    var applyAmt = claimAmountOf(p), left = applyAmt - bills;
     set('sv-ins', ib1 === null ? '—' : fmt(ib1));
     set('sv-ded', d1 === null ? '—' : fmt(d1));
     set('sv-fees', f1 === null ? '—' : fmt(f1));
@@ -3589,9 +3604,10 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     if (dfEl) { dfEl.textContent = (df > 0 ? '+' : '') + fmt(df); dfEl.className = df > 0 ? 'plus' : (df < 0 ? 'neg' : ''); }
     var dEl = $('sv-diff');
     if (dEl) { dEl.textContent = (diff > 0 ? '+' : '') + fmt(diff); dEl.className = diff > 0 ? 'plus' : (diff < 0 ? 'neg' : ''); }
-    set('sv-std', fmt(std));
-    set('sv-gross', fmt(Math.round(std * 1.1)));
+    set('sv-contract', fmt(p.contract));
     set('sv-final', fmt(fin));
+    var applyEl = $('sv-apply');
+    if (applyEl && !(state.claimEdit && state.claimEdit.pid === p.id)) applyEl.value = fmt(Math.max(fin, 0));
     set('sv-billed', fmt(bills));
     set('sv-left', left > 0 ? fmt(left) : '—');
     var btn = $('claim-btn');
@@ -6419,11 +6435,14 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
       case 'claim-apply': {
         if (!p) break;
         if (!p.settle) { toast('⑤에서 실제 사용·정산액을 먼저 넣어 주세요'); break; }
-        var fin = finalClaimOf(p);
+        var applyRaw = $('sv-apply') ? String($('sv-apply').value || '') : '';
+        var applyTyped = Number(digits(applyRaw)) || 0;
+        var fin = applyTyped > 0 ? applyTyped : finalClaimOf(p);
         var left = fin - billed(p);
-        if (left <= 0) { toast('이미 청구한 금액이 최종 확정액 ' + fmt(fin) + '원을 넘습니다'); break; }
+        if (left <= 0) { toast('이미 청구한 금액이 ' + fmt(fin) + '원을 넘습니다'); break; }
         confirmTap(el, 'claim-' + p.id, function () {
           p.bills.push({ date: p.settle.date || todayISO(), amount: left, paidDate: '', paid: 0, note: '보험료 정산 반영 최종 대금청구' });
+          state.claimEdit = null;
           var moved = false;
           if (p.status === '대금청구예정' || p.status === '진행중') { p.status = '청구완료'; moved = true; }
           p.settle.applied = { date: todayISO(), amount: left };
@@ -6681,6 +6700,16 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
       if (e.target.id === 'r-spaste') { state.settleText = e.target.value; return; }
       if (e.target.id === 'ch-paste') { chgPasteChanged(e.target.value); return; }
       if (e.target.id === 'ch-after' || e.target.id === 'ch-amt') { chgFieldChanged(e.target.id); return; }
+      if (e.target.id === 'sv-apply') {
+        state.claimEdit = { pid: p.id, value: e.target.value };
+        var typed = Number(digits(e.target.value)) || 0;
+        var leftNow = (typed > 0 ? typed : finalClaimOf(p)) - billed(p);
+        var leftEl = $('sv-left');
+        if (leftEl) leftEl.textContent = leftNow > 0 ? fmt(leftNow) : '—';
+        var btnEl = $('claim-btn');
+        if (btnEl) btnEl.textContent = '청구 이력에 적용' + (leftNow > 0 ? ' · ' + fmt(leftNow) + '원' : '');
+        return;
+      }
       if (e.target.id === 'd-contract') {
         p.contract = Number(digits(e.target.value)) || 0;
       }
