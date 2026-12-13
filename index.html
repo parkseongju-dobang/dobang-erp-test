@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#0B416E">
-<title>도방건설 ERP v2 · 빈 상태 테스트</title>
+<title>도방건설 ERP · 13개 메뉴 표본</title>
 <style>
 /* =====================================================================
    도방 공사 ERP — design system v2
@@ -975,6 +975,101 @@ table.tbl tbody tr:nth-child(even) td{background:rgba(11,65,110,.022)}
 table.tbl thead th{border-bottom:1px solid var(--line);box-shadow:0 1px 0 var(--navy) inset}
 .rows-head{border-bottom:1px solid var(--navy)}
 
+
+/* ================= 13개 메뉴 공통 ================= */
+.snav-grp{padding:14px 11px 4px;font-size:9px;font-weight:800;letter-spacing:.12em;color:#7f9cba;text-transform:uppercase}
+.snav-grp:first-child{padding-top:2px}
+.tabbar{grid-template-columns:repeat(6,1fr)}
+.menu-all{display:none;position:fixed;inset:0;z-index:66;background:var(--paper);overflow-y:auto;padding:calc(env(safe-area-inset-top) + 16px) 16px calc(28px + env(safe-area-inset-bottom))}
+.menu-all.open{display:block}
+.menu-all-h{display:flex;align-items:center;justify-content:space-between;padding:0 2px 12px;border-bottom:1px solid var(--line)}
+.menu-all-h b{font-size:16px;font-weight:800;letter-spacing:-.03em}
+.menu-x{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--paper2);color:var(--muted);font-size:13px}
+.menu-grp{padding:14px 0 6px}
+.menu-grp>span{display:block;font-size:10px;font-weight:800;letter-spacing:.1em;color:var(--faint);margin-bottom:8px}
+.menu-item{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:12px 12px;border-radius:12px;border:1px solid var(--line);background:var(--paper);margin-bottom:6px}
+.menu-item svg{width:19px;height:19px;color:var(--blue);flex:0 0 auto}
+.menu-item b{font-size:13.5px;font-weight:700;letter-spacing:-.02em}
+.menu-item.on{background:var(--blueS);border-color:var(--blue)}
+.menu-foot{padding:18px 2px 0;font-size:10.5px;color:var(--faint);line-height:1.7}
+.flowbar{display:flex;align-items:stretch;gap:4px;overflow-x:auto;padding:12px var(--pad) 2px;-webkit-overflow-scrolling:touch}
+.flowstep{flex:0 0 auto;border:1px solid var(--line);background:var(--paper);border-radius:11px;padding:8px 11px;text-align:center;min-width:66px}
+.flowstep b{display:block;font-size:11.5px;font-weight:750;letter-spacing:-.02em;color:var(--ink2)}
+.flowstep span{display:block;font-size:9px;color:var(--faint);margin-top:2px;white-space:nowrap}
+.flowstep.on{background:var(--navy);border-color:var(--navy)}
+.flowstep.on b,.flowstep.on span{color:#fff}
+.flowarrow{align-self:center;color:var(--faint);font-style:normal;font-size:11px;flex:0 0 auto}
+.pickbar{display:flex;align-items:flex-end;gap:10px;padding:12px var(--pad) 2px;flex-wrap:wrap}
+.pickbar-f{flex:1 1 260px;margin:0}
+.pickbar-acts{display:flex;gap:6px;flex-wrap:wrap}
+.dp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.dp-stat{border:1px solid var(--line2);background:var(--paper2);border-radius:12px;padding:11px 12px;min-width:0}
+.dp-stat span{display:block;font-size:10px;font-weight:700;color:var(--muted)}
+.dp-stat b{display:block;font-family:var(--mono);font-size:16px;font-weight:650;letter-spacing:-.03em;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dp-stat b.neg{color:var(--rose)}
+.dp-stat i{display:block;font-style:normal;font-size:9.5px;color:var(--faint);margin-top:3px}
+.prog.wide{margin:10px var(--pad) 0}
+.money-legend{background:var(--paper2);border:1px solid var(--line2);border-radius:10px;padding:9px 11px;margin:10px 0 0;font-size:10.5px}
+.money-legend b{color:var(--ink2)}
+.docdot{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:7px;background:var(--paper3);color:var(--faint);font-weight:800;font-size:11px}
+.docdot.on{background:var(--emeraldS);color:var(--emerald)}
+.tbl td.nowrap{white-space:nowrap}
+.tbl-empty{text-align:center!important;color:var(--muted);font-family:var(--sans)!important;padding:22px 10px!important}
+.linkname{color:var(--blue-ink);font-weight:700;text-align:left;text-decoration:underline;text-underline-offset:2px;font-size:12.5px}
+.code{display:block;font-family:var(--mono);font-size:9px;color:var(--faint);letter-spacing:-.02em;margin-top:2px}
+.segtabs{display:flex;gap:2px;margin:12px var(--pad) 0;background:var(--paper3);border-radius:12px;padding:3px}
+.segtab{flex:1;border-radius:9px;padding:9px 6px;font-size:12px;font-weight:700;color:var(--muted);letter-spacing:-.02em}
+.segtab.on{background:var(--paper);color:var(--navy);box-shadow:0 1px 4px rgba(11,23,39,.12)}
+.pay-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 10px;padding:12px 16px;border-top:1px solid var(--line2);align-items:center}
+.pay-row:first-child{border-top:none}
+.pay-l{min-width:0}
+.pay-r{text-align:right}
+.pay-form{display:flex;gap:5px;align-items:center;margin-top:5px}
+.pay-form input{width:104px;border:1px solid var(--line);border-radius:9px;padding:8px 9px;font-size:12px;font-family:var(--mono);text-align:right}
+.att-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.att-box{border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--paper2);min-width:0}
+.att-h{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:7px}
+.att-h b{font-size:11.5px;font-weight:750;letter-spacing:-.02em}
+.att-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:92px;border:1px dashed var(--line);border-radius:9px;color:var(--faint);font-size:10.5px;background:var(--paper)}
+.att-empty svg{width:20px;height:20px;opacity:.6}
+.att-img{display:block;border-radius:9px;overflow:hidden;border:1px solid var(--line);background:var(--paper)}
+.att-img img{width:100%;height:92px;object-fit:cover;display:block}
+.att-pdf{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:92px;border:1px solid var(--line);border-radius:9px;background:var(--paper);color:var(--ink2);font-size:10px;padding:6px;text-align:center}
+.att-pdf svg{width:20px;height:20px;color:var(--rose)}
+.att-pdf span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.att-btn{margin-top:7px;display:block;text-align:center;font-size:10.5px;padding:8px 10px}
+.wl-desc{font-size:12px;color:var(--muted);line-height:1.75;margin:0 0 13px;letter-spacing:-.01em}
+.wl-saverow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px solid var(--line2)}
+.wl-modelab{font-size:11px;font-weight:750;color:var(--ink2);letter-spacing:-.02em}
+.wl-saverow .wlsave{flex:1 1 260px;display:flex;gap:6px}
+.wl-saverow .wlsave .btn{flex:1}
+.phtags{gap:6px}
+.chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.chip.on .n{background:rgba(255,255,255,.2);color:#fff}
+.step7 .stepno{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:6px;background:var(--paper3);font-family:var(--mono);font-size:10px;color:var(--muted);margin-right:2px}
+.step7.done .stepno{background:var(--emeraldS);color:var(--emerald)}
+.card-h.sub{background:var(--paper2);padding-top:9px;padding-bottom:9px}
+.card-h.sub h2{font-size:11.5px;color:var(--muted)}
+.t-ready{background:var(--paper3);color:var(--muted)}
+.t-live{background:var(--blueS);color:var(--blue-ink)}
+@media (min-width:760px){
+  .dp-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .att-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+/* 인쇄 — 검수표 한 장만 */
+#print-sheet{display:none}
+@media print{
+  body>*{display:none!important}
+  body>#print-sheet{display:block!important;padding:18mm 14mm;color:#000;background:#fff;font-size:11pt}
+  #print-sheet h1{font-size:20pt;margin:0 0 12pt;letter-spacing:-.02em}
+  #print-sheet table.pt{width:100%;border-collapse:collapse;font-size:10pt}
+  #print-sheet table.pt th,#print-sheet table.pt td{border:1px solid #333;padding:6pt 8pt;text-align:left;vertical-align:top}
+  #print-sheet table.pt th{background:#eee;width:22%}
+  #print-sheet table.pt2{width:100%;border-collapse:collapse;font-size:9pt}
+  #print-sheet table.pt2 td{border:1px solid #999;padding:4pt 6pt}
+  #print-sheet .pfoot{margin-top:14pt;font-size:8pt;color:#555}
+}
+
 /* ================= responsive ================= */
 @media (min-width:760px){
   :root{--pad:24px}
@@ -997,7 +1092,9 @@ table.tbl thead th{border-bottom:1px solid var(--line);box-shadow:0 1px 0 var(--
   .side-brand .dbmark{width:46px;height:34px;background:rgba(255,255,255,.10)}
   .side-brand b{font-size:13.5px;font-weight:800;letter-spacing:-.03em;display:block;color:#fff}
   .side-brand span{display:block;font-size:9px;color:#a9c1d6;letter-spacing:.12em;margin-top:3px}
-  .side-nav{display:flex;flex-direction:column;gap:3px}
+  .side-nav{display:flex;flex-direction:column;gap:3px;overflow-y:auto;min-height:0;padding-bottom:8px;scrollbar-width:thin}
+  .side-nav::-webkit-scrollbar{width:6px}
+  .side-nav::-webkit-scrollbar-thumb{background:rgba(255,255,255,.18);border-radius:99px}
   .snav{
     display:flex;align-items:center;gap:10px;padding:10px 11px;border-radius:10px;
     color:var(--dim);font-size:12.5px;font-weight:600;width:100%;text-align:left;
@@ -1067,11 +1164,11 @@ table.tbl thead th{border-bottom:1px solid var(--line);box-shadow:0 1px 0 var(--
   <aside class="side">
     <div class="side-brand">
       <span class="dbmark" aria-hidden="true"><img class="dbimg" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFwAAABFCAYAAADHNoELAAAM00lEQVR42u2ce6xdRRWHv733uacPSAMGBFLAGKSVAj6CDyAIPkCxBiMkihCuNFgRFBXjW6i1LYJoImAQHxEQIvWB4iugoiYQE+QRhUigvUDAKGhFFIJYeuk5e/nHXtOuM2f2ntkXeu5p6Ep2zr3nzOxZs2bNmvVbs2YyESGBMn0ASu//pBe0IPHa9X/LGnj060tNH2bCt2vb8pCZ90iNXAbayVoKXIBcH5/xrEZwWeBd7rcc6AcYFK++L+jc61xTJ1258jlQhLJG0H4/swD/AtBp0Viun6cAp2vdzfopCR1yDXfM+/4L3Ac8CvwbuAv4K/Cw1yEn4D5wMHABsBuwCeiaASn0uwnlJ1ceixZKVerTBXrAQ8D9yt9NwPqGAZjQ9hw/+ZBcRCT1KUSkIyKrZDT0cxE5TUT2EZGutp+JSC4iO4vId2R2qC8i14jIUSqPXJ9M5ZTp95mR3Za/8xnYsJzR0HHA5arxvwFOBhYoD5uA5cDewC8YLeXKy03A74DXBdaHvik7VDmV3LTpMXo6Erhap/U5wE76/QbgBOAI4LFZ4usm4BJgZ6OQmTHB2UwF3t8GHklbKoBVwL+AFUYJbgMWAhfPEl8fBG4HFhmeypDn1FbDx4UmgM/pYnuE6eQngaOA6VngabEuqIvVMci8RbW1wPMx0HCfdtUpvcJo0h+AQ4GpWeLpLuCFxrTM2IaLmdbjRiuAu4H5qlV3A69Wl3PU1AFuDiykrYCPnRa597fv6IfADR6Y8QHNIaqtLweOB141w84+CRyuUzvzFq8mROpjDTygdwhwInCS+v8p9E3gLH/tayNwPLfQF3Kp2l8GBGrRlrVtualrZ9t84B3AGSrANtQHXqFCl4Bg6+C91KBi3yJMAl8D5ibwsq+CuC2Iuq2Giwo1q9EYi6x8yOsLPQR9xRN8rvbwPGBZC6H3VCvv0Y52FQE2xWu6ZrHNa7yMTBfs3YEbgSURPr6nyLycqYZPqL1c0VBmHfBP1YC+GSQxkHlav+sqiCmAXwN/VpAzHRDMgcDXgcMSeX1agdHjNQMcC5a5MEQ/ELgq1O++Vb2SJtob+McWobeA9rlC1hUjgM9TInK2iOyibXYU2k/o99OJ77k7AL99KF4XwrBQPdfvC1OmEJF9RaQX4WG1CUu08lKcnZ0YwUq/CLhI0eMqRZZuQbtUzcWGhPccBHzV86ykxrbb6GXPmw0uoNX3QOAjwPkRHt5t228bFylH7IsXwGcV0k8aftep/bw34R1nAksbvKVQCLcutl54ZQX4ciRSuj8wz72zrcBnC/gUGsj6gWH+SbXn6xPqf0M9n9xTtKJhEEJOQ98TvuhasTZhps1Iw2dT6Kir6OImABvVbYwBnD2Bj3vBpcx4InmLcIZ4Gi6KdpvopTMV+DjEUw5QAR9kwM4JnttXh0b3MprqNgxCmydS0/fMmxHu/wcT/PHMwdDnWrvXa1BpngohN4uRC++6zpYafGpLXXUjFwFPadxkOXBVpN5qqt0qtx5tbkDKMTyC0fRNCbiANgLPWmj5cuCOAACySHRCmXCex0LgjQrrj0vkaQ/gjzpdS7Wj7wLe1lBnmUYZH2F40zfWb2kwLwsSFGRGJiXVfveM++Q+7X7htH63WT//RrXBcILa22sS23kJcK7h7UziGyTLjaAL80kAGfsuY10WQQz83NZW4EJzikIoCNTzVvbS66QNLrmB6KkLuIxqN6Wf0N7nVctzRXRrIuXf67mIWY0N95++F5Cz/L8l0uYT29JL6QaEbN2qskZLbAyjr3HtXRMWJIArjGAujpRdqAtv7oGa1P5ZiJ/rWrU0Uud2995tsSFct+JLjfaUnh9sbf9GjWs/GmnztcBrVAgbge8nmhUfzNStWSFb7vj8aKStKdu/Ue3AZy1mT+YNxOPAmxLqnmEW5fMiZY827fUI72ZJIOLpezJL1KQ10WVWCUcl8DbhXwJwer3GVJpokq17iVPAfyK+/Fztf9cs6v7AZzXaXgC7qDcWox/bvo2TwH03LfMCRV/UsG8TnWT+/kmk7Mv0c7OB6QQ0WszAO0xxgAbP5kTa+KHy3BsnDfe3wsqAeXELbiwyd6Sp+/tI2WONEMsGc+LwSq7+9kqquH038v5nNJwwMHs6Y6ThpdfBnul0Xzt8FVXSTR291QzSnZH2dvX88LKmzGLgxcAxVBlXqZvoFwJ/N30ZO4G77atnDIN2z9N5LVMNQGM3FUgvIYp4lj7bgm7RMMJQOHucbLizp5kXpyi9aX5DAvrEgJVR03oNL/Q9ZRkbgddtCNQtYk9E3vcCU/aOEfflPsUNTzGcuD+WGp7iy8dsaDlL/D1MlfG1ieHsWRlHgfsItG4WlIkDkzI4zyXtTZXUaRXDX4u2Kw1PDZ7ZRKWdRszjGqqtwMK4g91x1fBUkxJLg7vT+PZLZoHPSbZueA/l03e2M4HnwJsj5TZpR+dHyq0DrlUTZRN++uqeOrC1F9W5ojYpd1dQxcDX+Says52ZlKURhHersfGvTIhxrCGcYBryMLpUCZ0XUO02xehHysNmu3DmIxTWs9XuAnhnpNz1RkBHRsr+ia3x+T7DJzz876epdqX2B76SwPMBOkADA5cHVnY/xuH/XiZOffd+GysJRd5sBK7uXS5gdHKk7esMf8dGyj4UWB/6DMfnLXgp1cf+FPCeRHg/0OeccFi0LoCT6ufaDWM7RetO6jrb2TEC6HoCuS7S5mPAA8Y7OTTC3z3egNb1WwKIsUeVGbs6wtOewNvNAjrQUFbz5Gb0IR6StLbQr2/DnNT42xbmO2FcbCB7HX3BuGLLI2V/ZdorE5XIn6mibd4SqXecVbTYTocVQpao4Tb2UQQGrsdgxlPuxU5s3QI4VQFFE21U/9dtYH8iUv5ahvPUaTCv1Gh8CXw6Uv4UH9rXpXqFzq2XCQttweDOvW9e/AGQgPa4gfgS8O0E7TtHhZ5pLGPPBFtvY+95opA7DMbuxbh/ddRha1bB4LFkkw8dyp3OzLHmrj5zRWSOPnPNEW2ba42Xa23zrfPAb4WIHCQityTmgN+r7bu87vWR8jeYnPG6/tPQ/8zkezt5rI60ebiThdOoDsOJjqFFLve0vWdcp76ZZrnR6k4AcmeeF1JoucXAlVSn0FJOOvTVVXQ5MJPEk3LO92aqUH9uqc6Wl56W3xipc4xV91yn4H6kp+zaXYyJQNy5Z94tgQ66xW13qqTMRVTJNLu39M9PZ+tGw3zgW5Hyjyo4sjzYdSd2NMXPsXHCn0gws1sELsCLiKfcjhudrUCkrx36ZQJy/oxZsEvPm5IGb8t3GjKjdDnxjY6+XTT7VJlBV29Hwv4I1dETN9suSoh13EeVs2hPy9mU5ZBHFlo8C+MQFIkoeiCZ0+1af5jZuSmiLZ1KdU7STdUTgQ8l1Huf0TRrGja3DEGUni0vgDck+v0DKQL/S/BfZ5OmNBi01nT4ROC7CXUvNbY785BjkRj7EQYvLXCzI1c+mujBLe/0jsZN6JG9caKeiKw0xwedW7oysf4GEVlgj+4FXNYmN9j/rmOODXbU5YtR17mhGF/YveSIMRH0w3rd0wKvkwvUl06lAwN4oDBnT1MEbuvZv7sisi7S/uX23GfHW6U7OvXWJkTmtgU9oCHWm9l6tZK9tu8wheV7JL5vUt3GvsEFOcO5hEXC+mVdQfdciDkwVUM/w7vcwL7AMTSf6oKAknAab0a7GLddYGy+SK5x5qfx0nq99y+kOva9tEWbl+ia5OLauTeA9jqSMiGmknkgaVJBWhNtAPbBHjdsgK2FZ6vs/3nAFBU1ZfLAb1mgzcIc755QuH6UiFw1A3N0pXcTXMgmZw3mhJpQRKHH0VNvlJv0Qh0DlxtkNcH/fgD6hm6KSHGtmi5YzHRmHU11U9qpVLl9belK4AMmzFCSdqNn7Le5uvFwbiIf9yuKHthicybFdxFtLHuV/j1tHP55VDmAdSam7vCRi7l0zbvcJu1+LWxzHf2FKkU4D5gKu10mAd86N7Ye7e8cqp3/g3VrrQ0tUbA1kE9jbTgB6CqKQE9iB7WhZVTH1IeuIbEabrXc3jE7n+rauu4OOSbRZYray4DVGAgx2qNxc0yhjRr02UFx+pgKu3aNC90IlHnukhuYu6hu5dlB4fjK8YohShqyHPIaz0TM9piLZ79/h1yDdLV6U9d7YdrQJs6QwCWAppwHcgfxe0GeT7QWeD1wGlWuikWvYryiQY32TErdNXJuq2we1bnJ4nko4CndN/gt8FNFxy4P8ZmGaGNW54cTCVO6/c4lVGcUS11c3aXpKRlZm3TQHCC5tabNLIGfWFszqd90mz8MJwVlCe+vFXjdtf7+9x1vquSJsQi3EPcb6tCAXOtueSif5SDENNP+lpsYuh8IK1P68X96uUKakXZ43gAAAABJRU5ErkJggg==" alt="" width="92" height="69"></span>
-      <div><b>주식회사 도방건설</b><span>ERP v2 · 빈 상태 테스트</span></div>
+      <div><b>주식회사 도방건설</b><span>13개 메뉴 표본 · 가명</span></div>
     </div>
     <nav class="side-nav" id="side-nav" aria-label="전체 메뉴"></nav>
     <div class="side-foot">
-      <b>빈 상태 테스트 · 실제 계약·거래처 정보 없음</b>
+      <b>가명 표본 · 실제 계약·거래처 정보 없음</b>
       입력한 내용은 이 기기에만 저장됩니다.
     </div>
   </aside>
@@ -1110,8 +1207,8 @@ table.tbl thead th{border-bottom:1px solid var(--line);box-shadow:0 1px 0 var(--
 
 <div class="toast" id="toast" role="status" hidden></div>
 
-<script id="seed" type="application/json">[]</script>
-<script id="seed2" type="application/json">{"worklogs":[],"prices":[],"hq":[]}</script>
+<script id="seed" type="application/json">[{"id":"TST-01","group":"도방건설","seq":1,"name":"샘물로 보도정비공사","client":"A구청","partner":"도방건설","base":182000000,"change":0,"contract":182000000,"contractDate":"2026-09-18","start":"2026-10-01","end":"2026-12-20","status":"과업진행","bills":[{"date":"2026-11-12","amount":79000000,"paidDate":"2026-11-28","paid":79000000,"note":"1차 기성"}],"docs":"1차 기성 청구 완료","memo":[{"d":"2026-11-28","t":"1차 기성 입금 확인"}]},{"id":"TST-02","group":"청솔토건","seq":2,"name":"샘물로 하수관로 정비공사","client":"A구청","partner":"청솔토건","base":264000000,"change":0,"contract":264000000,"contractDate":"2026-09-08","start":"2026-09-21","end":"2026-12-28","status":"과업진행","bills":[],"docs":"","memo":[]},{"id":"TST-03","group":"한빛포장","seq":3,"name":"B교육청 앞 보도블록 교체공사","client":"B교육청","partner":"한빛포장","base":96500000,"change":0,"contract":96500000,"contractDate":"2026-09-14","start":"2026-09-28","end":"2026-11-30","status":"착공제출","bills":[],"docs":"착공계 제출","memo":[]},{"id":"TST-04","group":"대성개발","seq":4,"name":"C시청 뒤편 도로포장 보수공사","client":"C시청","partner":"대성개발","base":148300000,"change":0,"contract":148300000,"contractDate":"2026-08-21","start":"2026-09-01","end":"2026-12-05","status":"준공제출","bills":[],"docs":"준공계 작성 중","memo":[]},{"id":"TST-05","group":"도방건설","seq":5,"name":"C시청 어린이공원 진입로 정비","client":"C시청","partner":"도방건설","base":42000000,"change":0,"contract":42000000,"contractDate":"2026-10-26","start":"2026-11-09","end":"2026-12-08","status":"대금청구","bills":[{"date":"2026-12-09","amount":42000000,"paidDate":"","paid":0,"note":"준공금 청구"}],"docs":"","memo":[]},{"id":"TST-06","group":"청솔토건","seq":6,"name":"A구청 관내 차선도색 연간단가공사","client":"A구청","partner":"청솔토건","base":330000000,"change":0,"contract":330000000,"contractDate":"2026-10-01","start":"2026-10-12","end":"2027-02-28","status":"과업진행","bills":[{"date":"2026-11-20","amount":88000000,"paidDate":"2026-12-02","paid":88000000,"note":"11월분"}],"docs":"","memo":[]},{"id":"TST-07","group":"한빛포장","seq":7,"name":"가람로 측구 정비공사","client":"B교육청","partner":"한빛포장","base":70000000,"change":7000000,"contract":77000000,"contractDate":"2026-08-05","start":"2026-08-18","end":"2027-01-15","status":"설계변경","bills":[],"docs":"변경계약서 접수","memo":[{"d":"2026-11-30","t":"측구 연장 70m 증액"}]},{"id":"TST-08","group":"대성개발","seq":8,"name":"소망공원 경계석 교체공사","client":"C시청","partner":"대성개발","base":58000000,"change":0,"contract":58000000,"contractDate":"2026-12-02","start":"2026-12-14","end":"2027-01-31","status":"준비","bills":[],"docs":"","memo":[]},{"id":"TST-09","group":"도방건설","seq":9,"name":"옛시장 앞 배수로 준공공사","client":"A구청","partner":"도방건설","base":120000000,"change":6000000,"contract":126000000,"contractDate":"2026-04-02","start":"2026-04-15","end":"2026-08-31","status":"종료","bills":[{"date":"2026-09-10","amount":126000000,"paidDate":"2026-10-15","paid":126000000,"note":"준공금"}],"docs":"준공·정산 완료","memo":[]},{"id":"TST-10","group":"한빛포장","seq":10,"name":"마을안길 포장 준공공사","client":"C시청","partner":"한빛포장","base":65000000,"change":-2000000,"contract":63000000,"contractDate":"2026-03-10","start":"2026-03-24","end":"2026-07-31","status":"종료","bills":[{"date":"2026-08-20","amount":63000000,"paidDate":"2026-09-18","paid":63000000,"note":"준공금"}],"docs":"정산 완료","memo":[]}]</script>
+<script id="seed2" type="application/json">{"worklogs":[{"id":"W-S001","pid":"TST-01","date":"2026-12-01","kind":"자재","vendor":"한빛자재","item":"아스콘표층","spec":"","price":78000,"qty":2,"amt":156000,"conf":"확정","note":"","task":"","s":1},{"id":"W-S002","pid":"TST-01","date":"2026-12-01","kind":"장비","vendor":"대성중기","item":"미니035","spec":"","price":650000,"qty":1,"amt":650000,"conf":"확정","note":"","task":"","s":1},{"id":"W-S003","pid":"TST-01","date":"2026-12-01","kind":"직영 인력","vendor":"직영","item":"김반장","spec":"","price":180000,"qty":1,"amt":180000,"conf":"확정","note":"","task":"","s":1},{"id":"W-S004","pid":"TST-01","date":"2026-12-02","kind":"경비","vendor":"한빛자재","item":"현장식대","spec":"","price":62000,"qty":1,"amt":62000,"conf":"확정","note":"","task":"","s":1},{"id":"W-S005","pid":"TST-01","date":"2026-12-05","kind":"자재","vendor":"한빛자재","item":"경계석","spec":"","price":40000,"qty":2,"amt":80000,"conf":"확정","note":"","task":"","s":1},{"id":"W-S006","pid":"TST-01","date":"2026-12-05","kind":"외주 인력","vendor":"청솔인력","item":"보조","spec":"","price":150000,"qty":2,"amt":300000,"conf":"미확정","note":"","task":"","s":1},{"id":"W-S007","pid":"TST-02","date":"2026-12-02","kind":"장비","vendor":"대성중기","item":"굴삭기06W","spec":"","price":750000,"qty":1,"amt":750000,"conf":"확정","note":"","task":"","s":1},{"id":"W-S008","pid":"TST-02","date":"2026-12-02","kind":"자재","vendor":"한빛자재","item":"관로 자재","spec":"","price":1300000,"qty":1,"amt":1300000,"conf":"확정","note":"","task":"","s":1},{"id":"W-S009","pid":"TST-02","date":"2026-12-03","kind":"폐기물","vendor":"새길건설","item":"잔토 반출","spec":"","price":380000,"qty":1,"amt":380000,"conf":"확정","note":"","task":"","s":1},{"id":"W-S010","pid":"TST-02","date":"2026-12-03","kind":"외주업체","vendor":"가온포장","item":"관로 부설","spec":"","price":2400000,"qty":1,"amt":2400000,"conf":"확정","note":"","task":"","s":1},{"id":"W-S011","pid":"TST-02","date":"2026-12-08","kind":"직영 인력","vendor":"직영","item":"이철수","spec":"","price":170000,"qty":1,"amt":170000,"conf":"확정","note":"","task":"","s":1},{"id":"W-S012","pid":"TST-02","date":"2026-12-08","kind":"경비","vendor":"새길건설","item":"교통통제","spec":"","price":120000,"qty":1,"amt":120000,"conf":"확정","note":"","task":"","s":1},{"id":"W-S013","pid":"TST-03","date":"2026-11-20","kind":"자재","vendor":"한빛자재","item":"보도블록","spec":"","price":860000,"qty":1,"amt":860000,"conf":"확정","note":"","task":"","s":1},{"id":"W-S014","pid":"TST-03","date":"2026-11-20","kind":"직영 인력","vendor":"직영","item":"박영호","spec":"","price":180000,"qty":2,"amt":360000,"conf":"확정","note":"","task":"","s":1},{"id":"W-S015","pid":"TST-03","date":"2026-11-25","kind":"장비","vendor":"대성중기","item":"덤프트럭","spec":"","price":420000,"qty":1,"amt":420000,"conf":"확정","note":"","task":"","s":1},{"id":"W-S016","pid":"TST-04","date":"2026-11-18","kind":"자재","vendor":"한빛자재","item":"아스콘기층","spec":"","price":1750000,"qty":1,"amt":1750000,"conf":"확정","note":"","task":"","s":1},{"id":"W-S017","pid":"TST-04","date":"2026-11-18","kind":"외주업체","vendor":"가온포장","item":"기층 포설","spec":"","price":3100000,"qty":1,"amt":3100000,"conf":"확정","note":"","task":"","s":1},{"id":"W-S018","pid":"TST-04","date":"2026-11-26","kind":"장비","vendor":"대성중기","item":"롤러","spec":"","price":380000,"qty":1,"amt":380000,"conf":"확정","note":"","task":"","s":1},{"id":"W-S019","pid":"TST-04","date":"2026-11-26","kind":"경비","vendor":"태산철물","item":"자재 운반","spec":"","price":95000,"qty":1,"amt":95000,"conf":"확정","note":"","task":"","s":1},{"id":"W-S020","pid":"TST-06","date":"2026-12-04","kind":"자재","vendor":"한빛자재","item":"차선도색","spec":"","price":2900000,"qty":1,"amt":2900000,"conf":"확정","note":"","task":"","s":1},{"id":"W-S021","pid":"TST-06","date":"2026-12-04","kind":"장비","vendor":"대성중기","item":"살수차","spec":"","price":380000,"qty":1,"amt":380000,"conf":"확정","note":"","task":"","s":1},{"id":"W-S022","pid":"TST-06","date":"2026-12-09","kind":"외주 인력","vendor":"청솔다방","item":"도색 보조","spec":"","price":150000,"qty":3,"amt":450000,"conf":"확정","note":"","task":"","s":1},{"id":"W-S023","pid":"TST-06","date":"2026-12-09","kind":"경비","vendor":"태산철물","item":"안전용품","spec":"","price":74000,"qty":1,"amt":74000,"conf":"확정","note":"","task":"","s":1},{"id":"W-S024","pid":"TST-07","date":"2026-12-06","kind":"자재","vendor":"한빛자재","item":"측구 블록","spec":"","price":960000,"qty":1,"amt":960000,"conf":"확정","note":"","task":"","s":1},{"id":"W-S025","pid":"TST-07","date":"2026-12-06","kind":"직영 인력","vendor":"직영","item":"김반장","spec":"","price":180000,"qty":1,"amt":180000,"conf":"확정","note":"","task":"","s":1}],"prices":[{"id":"PR-S01","name":"아스콘표층","spec":"25톤","price":78000,"kind":"자재"},{"id":"PR-S02","name":"아스콘기층","spec":"","price":65000,"kind":"자재"},{"id":"PR-S03","name":"경계석","spec":"","price":40000,"kind":"자재"},{"id":"PR-S04","name":"보도블록","spec":"","price":860000,"kind":"자재"},{"id":"PR-S05","name":"미니035","spec":"","price":650000,"kind":"장비"},{"id":"PR-S06","name":"굴삭기06W","spec":"","price":750000,"kind":"장비"},{"id":"PR-S07","name":"덤프트럭","spec":"15톤","price":420000,"kind":"장비"},{"id":"PR-S08","name":"잔토 반출","spec":"","price":380000,"kind":"폐기물"},{"id":"PR-S09","name":"현장식대","spec":"","price":62000,"kind":"경비"},{"id":"PR-S10","name":"교통통제","spec":"","price":120000,"kind":"경비"}],"hq":[{"id":"HQ-S01","date":"2026-12-05","grp":"보험료","cat":"산재보험","amount":1240000,"memo":"12월 산재보험료"},{"id":"HQ-S02","date":"2026-12-03","grp":"본사경비","cat":"임대료","amount":2500000,"memo":"사무실 월세 12월분"},{"id":"HQ-S03","date":"2026-12-10","grp":"급여관리","cat":"급여","amount":3200000,"memo":"홍길동 12월 급여"}],"crew":[{"name":"김반장","price":180000,"group":"직영 인력"},{"name":"이철수","price":170000,"group":"직영 인력"},{"name":"박영호","price":180000,"group":"직영 인력"},{"name":"정민수","price":150000,"group":"외주 인력"},{"name":"한지훈","price":160000,"group":"외주 인력"},{"name":"오세진","price":220000,"group":"외주 인력"}],"statements":[{"id":"ST-S01","pid":"TST-01","vendor":"한빛자재","date":"2026-12-02","amount":1560000,"note":"12월 아스콘·경계석"},{"id":"ST-S02","pid":"TST-02","vendor":"대성중기","date":"2026-12-04","amount":1950000,"note":"장비 사용료 12월"},{"id":"ST-S03","pid":"TST-06","vendor":"한빛자재","date":"2026-12-09","amount":2900000,"note":"차선도색 자재"}],"vendors":[{"name":"한빛자재","bizNo":"123-45-67890","account":"국민 123-456-7890-12 (한빛자재)","contact":"김대표 · 010-1234-5678","memo":"자재 정산 매월 말","biz":{"name":"사업자등록증.png","date":"2026-12-01","type":"img","data":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc2NDAnIGhlaWdodD0nNDIwJz48cmVjdCB3aWR0aD0nNjQwJyBoZWlnaHQ9JzQyMCcgZmlsbD0nI2Y0ZjZmOScvPjxyZWN0IHg9JzI0JyB5PScyNCcgd2lkdGg9JzU5MicgaGVpZ2h0PSczNzInIHJ4PScxOCcgZmlsbD0nI2ZmZmZmZicgc3Ryb2tlPScjMGI0MTZlJyBzdHJva2Utd2lkdGg9JzMnLz48cmVjdCB4PScyNCcgeT0nMjQnIHdpZHRoPSc1OTInIGhlaWdodD0nNzYnIHJ4PScxOCcgZmlsbD0nIzBiNDE2ZScvPjx0ZXh0IHg9JzU2JyB5PSc3MycgZm9udC1mYW1pbHk9J3NhbnMtc2VyaWYnIGZvbnQtc2l6ZT0nMzAnIGZvbnQtd2VpZ2h0PSc3MDAnIGZpbGw9JyNmZmZmZmYnPuyCrOyXheyekOuTseuhneymnTwvdGV4dD48dGV4dCB4PSc1NicgeT0nMTYwJyBmb250LWZhbWlseT0nc2Fucy1zZXJpZicgZm9udC1zaXplPScyMicgZmlsbD0nIzMzNDE1NSc+7ZWc67mb7J6Q7J6sIMK3IOuMgO2RnCDquYDrjIDtkZw8L3RleHQ+PHJlY3QgeD0nNTYnIHk9JzE5Nicgd2lkdGg9JzMwMCcgaGVpZ2h0PScxNCcgcng9JzcnIGZpbGw9JyNlMmU4ZjAnLz48cmVjdCB4PSc1NicgeT0nMjI2JyB3aWR0aD0nNDIwJyBoZWlnaHQ9JzE0JyByeD0nNycgZmlsbD0nI2UyZThmMCcvPjxyZWN0IHg9JzU2JyB5PScyNTYnIHdpZHRoPScyNDAnIGhlaWdodD0nMTQnIHJ4PSc3JyBmaWxsPScjZTJlOGYwJy8+PHJlY3QgeD0nNTYnIHk9JzMxMCcgd2lkdGg9JzE1MCcgaGVpZ2h0PSc0NCcgcng9JzEwJyBmaWxsPScjZThlZWY2Jy8+PC9zdmc+"},"bank":{"name":"통장사본.png","date":"2026-12-01","type":"img","data":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc2NDAnIGhlaWdodD0nNDIwJz48cmVjdCB3aWR0aD0nNjQwJyBoZWlnaHQ9JzQyMCcgZmlsbD0nI2Y0ZjZmOScvPjxyZWN0IHg9JzI0JyB5PScyNCcgd2lkdGg9JzU5MicgaGVpZ2h0PSczNzInIHJ4PScxOCcgZmlsbD0nI2ZmZmZmZicgc3Ryb2tlPScjMGY3NjZlJyBzdHJva2Utd2lkdGg9JzMnLz48cmVjdCB4PScyNCcgeT0nMjQnIHdpZHRoPSc1OTInIGhlaWdodD0nNzYnIHJ4PScxOCcgZmlsbD0nIzBmNzY2ZScvPjx0ZXh0IHg9JzU2JyB5PSc3MycgZm9udC1mYW1pbHk9J3NhbnMtc2VyaWYnIGZvbnQtc2l6ZT0nMzAnIGZvbnQtd2VpZ2h0PSc3MDAnIGZpbGw9JyNmZmZmZmYnPu2GteyepeyCrOuzuDwvdGV4dD48dGV4dCB4PSc1NicgeT0nMTYwJyBmb250LWZhbWlseT0nc2Fucy1zZXJpZicgZm9udC1zaXplPScyMicgZmlsbD0nIzMzNDE1NSc+6rWt66+8IDEyMy00NTYtNzg5MC0xMjwvdGV4dD48cmVjdCB4PSc1NicgeT0nMTk2JyB3aWR0aD0nMzAwJyBoZWlnaHQ9JzE0JyByeD0nNycgZmlsbD0nI2UyZThmMCcvPjxyZWN0IHg9JzU2JyB5PScyMjYnIHdpZHRoPSc0MjAnIGhlaWdodD0nMTQnIHJ4PSc3JyBmaWxsPScjZTJlOGYwJy8+PHJlY3QgeD0nNTYnIHk9JzI1Nicgd2lkdGg9JzI0MCcgaGVpZ2h0PScxNCcgcng9JzcnIGZpbGw9JyNlMmU4ZjAnLz48cmVjdCB4PSc1NicgeT0nMzEwJyB3aWR0aD0nMTUwJyBoZWlnaHQ9JzQ0JyByeD0nMTAnIGZpbGw9JyNlOGVlZjYnLz48L3N2Zz4="}},{"name":"대성중기","bizNo":"234-56-78901","account":"신한 110-234-567890 (대성중기)","contact":"이실장 · 010-2345-6789","memo":"장비 대여 후 익월 10일 지급","biz":{"name":"사업자등록증.png","date":"2026-12-01","type":"img","data":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc2NDAnIGhlaWdodD0nNDIwJz48cmVjdCB3aWR0aD0nNjQwJyBoZWlnaHQ9JzQyMCcgZmlsbD0nI2Y0ZjZmOScvPjxyZWN0IHg9JzI0JyB5PScyNCcgd2lkdGg9JzU5MicgaGVpZ2h0PSczNzInIHJ4PScxOCcgZmlsbD0nI2ZmZmZmZicgc3Ryb2tlPScjMGI0MTZlJyBzdHJva2Utd2lkdGg9JzMnLz48cmVjdCB4PScyNCcgeT0nMjQnIHdpZHRoPSc1OTInIGhlaWdodD0nNzYnIHJ4PScxOCcgZmlsbD0nIzBiNDE2ZScvPjx0ZXh0IHg9JzU2JyB5PSc3MycgZm9udC1mYW1pbHk9J3NhbnMtc2VyaWYnIGZvbnQtc2l6ZT0nMzAnIGZvbnQtd2VpZ2h0PSc3MDAnIGZpbGw9JyNmZmZmZmYnPuyCrOyXheyekOuTseuhneymnTwvdGV4dD48dGV4dCB4PSc1NicgeT0nMTYwJyBmb250LWZhbWlseT0nc2Fucy1zZXJpZicgZm9udC1zaXplPScyMicgZmlsbD0nIzMzNDE1NSc+64yA7ISx7KSR6riwIMK3IOuMgO2RnCDsnbTsi6TsnqU8L3RleHQ+PHJlY3QgeD0nNTYnIHk9JzE5Nicgd2lkdGg9JzMwMCcgaGVpZ2h0PScxNCcgcng9JzcnIGZpbGw9JyNlMmU4ZjAnLz48cmVjdCB4PSc1NicgeT0nMjI2JyB3aWR0aD0nNDIwJyBoZWlnaHQ9JzE0JyByeD0nNycgZmlsbD0nI2UyZThmMCcvPjxyZWN0IHg9JzU2JyB5PScyNTYnIHdpZHRoPScyNDAnIGhlaWdodD0nMTQnIHJ4PSc3JyBmaWxsPScjZTJlOGYwJy8+PHJlY3QgeD0nNTYnIHk9JzMxMCcgd2lkdGg9JzE1MCcgaGVpZ2h0PSc0NCcgcng9JzEwJyBmaWxsPScjZThlZWY2Jy8+PC9zdmc+"},"bank":{"name":"통장사본.png","date":"2026-12-01","type":"img","data":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc2NDAnIGhlaWdodD0nNDIwJz48cmVjdCB3aWR0aD0nNjQwJyBoZWlnaHQ9JzQyMCcgZmlsbD0nI2Y0ZjZmOScvPjxyZWN0IHg9JzI0JyB5PScyNCcgd2lkdGg9JzU5MicgaGVpZ2h0PSczNzInIHJ4PScxOCcgZmlsbD0nI2ZmZmZmZicgc3Ryb2tlPScjMGY3NjZlJyBzdHJva2Utd2lkdGg9JzMnLz48cmVjdCB4PScyNCcgeT0nMjQnIHdpZHRoPSc1OTInIGhlaWdodD0nNzYnIHJ4PScxOCcgZmlsbD0nIzBmNzY2ZScvPjx0ZXh0IHg9JzU2JyB5PSc3MycgZm9udC1mYW1pbHk9J3NhbnMtc2VyaWYnIGZvbnQtc2l6ZT0nMzAnIGZvbnQtd2VpZ2h0PSc3MDAnIGZpbGw9JyNmZmZmZmYnPu2GteyepeyCrOuzuDwvdGV4dD48dGV4dCB4PSc1NicgeT0nMTYwJyBmb250LWZhbWlseT0nc2Fucy1zZXJpZicgZm9udC1zaXplPScyMicgZmlsbD0nIzMzNDE1NSc+7Iug7ZWcIDExMC0yMzQtNTY3ODkwPC90ZXh0PjxyZWN0IHg9JzU2JyB5PScxOTYnIHdpZHRoPSczMDAnIGhlaWdodD0nMTQnIHJ4PSc3JyBmaWxsPScjZTJlOGYwJy8+PHJlY3QgeD0nNTYnIHk9JzIyNicgd2lkdGg9JzQyMCcgaGVpZ2h0PScxNCcgcng9JzcnIGZpbGw9JyNlMmU4ZjAnLz48cmVjdCB4PSc1NicgeT0nMjU2JyB3aWR0aD0nMjQwJyBoZWlnaHQ9JzE0JyByeD0nNycgZmlsbD0nI2UyZThmMCcvPjxyZWN0IHg9JzU2JyB5PSczMTAnIHdpZHRoPScxNTAnIGhlaWdodD0nNDQnIHJ4PScxMCcgZmlsbD0nI2U4ZWVmNicvPjwvc3ZnPg=="}}],"photos":[{"id":"PH-S01","pid":"TST-01","date":"2026-12-01","tag":"절삭","name":"cut.jpg","data":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc2NDAnIGhlaWdodD0nNDIwJz48cmVjdCB3aWR0aD0nNjQwJyBoZWlnaHQ9JzQyMCcgZmlsbD0nI2Y0ZjZmOScvPjxyZWN0IHg9JzI0JyB5PScyNCcgd2lkdGg9JzU5MicgaGVpZ2h0PSczNzInIHJ4PScxOCcgZmlsbD0nI2ZmZmZmZicgc3Ryb2tlPScjMWY2YWE4JyBzdHJva2Utd2lkdGg9JzMnLz48cmVjdCB4PScyNCcgeT0nMjQnIHdpZHRoPSc1OTInIGhlaWdodD0nNzYnIHJ4PScxOCcgZmlsbD0nIzFmNmFhOCcvPjx0ZXh0IHg9JzU2JyB5PSc3MycgZm9udC1mYW1pbHk9J3NhbnMtc2VyaWYnIGZvbnQtc2l6ZT0nMzAnIGZvbnQtd2VpZ2h0PSc3MDAnIGZpbGw9JyNmZmZmZmYnPuygiOyCrTwvdGV4dD48dGV4dCB4PSc1NicgeT0nMTYwJyBmb250LWZhbWlseT0nc2Fucy1zZXJpZicgZm9udC1zaXplPScyMicgZmlsbD0nIzMzNDE1NSc+7IOY66y866GcIOuztOuPhOygleu5hCDCtyAxMi8wMTwvdGV4dD48cmVjdCB4PSc1NicgeT0nMTk2JyB3aWR0aD0nMzAwJyBoZWlnaHQ9JzE0JyByeD0nNycgZmlsbD0nI2UyZThmMCcvPjxyZWN0IHg9JzU2JyB5PScyMjYnIHdpZHRoPSc0MjAnIGhlaWdodD0nMTQnIHJ4PSc3JyBmaWxsPScjZTJlOGYwJy8+PHJlY3QgeD0nNTYnIHk9JzI1Nicgd2lkdGg9JzI0MCcgaGVpZ2h0PScxNCcgcng9JzcnIGZpbGw9JyNlMmU4ZjAnLz48cmVjdCB4PSc1NicgeT0nMzEwJyB3aWR0aD0nMTUwJyBoZWlnaHQ9JzQ0JyByeD0nMTAnIGZpbGw9JyNlOGVlZjYnLz48L3N2Zz4="},{"id":"PH-S02","pid":"TST-02","date":"2026-12-02","tag":"굴착","name":"dig.jpg","data":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc2NDAnIGhlaWdodD0nNDIwJz48cmVjdCB3aWR0aD0nNjQwJyBoZWlnaHQ9JzQyMCcgZmlsbD0nI2Y0ZjZmOScvPjxyZWN0IHg9JzI0JyB5PScyNCcgd2lkdGg9JzU5MicgaGVpZ2h0PSczNzInIHJ4PScxOCcgZmlsbD0nI2ZmZmZmZicgc3Ryb2tlPScjYTg2MjBjJyBzdHJva2Utd2lkdGg9JzMnLz48cmVjdCB4PScyNCcgeT0nMjQnIHdpZHRoPSc1OTInIGhlaWdodD0nNzYnIHJ4PScxOCcgZmlsbD0nI2E4NjIwYycvPjx0ZXh0IHg9JzU2JyB5PSc3MycgZm9udC1mYW1pbHk9J3NhbnMtc2VyaWYnIGZvbnQtc2l6ZT0nMzAnIGZvbnQtd2VpZ2h0PSc3MDAnIGZpbGw9JyNmZmZmZmYnPuq1tOywqTwvdGV4dD48dGV4dCB4PSc1NicgeT0nMTYwJyBmb250LWZhbWlseT0nc2Fucy1zZXJpZicgZm9udC1zaXplPScyMicgZmlsbD0nIzMzNDE1NSc+7IOY66y866GcIO2VmOyImOq0gOuhnCDCtyAxMi8wMjwvdGV4dD48cmVjdCB4PSc1NicgeT0nMTk2JyB3aWR0aD0nMzAwJyBoZWlnaHQ9JzE0JyByeD0nNycgZmlsbD0nI2UyZThmMCcvPjxyZWN0IHg9JzU2JyB5PScyMjYnIHdpZHRoPSc0MjAnIGhlaWdodD0nMTQnIHJ4PSc3JyBmaWxsPScjZTJlOGYwJy8+PHJlY3QgeD0nNTYnIHk9JzI1Nicgd2lkdGg9JzI0MCcgaGVpZ2h0PScxNCcgcng9JzcnIGZpbGw9JyNlMmU4ZjAnLz48cmVjdCB4PSc1NicgeT0nMzEwJyB3aWR0aD0nMTUwJyBoZWlnaHQ9JzQ0JyByeD0nMTAnIGZpbGw9JyNlOGVlZjYnLz48L3N2Zz4="},{"id":"PH-S03","pid":"TST-02","date":"2026-12-03","tag":"관로","name":"pipe.jpg","data":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc2NDAnIGhlaWdodD0nNDIwJz48cmVjdCB3aWR0aD0nNjQwJyBoZWlnaHQ9JzQyMCcgZmlsbD0nI2Y0ZjZmOScvPjxyZWN0IHg9JzI0JyB5PScyNCcgd2lkdGg9JzU5MicgaGVpZ2h0PSczNzInIHJ4PScxOCcgZmlsbD0nI2ZmZmZmZicgc3Ryb2tlPScjMGY3NjZlJyBzdHJva2Utd2lkdGg9JzMnLz48cmVjdCB4PScyNCcgeT0nMjQnIHdpZHRoPSc1OTInIGhlaWdodD0nNzYnIHJ4PScxOCcgZmlsbD0nIzBmNzY2ZScvPjx0ZXh0IHg9JzU2JyB5PSc3MycgZm9udC1mYW1pbHk9J3NhbnMtc2VyaWYnIGZvbnQtc2l6ZT0nMzAnIGZvbnQtd2VpZ2h0PSc3MDAnIGZpbGw9JyNmZmZmZmYnPuq0gOuhnCDrtoDshKQ8L3RleHQ+PHRleHQgeD0nNTYnIHk9JzE2MCcgZm9udC1mYW1pbHk9J3NhbnMtc2VyaWYnIGZvbnQtc2l6ZT0nMjInIGZpbGw9JyMzMzQxNTUnPuyDmOusvOuhnCDtlZjsiJjqtIDroZwgwrcgMTIvMDM8L3RleHQ+PHJlY3QgeD0nNTYnIHk9JzE5Nicgd2lkdGg9JzMwMCcgaGVpZ2h0PScxNCcgcng9JzcnIGZpbGw9JyNlMmU4ZjAnLz48cmVjdCB4PSc1NicgeT0nMjI2JyB3aWR0aD0nNDIwJyBoZWlnaHQ9JzE0JyByeD0nNycgZmlsbD0nI2UyZThmMCcvPjxyZWN0IHg9JzU2JyB5PScyNTYnIHdpZHRoPScyNDAnIGhlaWdodD0nMTQnIHJ4PSc3JyBmaWxsPScjZTJlOGYwJy8+PHJlY3QgeD0nNTYnIHk9JzMxMCcgd2lkdGg9JzE1MCcgaGVpZ2h0PSc0NCcgcng9JzEwJyBmaWxsPScjZThlZWY2Jy8+PC9zdmc+"},{"id":"PH-S04","pid":"TST-04","date":"2026-11-18","tag":"기층 포설","name":"base.jpg","data":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc2NDAnIGhlaWdodD0nNDIwJz48cmVjdCB3aWR0aD0nNjQwJyBoZWlnaHQ9JzQyMCcgZmlsbD0nI2Y0ZjZmOScvPjxyZWN0IHg9JzI0JyB5PScyNCcgd2lkdGg9JzU5MicgaGVpZ2h0PSczNzInIHJ4PScxOCcgZmlsbD0nI2ZmZmZmZicgc3Ryb2tlPScjNmQyOGQ5JyBzdHJva2Utd2lkdGg9JzMnLz48cmVjdCB4PScyNCcgeT0nMjQnIHdpZHRoPSc1OTInIGhlaWdodD0nNzYnIHJ4PScxOCcgZmlsbD0nIzZkMjhkOScvPjx0ZXh0IHg9JzU2JyB5PSc3MycgZm9udC1mYW1pbHk9J3NhbnMtc2VyaWYnIGZvbnQtc2l6ZT0nMzAnIGZvbnQtd2VpZ2h0PSc3MDAnIGZpbGw9JyNmZmZmZmYnPuq4sOy4tSDtj6zshKQ8L3RleHQ+PHRleHQgeD0nNTYnIHk9JzE2MCcgZm9udC1mYW1pbHk9J3NhbnMtc2VyaWYnIGZvbnQtc2l6ZT0nMjInIGZpbGw9JyMzMzQxNTUnPkPsi5zssq0g65Kk7Y64IOuPhOuhnCDCtyAxMS8xODwvdGV4dD48cmVjdCB4PSc1NicgeT0nMTk2JyB3aWR0aD0nMzAwJyBoZWlnaHQ9JzE0JyByeD0nNycgZmlsbD0nI2UyZThmMCcvPjxyZWN0IHg9JzU2JyB5PScyMjYnIHdpZHRoPSc0MjAnIGhlaWdodD0nMTQnIHJ4PSc3JyBmaWxsPScjZTJlOGYwJy8+PHJlY3QgeD0nNTYnIHk9JzI1Nicgd2lkdGg9JzI0MCcgaGVpZ2h0PScxNCcgcng9JzcnIGZpbGw9JyNlMmU4ZjAnLz48cmVjdCB4PSc1NicgeT0nMzEwJyB3aWR0aD0nMTUwJyBoZWlnaHQ9JzQ0JyByeD0nMTAnIGZpbGw9JyNlOGVlZjYnLz48L3N2Zz4="}],"docs":[{"pid":"TST-01","v":{"계약서류":1,"사업자등록증":1,"통장사본":1,"착공계":1,"착공원가계산서":1}},{"pid":"TST-02","v":{"계약서류":1,"착공계":1,"현장대리인계":1}},{"pid":"TST-04","v":{"계약서류":1,"착공계":1,"준공계":1,"대금청구서":1}},{"pid":"TST-09","v":{"계약서류":1,"착공계":1,"준공계":1,"대금청구":1,"노무비청구":1,"세금계산서":1,"수금확인":1}}]}</script>
 <script>
 /*! xlsx.js (C) 2013-present SheetJS -- http://sheetjs.com */
 var DO_NOT_EXPORT_CODEPAGE=true;var cptable={version:"1.15.0"};cptable[437]=function(){var e="\0\b\t\n\x0B\f\r !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~ÇüéâäàåçêëèïîìÄÅÉæÆôöòûùÿÖÜ¢£¥₧ƒáíóúñÑªº¿⌐¬½¼¡«»░▒▓│┤╡╢╖╕╣║╗╝╜╛┐└┴┬├─┼╞╟╚╔╩╦╠═╬╧╨╤╥╙╘╒╓╫╪┘┌█▄▌▐▀αßΓπΣσµτΦΘΩδ∞φε∩≡±≥≤⌠⌡÷≈°∙·√ⁿ²■ ",r=[],t={};for(var a=0;a!=e.length;++a){if(e.charCodeAt(a)!==65533)t[e.charAt(a)]=a;r[a]=e.charAt(a)}return{enc:t,dec:r}}();cptable[620]=function(){var e="\0\b\t\n\x0B\f\r !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~ÇüéâäàąçêëèïîćÄĄĘęłôöĆûùŚÖÜ¢Ł¥śƒŹŻóÓńŃźż¿⌐¬½¼¡«»░▒▓│┤╡╢╖╕╣║╗╝╜╛┐└┴┬├─┼╞╟╚╔╩╦╠═╬╧╨╤╥╙╘╒╓╫╪┘┌█▄▌▐▀αßΓπΣσµτΦΘΩδ∞φε∩≡±≥≤⌠⌡÷≈°∙·√ⁿ²■ ",r=[],t={};for(var a=0;a!=e.length;++a){if(e.charCodeAt(a)!==65533)t[e.charAt(a)]=a;r[a]=e.charAt(a)}return{enc:t,dec:r}}();cptable[737]=function(){var e="\0\b\t\n\x0B\f\r !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩαβγδεζηθικλμνξοπρσςτυφχψ░▒▓│┤╡╢╖╕╣║╗╝╜╛┐└┴┬├─┼╞╟╚╔╩╦╠═╬╧╨╤╥╙╘╒╓╫╪┘┌█▄▌▐▀ωάέήϊίόύϋώΆΈΉΊΌΎΏ±≥≤ΪΫ÷≈°∙·√ⁿ²■ ",r=[],t={};for(var a=0;a!=e.length;++a){if(e.charCodeAt(a)!==65533)t[e.charAt(a)]=a;r[a]=e.charAt(a)}return{enc:t,dec:r}}();cptable[850]=function(){var e="\0\b\t\n\x0B\f\r !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~ÇüéâäàåçêëèïîìÄÅÉæÆôöòûùÿÖÜø£Ø×ƒáíóúñÑªº¿®¬½¼¡«»░▒▓│┤ÁÂÀ©╣║╗╝¢¥┐└┴┬├─┼ãÃ╚╔╩╦╠═╬¤ðÐÊËÈıÍÎÏ┘┌█▄¦Ì▀ÓßÔÒõÕµþÞÚÛÙýÝ¯´­±‗¾¶§÷¸°¨·¹³²■ ",r=[],t={};for(var a=0;a!=e.length;++a){if(e.charCodeAt(a)!==65533)t[e.charAt(a)]=a;r[a]=e.charAt(a)}return{enc:t,dec:r}}();cptable[852]=function(){var e="\0\b\t\n\x0B\f\r !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~ÇüéâäůćçłëŐőîŹÄĆÉĹĺôöĽľŚśÖÜŤťŁ×čáíóúĄąŽžĘę¬źČş«»░▒▓│┤ÁÂĚŞ╣║╗╝Żż┐└┴┬├─┼Ăă╚╔╩╦╠═╬¤đĐĎËďŇÍÎě┘┌█▄ŢŮ▀ÓßÔŃńňŠšŔÚŕŰýÝţ´­˝˛ˇ˘§÷¸°¨˙űŘř■ ",r=[],t={};for(var a=0;a!=e.length;++a){if(e.charCodeAt(a)!==65533)t[e.charAt(a)]=a;r[a]=e.charAt(a)}return{enc:t,dec:r}}();cptable[857]=function(){var e="\0\b\t\n\x0B\f\r !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~ÇüéâäàåçêëèïîıÄÅÉæÆôöòûùİÖÜø£ØŞşáíóúñÑĞğ¿®¬½¼¡«»░▒▓│┤ÁÂÀ©╣║╗╝¢¥┐└┴┬├─┼ãÃ╚╔╩╦╠═╬¤ºªÊËÈ�ÍÎÏ┘┌█▄¦Ì▀ÓßÔÒõÕµ�×ÚÛÙìÿ¯´­±�¾¶§÷¸°¨·¹³²■ ",r=[],t={};for(var a=0;a!=e.length;++a){if(e.charCodeAt(a)!==65533)t[e.charAt(a)]=a;r[a]=e.charAt(a)}return{enc:t,dec:r}}();cptable[861]=function(){var e="\0\b\t\n\x0B\f\r !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~ÇüéâäàåçêëèÐðÞÄÅÉæÆôöþûÝýÖÜø£Ø₧ƒáíóúÁÍÓÚ¿⌐¬½¼¡«»░▒▓│┤╡╢╖╕╣║╗╝╜╛┐└┴┬├─┼╞╟╚╔╩╦╠═╬╧╨╤╥╙╘╒╓╫╪┘┌█▄▌▐▀αßΓπΣσµτΦΘΩδ∞φε∩≡±≥≤⌠⌡÷≈°∙·√ⁿ²■ ",r=[],t={};for(var a=0;a!=e.length;++a){if(e.charCodeAt(a)!==65533)t[e.charAt(a)]=a;r[a]=e.charAt(a)}return{enc:t,dec:r}}();cptable[865]=function(){var e="\0\b\t\n\x0B\f\r !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~ÇüéâäàåçêëèïîìÄÅÉæÆôöòûùÿÖÜø£Ø₧ƒáíóúñÑªº¿⌐¬½¼¡«¤░▒▓│┤╡╢╖╕╣║╗╝╜╛┐└┴┬├─┼╞╟╚╔╩╦╠═╬╧╨╤╥╙╘╒╓╫╪┘┌█▄▌▐▀αßΓπΣσµτΦΘΩδ∞φε∩≡±≥≤⌠⌡÷≈°∙·√ⁿ²■ ",r=[],t={};for(var a=0;a!=e.length;++a){if(e.charCodeAt(a)!==65533)t[e.charAt(a)]=a;r[a]=e.charAt(a)}return{enc:t,dec:r}}();cptable[866]=function(){var e="\0\b\t\n\x0B\f\r !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~АБВГДЕЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯабвгдежзийклмноп░▒▓│┤╡╢╖╕╣║╗╝╜╛┐└┴┬├─┼╞╟╚╔╩╦╠═╬╧╨╤╥╙╘╒╓╫╪┘┌█▄▌▐▀рстуфхцчшщъыьэюяЁёЄєЇїЎў°∙·√№¤■ ",r=[],t={};for(var a=0;a!=e.length;++a){if(e.charCodeAt(a)!==65533)t[e.charAt(a)]=a;r[a]=e.charAt(a)}return{enc:t,dec:r}}();cptable[874]=function(){var e="\0\b\t\n\x0B\f\r !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~€����…�����������‘’“”•–—�������� กขฃคฅฆงจฉชซฌญฎฏฐฑฒณดตถทธนบปผฝพฟภมยรฤลฦวศษสหฬอฮฯะัาำิีึืฺุู����฿เแโใไๅๆ็่้๊๋์ํ๎๏๐๑๒๓๔๕๖๗๘๙๚๛����",r=[],t={};for(var a=0;a!=e.length;++a){if(e.charCodeAt(a)!==65533)t[e.charAt(a)]=a;r[a]=e.charAt(a)}return{enc:t,dec:r}}();cptable[895]=function(){var e="\0\b\t\n\x0B\f\r !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~ČüéďäĎŤčěĚĹÍľǪÄÁÉžŽôöÓůÚýÖÜŠĽÝŘťáíóúňŇŮÔšřŕŔ¼§«»░▒▓│┤╡╢╖╕╣║╗╝╜╛┐└┴┬├─┼╞╟╚╔╩╦╠═╬╧╨╤╥╙╘╒╓╫╪┘┌█▄▌▐▀αßΓπΣσµτΦΘΩδ∞φε∩≡±≥≤⌠⌡÷≈°∙·√ⁿ²■ ",r=[],t={};for(var a=0;a!=e.length;++a){if(e.charCodeAt(a)!==65533)t[e.charAt(a)]=a;r[a]=e.charAt(a)}return{enc:t,dec:r}}();cptable[932]=function(){var e=[],r={},t=[],a;t[0]="\0\b\t\n\x0B\f\r !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~���������������������������������｡｢｣､･ｦｧｨｩｪｫｬｭｮｯｰｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾔﾕﾖﾗﾘﾙﾚﾛﾜﾝﾞﾟ��������������������������������".split("");for(a=0;a!=t[0].length;++a)if(t[0][a].charCodeAt(0)!==65533){r[t[0][a]]=0+a;e[0+a]=t[0][a]}t[129]="����������������������������������������������������������������　、。，．・：；？！゛゜´｀¨＾￣＿ヽヾゝゞ〃仝々〆〇ー―‐／＼～∥｜…‥‘’“”（）〔〕［］｛｝〈〉《》「」『』【】＋－±×�÷＝≠＜＞≦≧∞∴♂♀°′″℃￥＄￠￡％＃＆＊＠§☆★○●◎◇◆□■△▲▽▼※〒→←↑↓〓�����������∈∋⊆⊇⊂⊃∪∩��������∧∨￢⇒⇔∀∃�����������∠⊥⌒∂∇≡≒≪≫√∽∝∵∫∬�������Å‰♯♭♪†‡¶����◯���".split("");for(a=0;a!=t[129].length;++a)if(t[129][a].charCodeAt(0)!==65533){r[t[129][a]]=33024+a;e[33024+a]=t[129][a]}t[130]="�������������������������������������������������������������������������������０１２３４５６７８９�������ＡＢＣＤＥＦＧＨＩＪＫＬＭＮＯＰＱＲＳＴＵＶＷＸＹＺ�������ａｂｃｄｅｆｇｈｉｊｋｌｍｎｏｐｑｒｓｔｕｖｗｘｙｚ����ぁあぃいぅうぇえぉおかがきぎくぐけげこごさざしじすずせぜそぞただちぢっつづてでとどなにぬねのはばぱひびぴふぶぷへべぺほぼぽまみむめもゃやゅゆょよらりるれろゎわゐゑをん��������������".split("");for(a=0;a!=t[130].length;++a)if(t[130][a].charCodeAt(0)!==65533){r[t[130][a]]=33280+a;e[33280+a]=t[130][a]}t[131]="����������������������������������������������������������������ァアィイゥウェエォオカガキギクグケゲコゴサザシジスズセゼソゾタダチヂッツヅテデトドナニヌネノハバパヒビピフブプヘベペホボポマミ�ムメモャヤュユョヨラリルレロヮワヰヱヲンヴヵヶ��������ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩ��������αβγδεζηθικλμνξοπρστυφχψω�����������������������������������������".split("");for(a=0;a!=t[131].length;++a)if(t[131][a].charCodeAt(0)!==65533){r[t[131][a]]=33536+a;e[33536+a]=t[131][a]}t[132]="����������������������������������������������������������������АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ���������������абвгдеёжзийклмн�опрстуфхцчшщъыьэюя�������������─│┌┐┘└├┬┤┴┼━┃┏┓┛┗┣┳┫┻╋┠┯┨┷┿┝┰┥┸╂�����������������������������������������������������������������".split("");for(a=0;a!=t[132].length;++a)if(t[132][a].charCodeAt(0)!==65533){r[t[132][a]]=33792+a;e[33792+a]=t[132][a]}t[135]="����������������������������������������������������������������①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳ⅠⅡⅢⅣⅤⅥⅦⅧⅨⅩ�㍉㌔㌢㍍㌘㌧㌃㌶㍑㍗㌍㌦㌣㌫㍊㌻㎜㎝㎞㎎㎏㏄㎡��������㍻�〝〟№㏍℡㊤㊥㊦㊧㊨㈱㈲㈹㍾㍽㍼≒≡∫∮∑√⊥∠∟⊿∵∩∪���������������������������������������������������������������������������������������������������".split("");for(a=0;a!=t[135].length;++a)if(t[135][a].charCodeAt(0)!==65533){r[t[135][a]]=34560+a;e[34560+a]=t[135][a]}t[136]="���������������������������������������������������������������������������������������������������������������������������������������������������������������亜唖娃阿哀愛挨姶逢葵茜穐悪握渥旭葦芦鯵梓圧斡扱宛姐虻飴絢綾鮎或粟袷安庵按暗案闇鞍杏以伊位依偉囲夷委威尉惟意慰易椅為畏異移維緯胃萎衣謂違遺医井亥域育郁磯一壱溢逸稲茨芋鰯允印咽員因姻引飲淫胤蔭���".split("");for(a=0;a!=t[136].length;++a)if(t[136][a].charCodeAt(0)!==65533){r[t[136][a]]=34816+a;e[34816+a]=t[136][a]}t[137]="����������������������������������������������������������������院陰隠韻吋右宇烏羽迂雨卯鵜窺丑碓臼渦嘘唄欝蔚鰻姥厩浦瓜閏噂云運雲荏餌叡営嬰影映曳栄永泳洩瑛盈穎頴英衛詠鋭液疫益駅悦謁越閲榎厭円�園堰奄宴延怨掩援沿演炎焔煙燕猿縁艶苑薗遠鉛鴛塩於汚甥凹央奥往応押旺横欧殴王翁襖鴬鴎黄岡沖荻億屋憶臆桶牡乙俺卸恩温穏音下化仮何伽価佳加可嘉夏嫁家寡科暇果架歌河火珂禍禾稼箇花苛茄荷華菓蝦課嘩貨迦過霞蚊俄峨我牙画臥芽蛾賀雅餓駕介会解回塊壊廻快怪悔恢懐戒拐改���".split("");for(a=0;a!=t[137].length;++a)if(t[137][a].charCodeAt(0)!==65533){r[t[137][a]]=35072+a;e[35072+a]=t[137][a]}t[138]="����������������������������������������������������������������魁晦械海灰界皆絵芥蟹開階貝凱劾外咳害崖慨概涯碍蓋街該鎧骸浬馨蛙垣柿蛎鈎劃嚇各廓拡撹格核殻獲確穫覚角赫較郭閣隔革学岳楽額顎掛笠樫�橿梶鰍潟割喝恰括活渇滑葛褐轄且鰹叶椛樺鞄株兜竃蒲釜鎌噛鴨栢茅萱粥刈苅瓦乾侃冠寒刊勘勧巻喚堪姦完官寛干幹患感慣憾換敢柑桓棺款歓汗漢澗潅環甘監看竿管簡緩缶翰肝艦莞観諌貫還鑑間閑関陥韓館舘丸含岸巌玩癌眼岩翫贋雁頑顔願企伎危喜器基奇嬉寄岐希幾忌揮机旗既期棋棄���".split("");for(a=0;a!=t[138].length;++a)if(t[138][a].charCodeAt(0)!==65533){r[t[138][a]]=35328+a;e[35328+a]=t[138][a]}t[139]="����������������������������������������������������������������機帰毅気汽畿祈季稀紀徽規記貴起軌輝飢騎鬼亀偽儀妓宜戯技擬欺犠疑祇義蟻誼議掬菊鞠吉吃喫桔橘詰砧杵黍却客脚虐逆丘久仇休及吸宮弓急救�朽求汲泣灸球究窮笈級糾給旧牛去居巨拒拠挙渠虚許距鋸漁禦魚亨享京供侠僑兇競共凶協匡卿叫喬境峡強彊怯恐恭挟教橋況狂狭矯胸脅興蕎郷鏡響饗驚仰凝尭暁業局曲極玉桐粁僅勤均巾錦斤欣欽琴禁禽筋緊芹菌衿襟謹近金吟銀九倶句区狗玖矩苦躯駆駈駒具愚虞喰空偶寓遇隅串櫛釧屑屈���".split("");for(a=0;a!=t[139].length;++a)if(t[139][a].charCodeAt(0)!==65533){r[t[139][a]]=35584+a;e[35584+a]=t[139][a]}t[140]="����������������������������������������������������������������掘窟沓靴轡窪熊隈粂栗繰桑鍬勲君薫訓群軍郡卦袈祁係傾刑兄啓圭珪型契形径恵慶慧憩掲携敬景桂渓畦稽系経継繋罫茎荊蛍計詣警軽頚鶏芸迎鯨�劇戟撃激隙桁傑欠決潔穴結血訣月件倹倦健兼券剣喧圏堅嫌建憲懸拳捲検権牽犬献研硯絹県肩見謙賢軒遣鍵険顕験鹸元原厳幻弦減源玄現絃舷言諺限乎個古呼固姑孤己庫弧戸故枯湖狐糊袴股胡菰虎誇跨鈷雇顧鼓五互伍午呉吾娯後御悟梧檎瑚碁語誤護醐乞鯉交佼侯候倖光公功効勾厚口向���".split("");for(a=0;a!=t[140].length;++a)if(t[140][a].charCodeAt(0)!==65533){r[t[140][a]]=35840+a;e[35840+a]=t[140][a]}t[141]="����������������������������������������������������������������后喉坑垢好孔孝宏工巧巷幸広庚康弘恒慌抗拘控攻昂晃更杭校梗構江洪浩港溝甲皇硬稿糠紅紘絞綱耕考肯肱腔膏航荒行衡講貢購郊酵鉱砿鋼閤降�項香高鴻剛劫号合壕拷濠豪轟麹克刻告国穀酷鵠黒獄漉腰甑忽惚骨狛込此頃今困坤墾婚恨懇昏昆根梱混痕紺艮魂些佐叉唆嵯左差査沙瑳砂詐鎖裟坐座挫債催再最哉塞妻宰彩才採栽歳済災采犀砕砦祭斎細菜裁載際剤在材罪財冴坂阪堺榊肴咲崎埼碕鷺作削咋搾昨朔柵窄策索錯桜鮭笹匙冊刷���".split("");for(a=0;a!=t[141].length;++a)if(t[141][a].charCodeAt(0)!==65533){r[t[141][a]]=36096+a;e[36096+a]=t[141][a]}t[142]="����������������������������������������������������������������察拶撮擦札殺薩雑皐鯖捌錆鮫皿晒三傘参山惨撒散桟燦珊産算纂蚕讃賛酸餐斬暫残仕仔伺使刺司史嗣四士始姉姿子屍市師志思指支孜斯施旨枝止�死氏獅祉私糸紙紫肢脂至視詞詩試誌諮資賜雌飼歯事似侍児字寺慈持時次滋治爾璽痔磁示而耳自蒔辞汐鹿式識鴫竺軸宍雫七叱執失嫉室悉湿漆疾質実蔀篠偲柴芝屡蕊縞舎写射捨赦斜煮社紗者謝車遮蛇邪借勺尺杓灼爵酌釈錫若寂弱惹主取守手朱殊狩珠種腫趣酒首儒受呪寿授樹綬需囚収周���".split("");for(a=0;a!=t[142].length;++a)if(t[142][a].charCodeAt(0)!==65533){r[t[142][a]]=36352+a;e[36352+a]=t[142][a]}t[143]="����������������������������������������������������������������宗就州修愁拾洲秀秋終繍習臭舟蒐衆襲讐蹴輯週酋酬集醜什住充十従戎柔汁渋獣縦重銃叔夙宿淑祝縮粛塾熟出術述俊峻春瞬竣舜駿准循旬楯殉淳�準潤盾純巡遵醇順処初所暑曙渚庶緒署書薯藷諸助叙女序徐恕鋤除傷償勝匠升召哨商唱嘗奨妾娼宵将小少尚庄床廠彰承抄招掌捷昇昌昭晶松梢樟樵沼消渉湘焼焦照症省硝礁祥称章笑粧紹肖菖蒋蕉衝裳訟証詔詳象賞醤鉦鍾鐘障鞘上丈丞乗冗剰城場壌嬢常情擾条杖浄状畳穣蒸譲醸錠嘱埴飾���".split("");for(a=0;a!=t[143].length;++a)if(t[143][a].charCodeAt(0)!==65533){r[t[143][a]]=36608+a;e[36608+a]=t[143][a]}t[144]="����������������������������������������������������������������拭植殖燭織職色触食蝕辱尻伸信侵唇娠寝審心慎振新晋森榛浸深申疹真神秦紳臣芯薪親診身辛進針震人仁刃塵壬尋甚尽腎訊迅陣靭笥諏須酢図厨�逗吹垂帥推水炊睡粋翠衰遂酔錐錘随瑞髄崇嵩数枢趨雛据杉椙菅頗雀裾澄摺寸世瀬畝是凄制勢姓征性成政整星晴棲栖正清牲生盛精聖声製西誠誓請逝醒青静斉税脆隻席惜戚斥昔析石積籍績脊責赤跡蹟碩切拙接摂折設窃節説雪絶舌蝉仙先千占宣専尖川戦扇撰栓栴泉浅洗染潜煎煽旋穿箭線���".split("");for(a=0;a!=t[144].length;++a)if(t[144][a].charCodeAt(0)!==65533){r[t[144][a]]=36864+a;e[36864+a]=t[144][a]}t[145]="����������������������������������������������������������������繊羨腺舛船薦詮賎践選遷銭銑閃鮮前善漸然全禅繕膳糎噌塑岨措曾曽楚狙疏疎礎祖租粗素組蘇訴阻遡鼠僧創双叢倉喪壮奏爽宋層匝惣想捜掃挿掻�操早曹巣槍槽漕燥争痩相窓糟総綜聡草荘葬蒼藻装走送遭鎗霜騒像増憎臓蔵贈造促側則即息捉束測足速俗属賊族続卒袖其揃存孫尊損村遜他多太汰詑唾堕妥惰打柁舵楕陀駄騨体堆対耐岱帯待怠態戴替泰滞胎腿苔袋貸退逮隊黛鯛代台大第醍題鷹滝瀧卓啄宅托択拓沢濯琢託鐸濁諾茸凧蛸只���".split("");for(a=0;a!=t[145].length;++a)if(t[145][a].charCodeAt(0)!==65533){r[t[145][a]]=37120+a;e[37120+a]=t[145][a]}t[146]="����������������������������������������������������������������叩但達辰奪脱巽竪辿棚谷狸鱈樽誰丹単嘆坦担探旦歎淡湛炭短端箪綻耽胆蛋誕鍛団壇弾断暖檀段男談値知地弛恥智池痴稚置致蜘遅馳築畜竹筑蓄�逐秩窒茶嫡着中仲宙忠抽昼柱注虫衷註酎鋳駐樗瀦猪苧著貯丁兆凋喋寵帖帳庁弔張彫徴懲挑暢朝潮牒町眺聴脹腸蝶調諜超跳銚長頂鳥勅捗直朕沈珍賃鎮陳津墜椎槌追鎚痛通塚栂掴槻佃漬柘辻蔦綴鍔椿潰坪壷嬬紬爪吊釣鶴亭低停偵剃貞呈堤定帝底庭廷弟悌抵挺提梯汀碇禎程締艇訂諦蹄逓���".split("");for(a=0;a!=t[146].length;++a)if(t[146][a].charCodeAt(0)!==65533){r[t[146][a]]=37376+a;e[37376+a]=t[146][a]}t[147]="����������������������������������������������������������������邸鄭釘鼎泥摘擢敵滴的笛適鏑溺哲徹撤轍迭鉄典填天展店添纏甜貼転顛点伝殿澱田電兎吐堵塗妬屠徒斗杜渡登菟賭途都鍍砥砺努度土奴怒倒党冬�凍刀唐塔塘套宕島嶋悼投搭東桃梼棟盗淘湯涛灯燈当痘祷等答筒糖統到董蕩藤討謄豆踏逃透鐙陶頭騰闘働動同堂導憧撞洞瞳童胴萄道銅峠鴇匿得徳涜特督禿篤毒独読栃橡凸突椴届鳶苫寅酉瀞噸屯惇敦沌豚遁頓呑曇鈍奈那内乍凪薙謎灘捺鍋楢馴縄畷南楠軟難汝二尼弐迩匂賑肉虹廿日乳入���".split("");for(a=0;a!=t[147].length;++a)if(t[147][a].charCodeAt(0)!==65533){r[t[147][a]]=37632+a;e[37632+a]=t[147][a]}t[148]="����������������������������������������������������������������如尿韮任妊忍認濡禰祢寧葱猫熱年念捻撚燃粘乃廼之埜嚢悩濃納能脳膿農覗蚤巴把播覇杷波派琶破婆罵芭馬俳廃拝排敗杯盃牌背肺輩配倍培媒梅�楳煤狽買売賠陪這蝿秤矧萩伯剥博拍柏泊白箔粕舶薄迫曝漠爆縛莫駁麦函箱硲箸肇筈櫨幡肌畑畠八鉢溌発醗髪伐罰抜筏閥鳩噺塙蛤隼伴判半反叛帆搬斑板氾汎版犯班畔繁般藩販範釆煩頒飯挽晩番盤磐蕃蛮匪卑否妃庇彼悲扉批披斐比泌疲皮碑秘緋罷肥被誹費避非飛樋簸備尾微枇毘琵眉美���".split("");for(a=0;a!=t[148].length;++a)if(t[148][a].charCodeAt(0)!==65533){r[t[148][a]]=37888+a;e[37888+a]=t[148][a]}t[149]="����������������������������������������������������������������鼻柊稗匹疋髭彦膝菱肘弼必畢筆逼桧姫媛紐百謬俵彪標氷漂瓢票表評豹廟描病秒苗錨鋲蒜蛭鰭品彬斌浜瀕貧賓頻敏瓶不付埠夫婦富冨布府怖扶敷�斧普浮父符腐膚芙譜負賦赴阜附侮撫武舞葡蕪部封楓風葺蕗伏副復幅服福腹複覆淵弗払沸仏物鮒分吻噴墳憤扮焚奮粉糞紛雰文聞丙併兵塀幣平弊柄並蔽閉陛米頁僻壁癖碧別瞥蔑箆偏変片篇編辺返遍便勉娩弁鞭保舗鋪圃捕歩甫補輔穂募墓慕戊暮母簿菩倣俸包呆報奉宝峰峯崩庖抱捧放方朋���".split("");for(a=0;a!=t[149].length;++a)if(t[149][a].charCodeAt(0)!==65533){r[t[149][a]]=38144+a;e[38144+a]=t[149][a]}t[150]="����������������������������������������������������������������法泡烹砲縫胞芳萌蓬蜂褒訪豊邦鋒飽鳳鵬乏亡傍剖坊妨帽忘忙房暴望某棒冒紡肪膨謀貌貿鉾防吠頬北僕卜墨撲朴牧睦穆釦勃没殆堀幌奔本翻凡盆�摩磨魔麻埋妹昧枚毎哩槙幕膜枕鮪柾鱒桝亦俣又抹末沫迄侭繭麿万慢満漫蔓味未魅巳箕岬密蜜湊蓑稔脈妙粍民眠務夢無牟矛霧鵡椋婿娘冥名命明盟迷銘鳴姪牝滅免棉綿緬面麺摸模茂妄孟毛猛盲網耗蒙儲木黙目杢勿餅尤戻籾貰問悶紋門匁也冶夜爺耶野弥矢厄役約薬訳躍靖柳薮鑓愉愈油癒���".split("");for(a=0;a!=t[150].length;++a)if(t[150][a].charCodeAt(0)!==65533){r[t[150][a]]=38400+a;e[38400+a]=t[150][a]}t[151]="����������������������������������������������������������������諭輸唯佑優勇友宥幽悠憂揖有柚湧涌猶猷由祐裕誘遊邑郵雄融夕予余与誉輿預傭幼妖容庸揚揺擁曜楊様洋溶熔用窯羊耀葉蓉要謡踊遥陽養慾抑欲�沃浴翌翼淀羅螺裸来莱頼雷洛絡落酪乱卵嵐欄濫藍蘭覧利吏履李梨理璃痢裏裡里離陸律率立葎掠略劉流溜琉留硫粒隆竜龍侶慮旅虜了亮僚両凌寮料梁涼猟療瞭稜糧良諒遼量陵領力緑倫厘林淋燐琳臨輪隣鱗麟瑠塁涙累類令伶例冷励嶺怜玲礼苓鈴隷零霊麗齢暦歴列劣烈裂廉恋憐漣煉簾練聯���".split("");for(a=0;a!=t[151].length;++a)if(t[151][a].charCodeAt(0)!==65533){r[t[151][a]]=38656+a;e[38656+a]=t[151][a]}t[152]="����������������������������������������������������������������蓮連錬呂魯櫓炉賂路露労婁廊弄朗楼榔浪漏牢狼篭老聾蝋郎六麓禄肋録論倭和話歪賄脇惑枠鷲亙亘鰐詫藁蕨椀湾碗腕��������������������������������������������弌丐丕个丱丶丼丿乂乖乘亂亅豫亊舒弍于亞亟亠亢亰亳亶从仍仄仆仂仗仞仭仟价伉佚估佛佝佗佇佶侈侏侘佻佩佰侑佯來侖儘俔俟俎俘俛俑俚俐俤俥倚倨倔倪倥倅伜俶倡倩倬俾俯們倆偃假會偕偐偈做偖偬偸傀傚傅傴傲���".split("");for(a=0;a!=t[152].length;++a)if(t[152][a].charCodeAt(0)!==65533){r[t[152][a]]=38912+a;e[38912+a]=t[152][a]}t[153]="����������������������������������������������������������������僉僊傳僂僖僞僥僭僣僮價僵儉儁儂儖儕儔儚儡儺儷儼儻儿兀兒兌兔兢竸兩兪兮冀冂囘册冉冏冑冓冕冖冤冦冢冩冪冫决冱冲冰况冽凅凉凛几處凩凭�凰凵凾刄刋刔刎刧刪刮刳刹剏剄剋剌剞剔剪剴剩剳剿剽劍劔劒剱劈劑辨辧劬劭劼劵勁勍勗勞勣勦飭勠勳勵勸勹匆匈甸匍匐匏匕匚匣匯匱匳匸區卆卅丗卉卍凖卞卩卮夘卻卷厂厖厠厦厥厮厰厶參簒雙叟曼燮叮叨叭叺吁吽呀听吭吼吮吶吩吝呎咏呵咎呟呱呷呰咒呻咀呶咄咐咆哇咢咸咥咬哄哈咨���".split("");for(a=0;a!=t[153].length;++a)if(t[153][a].charCodeAt(0)!==65533){r[t[153][a]]=39168+a;e[39168+a]=t[153][a]}t[154]="����������������������������������������������������������������咫哂咤咾咼哘哥哦唏唔哽哮哭哺哢唹啀啣啌售啜啅啖啗唸唳啝喙喀咯喊喟啻啾喘喞單啼喃喩喇喨嗚嗅嗟嗄嗜嗤嗔嘔嗷嘖嗾嗽嘛嗹噎噐營嘴嘶嘲嘸�噫噤嘯噬噪嚆嚀嚊嚠嚔嚏嚥嚮嚶嚴囂嚼囁囃囀囈囎囑囓囗囮囹圀囿圄圉圈國圍圓團圖嗇圜圦圷圸坎圻址坏坩埀垈坡坿垉垓垠垳垤垪垰埃埆埔埒埓堊埖埣堋堙堝塲堡塢塋塰毀塒堽塹墅墹墟墫墺壞墻墸墮壅壓壑壗壙壘壥壜壤壟壯壺壹壻壼壽夂夊夐夛梦夥夬夭夲夸夾竒奕奐奎奚奘奢奠奧奬奩���".split("");for(a=0;a!=t[154].length;++a)if(t[154][a].charCodeAt(0)!==65533){r[t[154][a]]=39424+a;e[39424+a]=t[154][a]}t[155]="����������������������������������������������������������������奸妁妝佞侫妣妲姆姨姜妍姙姚娥娟娑娜娉娚婀婬婉娵娶婢婪媚媼媾嫋嫂媽嫣嫗嫦嫩嫖嫺嫻嬌嬋嬖嬲嫐嬪嬶嬾孃孅孀孑孕孚孛孥孩孰孳孵學斈孺宀�它宦宸寃寇寉寔寐寤實寢寞寥寫寰寶寳尅將專對尓尠尢尨尸尹屁屆屎屓屐屏孱屬屮乢屶屹岌岑岔妛岫岻岶岼岷峅岾峇峙峩峽峺峭嶌峪崋崕崗嵜崟崛崑崔崢崚崙崘嵌嵒嵎嵋嵬嵳嵶嶇嶄嶂嶢嶝嶬嶮嶽嶐嶷嶼巉巍巓巒巖巛巫已巵帋帚帙帑帛帶帷幄幃幀幎幗幔幟幢幤幇幵并幺麼广庠廁廂廈廐廏���".split("");for(a=0;a!=t[155].length;++a)if(t[155][a].charCodeAt(0)!==65533){r[t[155][a]]=39680+a;e[39680+a]=t[155][a]}t[156]="����������������������������������������������������������������廖廣廝廚廛廢廡廨廩廬廱廳廰廴廸廾弃弉彝彜弋弑弖弩弭弸彁彈彌彎弯彑彖彗彙彡彭彳彷徃徂彿徊很徑徇從徙徘徠徨徭徼忖忻忤忸忱忝悳忿怡恠�怙怐怩怎怱怛怕怫怦怏怺恚恁恪恷恟恊恆恍恣恃恤恂恬恫恙悁悍惧悃悚悄悛悖悗悒悧悋惡悸惠惓悴忰悽惆悵惘慍愕愆惶惷愀惴惺愃愡惻惱愍愎慇愾愨愧慊愿愼愬愴愽慂慄慳慷慘慙慚慫慴慯慥慱慟慝慓慵憙憖憇憬憔憚憊憑憫憮懌懊應懷懈懃懆憺懋罹懍懦懣懶懺懴懿懽懼懾戀戈戉戍戌戔戛���".split("");for(a=0;a!=t[156].length;++a)if(t[156][a].charCodeAt(0)!==65533){r[t[156][a]]=39936+a;e[39936+a]=t[156][a]}t[157]="����������������������������������������������������������������戞戡截戮戰戲戳扁扎扞扣扛扠扨扼抂抉找抒抓抖拔抃抔拗拑抻拏拿拆擔拈拜拌拊拂拇抛拉挌拮拱挧挂挈拯拵捐挾捍搜捏掖掎掀掫捶掣掏掉掟掵捫�捩掾揩揀揆揣揉插揶揄搖搴搆搓搦搶攝搗搨搏摧摯摶摎攪撕撓撥撩撈撼據擒擅擇撻擘擂擱擧舉擠擡抬擣擯攬擶擴擲擺攀擽攘攜攅攤攣攫攴攵攷收攸畋效敖敕敍敘敞敝敲數斂斃變斛斟斫斷旃旆旁旄旌旒旛旙无旡旱杲昊昃旻杳昵昶昴昜晏晄晉晁晞晝晤晧晨晟晢晰暃暈暎暉暄暘暝曁暹曉暾暼���".split("");for(a=0;a!=t[157].length;++a)if(t[157][a].charCodeAt(0)!==65533){r[t[157][a]]=40192+a;e[40192+a]=t[157][a]}t[158]="����������������������������������������������������������������曄暸曖曚曠昿曦曩曰曵曷朏朖朞朦朧霸朮朿朶杁朸朷杆杞杠杙杣杤枉杰枩杼杪枌枋枦枡枅枷柯枴柬枳柩枸柤柞柝柢柮枹柎柆柧檜栞框栩桀桍栲桎�梳栫桙档桷桿梟梏梭梔條梛梃檮梹桴梵梠梺椏梍桾椁棊椈棘椢椦棡椌棍棔棧棕椶椒椄棗棣椥棹棠棯椨椪椚椣椡棆楹楷楜楸楫楔楾楮椹楴椽楙椰楡楞楝榁楪榲榮槐榿槁槓榾槎寨槊槝榻槃榧樮榑榠榜榕榴槞槨樂樛槿權槹槲槧樅榱樞槭樔槫樊樒櫁樣樓橄樌橲樶橸橇橢橙橦橈樸樢檐檍檠檄檢檣���".split("");for(a=0;a!=t[158].length;++a)if(t[158][a].charCodeAt(0)!==65533){r[t[158][a]]=40448+a;e[40448+a]=t[158][a]}t[159]="����������������������������������������������������������������檗蘗檻櫃櫂檸檳檬櫞櫑櫟檪櫚櫪櫻欅蘖櫺欒欖鬱欟欸欷盜欹飮歇歃歉歐歙歔歛歟歡歸歹歿殀殄殃殍殘殕殞殤殪殫殯殲殱殳殷殼毆毋毓毟毬毫毳毯�麾氈氓气氛氤氣汞汕汢汪沂沍沚沁沛汾汨汳沒沐泄泱泓沽泗泅泝沮沱沾沺泛泯泙泪洟衍洶洫洽洸洙洵洳洒洌浣涓浤浚浹浙涎涕濤涅淹渕渊涵淇淦涸淆淬淞淌淨淒淅淺淙淤淕淪淮渭湮渮渙湲湟渾渣湫渫湶湍渟湃渺湎渤滿渝游溂溪溘滉溷滓溽溯滄溲滔滕溏溥滂溟潁漑灌滬滸滾漿滲漱滯漲滌���".split("");for(a=0;a!=t[159].length;++a)if(t[159][a].charCodeAt(0)!==65533){r[t[159][a]]=40704+a;e[40704+a]=t[159][a]}t[224]="����������������������������������������������������������������漾漓滷澆潺潸澁澀潯潛濳潭澂潼潘澎澑濂潦澳澣澡澤澹濆澪濟濕濬濔濘濱濮濛瀉瀋濺瀑瀁瀏濾瀛瀚潴瀝瀘瀟瀰瀾瀲灑灣炙炒炯烱炬炸炳炮烟烋烝�烙焉烽焜焙煥煕熈煦煢煌煖煬熏燻熄熕熨熬燗熹熾燒燉燔燎燠燬燧燵燼燹燿爍爐爛爨爭爬爰爲爻爼爿牀牆牋牘牴牾犂犁犇犒犖犢犧犹犲狃狆狄狎狒狢狠狡狹狷倏猗猊猜猖猝猴猯猩猥猾獎獏默獗獪獨獰獸獵獻獺珈玳珎玻珀珥珮珞璢琅瑯琥珸琲琺瑕琿瑟瑙瑁瑜瑩瑰瑣瑪瑶瑾璋璞璧瓊瓏瓔珱���".split("");for(a=0;a!=t[224].length;++a)if(t[224][a].charCodeAt(0)!==65533){r[t[224][a]]=57344+a;e[57344+a]=t[224][a]}t[225]="����������������������������������������������������������������瓠瓣瓧瓩瓮瓲瓰瓱瓸瓷甄甃甅甌甎甍甕甓甞甦甬甼畄畍畊畉畛畆畚畩畤畧畫畭畸當疆疇畴疊疉疂疔疚疝疥疣痂疳痃疵疽疸疼疱痍痊痒痙痣痞痾痿�痼瘁痰痺痲痳瘋瘍瘉瘟瘧瘠瘡瘢瘤瘴瘰瘻癇癈癆癜癘癡癢癨癩癪癧癬癰癲癶癸發皀皃皈皋皎皖皓皙皚皰皴皸皹皺盂盍盖盒盞盡盥盧盪蘯盻眈眇眄眩眤眞眥眦眛眷眸睇睚睨睫睛睥睿睾睹瞎瞋瞑瞠瞞瞰瞶瞹瞿瞼瞽瞻矇矍矗矚矜矣矮矼砌砒礦砠礪硅碎硴碆硼碚碌碣碵碪碯磑磆磋磔碾碼磅磊磬���".split("");for(a=0;a!=t[225].length;++a)if(t[225][a].charCodeAt(0)!==65533){r[t[225][a]]=57600+a;e[57600+a]=t[225][a]}t[226]="����������������������������������������������������������������磧磚磽磴礇礒礑礙礬礫祀祠祗祟祚祕祓祺祿禊禝禧齋禪禮禳禹禺秉秕秧秬秡秣稈稍稘稙稠稟禀稱稻稾稷穃穗穉穡穢穩龝穰穹穽窈窗窕窘窖窩竈窰�窶竅竄窿邃竇竊竍竏竕竓站竚竝竡竢竦竭竰笂笏笊笆笳笘笙笞笵笨笶筐筺笄筍笋筌筅筵筥筴筧筰筱筬筮箝箘箟箍箜箚箋箒箏筝箙篋篁篌篏箴篆篝篩簑簔篦篥籠簀簇簓篳篷簗簍篶簣簧簪簟簷簫簽籌籃籔籏籀籐籘籟籤籖籥籬籵粃粐粤粭粢粫粡粨粳粲粱粮粹粽糀糅糂糘糒糜糢鬻糯糲糴糶糺紆���".split("");for(a=0;a!=t[226].length;++a)if(t[226][a].charCodeAt(0)!==65533){r[t[226][a]]=57856+a;e[57856+a]=t[226][a]}t[227]="����������������������������������������������������������������紂紜紕紊絅絋紮紲紿紵絆絳絖絎絲絨絮絏絣經綉絛綏絽綛綺綮綣綵緇綽綫總綢綯緜綸綟綰緘緝緤緞緻緲緡縅縊縣縡縒縱縟縉縋縢繆繦縻縵縹繃縷�縲縺繧繝繖繞繙繚繹繪繩繼繻纃緕繽辮繿纈纉續纒纐纓纔纖纎纛纜缸缺罅罌罍罎罐网罕罔罘罟罠罨罩罧罸羂羆羃羈羇羌羔羞羝羚羣羯羲羹羮羶羸譱翅翆翊翕翔翡翦翩翳翹飜耆耄耋耒耘耙耜耡耨耿耻聊聆聒聘聚聟聢聨聳聲聰聶聹聽聿肄肆肅肛肓肚肭冐肬胛胥胙胝胄胚胖脉胯胱脛脩脣脯腋���".split("");for(a=0;a!=t[227].length;++a)if(t[227][a].charCodeAt(0)!==65533){r[t[227][a]]=58112+a;e[58112+a]=t[227][a]}t[228]="����������������������������������������������������������������隋腆脾腓腑胼腱腮腥腦腴膃膈膊膀膂膠膕膤膣腟膓膩膰膵膾膸膽臀臂膺臉臍臑臙臘臈臚臟臠臧臺臻臾舁舂舅與舊舍舐舖舩舫舸舳艀艙艘艝艚艟艤�艢艨艪艫舮艱艷艸艾芍芒芫芟芻芬苡苣苟苒苴苳苺莓范苻苹苞茆苜茉苙茵茴茖茲茱荀茹荐荅茯茫茗茘莅莚莪莟莢莖茣莎莇莊荼莵荳荵莠莉莨菴萓菫菎菽萃菘萋菁菷萇菠菲萍萢萠莽萸蔆菻葭萪萼蕚蒄葷葫蒭葮蒂葩葆萬葯葹萵蓊葢蒹蒿蒟蓙蓍蒻蓚蓐蓁蓆蓖蒡蔡蓿蓴蔗蔘蔬蔟蔕蔔蓼蕀蕣蕘蕈���".split("");for(a=0;a!=t[228].length;++a)if(t[228][a].charCodeAt(0)!==65533){r[t[228][a]]=58368+a;e[58368+a]=t[228][a]}t[229]="����������������������������������������������������������������蕁蘂蕋蕕薀薤薈薑薊薨蕭薔薛藪薇薜蕷蕾薐藉薺藏薹藐藕藝藥藜藹蘊蘓蘋藾藺蘆蘢蘚蘰蘿虍乕虔號虧虱蚓蚣蚩蚪蚋蚌蚶蚯蛄蛆蚰蛉蠣蚫蛔蛞蛩蛬�蛟蛛蛯蜒蜆蜈蜀蜃蛻蜑蜉蜍蛹蜊蜴蜿蜷蜻蜥蜩蜚蝠蝟蝸蝌蝎蝴蝗蝨蝮蝙蝓蝣蝪蠅螢螟螂螯蟋螽蟀蟐雖螫蟄螳蟇蟆螻蟯蟲蟠蠏蠍蟾蟶蟷蠎蟒蠑蠖蠕蠢蠡蠱蠶蠹蠧蠻衄衂衒衙衞衢衫袁衾袞衵衽袵衲袂袗袒袮袙袢袍袤袰袿袱裃裄裔裘裙裝裹褂裼裴裨裲褄褌褊褓襃褞褥褪褫襁襄褻褶褸襌褝襠襞���".split("");for(a=0;a!=t[229].length;++a)if(t[229][a].charCodeAt(0)!==65533){r[t[229][a]]=58624+a;e[58624+a]=t[229][a]}t[230]="����������������������������������������������������������������襦襤襭襪襯襴襷襾覃覈覊覓覘覡覩覦覬覯覲覺覽覿觀觚觜觝觧觴觸訃訖訐訌訛訝訥訶詁詛詒詆詈詼詭詬詢誅誂誄誨誡誑誥誦誚誣諄諍諂諚諫諳諧�諤諱謔諠諢諷諞諛謌謇謚諡謖謐謗謠謳鞫謦謫謾謨譁譌譏譎證譖譛譚譫譟譬譯譴譽讀讌讎讒讓讖讙讚谺豁谿豈豌豎豐豕豢豬豸豺貂貉貅貊貍貎貔豼貘戝貭貪貽貲貳貮貶賈賁賤賣賚賽賺賻贄贅贊贇贏贍贐齎贓賍贔贖赧赭赱赳趁趙跂趾趺跏跚跖跌跛跋跪跫跟跣跼踈踉跿踝踞踐踟蹂踵踰踴蹊���".split("");for(a=0;a!=t[230].length;++a)if(t[230][a].charCodeAt(0)!==65533){r[t[230][a]]=58880+a;e[58880+a]=t[230][a]}t[231]="����������������������������������������������������������������蹇蹉蹌蹐蹈蹙蹤蹠踪蹣蹕蹶蹲蹼躁躇躅躄躋躊躓躑躔躙躪躡躬躰軆躱躾軅軈軋軛軣軼軻軫軾輊輅輕輒輙輓輜輟輛輌輦輳輻輹轅轂輾轌轉轆轎轗轜�轢轣轤辜辟辣辭辯辷迚迥迢迪迯邇迴逅迹迺逑逕逡逍逞逖逋逧逶逵逹迸遏遐遑遒逎遉逾遖遘遞遨遯遶隨遲邂遽邁邀邊邉邏邨邯邱邵郢郤扈郛鄂鄒鄙鄲鄰酊酖酘酣酥酩酳酲醋醉醂醢醫醯醪醵醴醺釀釁釉釋釐釖釟釡釛釼釵釶鈞釿鈔鈬鈕鈑鉞鉗鉅鉉鉤鉈銕鈿鉋鉐銜銖銓銛鉚鋏銹銷鋩錏鋺鍄錮���".split("");for(a=0;a!=t[231].length;++a)if(t[231][a].charCodeAt(0)!==65533){r[t[231][a]]=59136+a;e[59136+a]=t[231][a]}t[232]="����������������������������������������������������������������錙錢錚錣錺錵錻鍜鍠鍼鍮鍖鎰鎬鎭鎔鎹鏖鏗鏨鏥鏘鏃鏝鏐鏈鏤鐚鐔鐓鐃鐇鐐鐶鐫鐵鐡鐺鑁鑒鑄鑛鑠鑢鑞鑪鈩鑰鑵鑷鑽鑚鑼鑾钁鑿閂閇閊閔閖閘閙�閠閨閧閭閼閻閹閾闊濶闃闍闌闕闔闖關闡闥闢阡阨阮阯陂陌陏陋陷陜陞陝陟陦陲陬隍隘隕隗險隧隱隲隰隴隶隸隹雎雋雉雍襍雜霍雕雹霄霆霈霓霎霑霏霖霙霤霪霰霹霽霾靄靆靈靂靉靜靠靤靦靨勒靫靱靹鞅靼鞁靺鞆鞋鞏鞐鞜鞨鞦鞣鞳鞴韃韆韈韋韜韭齏韲竟韶韵頏頌頸頤頡頷頽顆顏顋顫顯顰���".split("");for(a=0;a!=t[232].length;++a)if(t[232][a].charCodeAt(0)!==65533){r[t[232][a]]=59392+a;e[59392+a]=t[232][a]}t[233]="����������������������������������������������������������������顱顴顳颪颯颱颶飄飃飆飩飫餃餉餒餔餘餡餝餞餤餠餬餮餽餾饂饉饅饐饋饑饒饌饕馗馘馥馭馮馼駟駛駝駘駑駭駮駱駲駻駸騁騏騅駢騙騫騷驅驂驀驃�騾驕驍驛驗驟驢驥驤驩驫驪骭骰骼髀髏髑髓體髞髟髢髣髦髯髫髮髴髱髷髻鬆鬘鬚鬟鬢鬣鬥鬧鬨鬩鬪鬮鬯鬲魄魃魏魍魎魑魘魴鮓鮃鮑鮖鮗鮟鮠鮨鮴鯀鯊鮹鯆鯏鯑鯒鯣鯢鯤鯔鯡鰺鯲鯱鯰鰕鰔鰉鰓鰌鰆鰈鰒鰊鰄鰮鰛鰥鰤鰡鰰鱇鰲鱆鰾鱚鱠鱧鱶鱸鳧鳬鳰鴉鴈鳫鴃鴆鴪鴦鶯鴣鴟鵄鴕鴒鵁鴿鴾鵆鵈���".split("");for(a=0;a!=t[233].length;++a)if(t[233][a].charCodeAt(0)!==65533){r[t[233][a]]=59648+a;e[59648+a]=t[233][a]}t[234]="����������������������������������������������������������������鵝鵞鵤鵑鵐鵙鵲鶉鶇鶫鵯鵺鶚鶤鶩鶲鷄鷁鶻鶸鶺鷆鷏鷂鷙鷓鷸鷦鷭鷯鷽鸚鸛鸞鹵鹹鹽麁麈麋麌麒麕麑麝麥麩麸麪麭靡黌黎黏黐黔黜點黝黠黥黨黯�黴黶黷黹黻黼黽鼇鼈皷鼕鼡鼬鼾齊齒齔齣齟齠齡齦齧齬齪齷齲齶龕龜龠堯槇遙瑤凜熙�������������������������������������������������������������������������������������������".split("");for(a=0;a!=t[234].length;++a)if(t[234][a].charCodeAt(0)!==65533){r[t[234][a]]=59904+a;e[59904+a]=t[234][a]}t[237]="����������������������������������������������������������������纊褜鍈銈蓜俉炻昱棈鋹曻彅丨仡仼伀伃伹佖侒侊侚侔俍偀倢俿倞偆偰偂傔僴僘兊兤冝冾凬刕劜劦勀勛匀匇匤卲厓厲叝﨎咜咊咩哿喆坙坥垬埈埇﨏�塚增墲夋奓奛奝奣妤妺孖寀甯寘寬尞岦岺峵崧嵓﨑嵂嵭嶸嶹巐弡弴彧德忞恝悅悊惞惕愠惲愑愷愰憘戓抦揵摠撝擎敎昀昕昻昉昮昞昤晥晗晙晴晳暙暠暲暿曺朎朗杦枻桒柀栁桄棏﨓楨﨔榘槢樰橫橆橳橾櫢櫤毖氿汜沆汯泚洄涇浯涖涬淏淸淲淼渹湜渧渼溿澈澵濵瀅瀇瀨炅炫焏焄煜煆煇凞燁燾犱���".split("");for(a=0;a!=t[237].length;++a)if(t[237][a].charCodeAt(0)!==65533){r[t[237][a]]=60672+a;e[60672+a]=t[237][a]}t[238]="����������������������������������������������������������������犾猤猪獷玽珉珖珣珒琇珵琦琪琩琮瑢璉璟甁畯皂皜皞皛皦益睆劯砡硎硤硺礰礼神祥禔福禛竑竧靖竫箞精絈絜綷綠緖繒罇羡羽茁荢荿菇菶葈蒴蕓蕙�蕫﨟薰蘒﨡蠇裵訒訷詹誧誾諟諸諶譓譿賰賴贒赶﨣軏﨤逸遧郞都鄕鄧釚釗釞釭釮釤釥鈆鈐鈊鈺鉀鈼鉎鉙鉑鈹鉧銧鉷鉸鋧鋗鋙鋐﨧鋕鋠鋓錥錡鋻﨨錞鋿錝錂鍰鍗鎤鏆鏞鏸鐱鑅鑈閒隆﨩隝隯霳霻靃靍靏靑靕顗顥飯飼餧館馞驎髙髜魵魲鮏鮱鮻鰀鵰鵫鶴鸙黑��ⅰⅱⅲⅳⅴⅵⅶⅷⅸⅹ￢￤＇＂���".split("");for(a=0;a!=t[238].length;++a)if(t[238][a].charCodeAt(0)!==65533){r[t[238][a]]=60928+a;e[60928+a]=t[238][a]}t[250]="����������������������������������������������������������������ⅰⅱⅲⅳⅴⅵⅶⅷⅸⅹⅠⅡⅢⅣⅤⅥⅦⅧⅨⅩ￢￤＇＂㈱№℡∵纊褜鍈銈蓜俉炻昱棈鋹曻彅丨仡仼伀伃伹佖侒侊侚侔俍偀倢俿倞偆偰偂傔僴僘兊�兤冝冾凬刕劜劦勀勛匀匇匤卲厓厲叝﨎咜咊咩哿喆坙坥垬埈埇﨏塚增墲夋奓奛奝奣妤妺孖寀甯寘寬尞岦岺峵崧嵓﨑嵂嵭嶸嶹巐弡弴彧德忞恝悅悊惞惕愠惲愑愷愰憘戓抦揵摠撝擎敎昀昕昻昉昮昞昤晥晗晙晴晳暙暠暲暿曺朎朗杦枻桒柀栁桄棏﨓楨﨔榘槢樰橫橆橳橾櫢櫤毖氿汜沆汯泚洄涇浯���".split("");for(a=0;a!=t[250].length;++a)if(t[250][a].charCodeAt(0)!==65533){r[t[250][a]]=64e3+a;e[64e3+a]=t[250][a]}t[251]="����������������������������������������������������������������涖涬淏淸淲淼渹湜渧渼溿澈澵濵瀅瀇瀨炅炫焏焄煜煆煇凞燁燾犱犾猤猪獷玽珉珖珣珒琇珵琦琪琩琮瑢璉璟甁畯皂皜皞皛皦益睆劯砡硎硤硺礰礼神�祥禔福禛竑竧靖竫箞精絈絜綷綠緖繒罇羡羽茁荢荿菇菶葈蒴蕓蕙蕫﨟薰蘒﨡蠇裵訒訷詹誧誾諟諸諶譓譿賰賴贒赶﨣軏﨤逸遧郞都鄕鄧釚釗釞釭釮釤釥鈆鈐鈊鈺鉀鈼鉎鉙鉑鈹鉧銧鉷鉸鋧鋗鋙鋐﨧鋕鋠鋓錥錡鋻﨨錞鋿錝錂鍰鍗鎤鏆鏞鏸鐱鑅鑈閒隆﨩隝隯霳霻靃靍靏靑靕顗顥飯飼餧館馞驎髙���".split("");for(a=0;a!=t[251].length;++a)if(t[251][a].charCodeAt(0)!==65533){r[t[251][a]]=64256+a;e[64256+a]=t[251][a]}t[252]="����������������������������������������������������������������髜魵魲鮏鮱鮻鰀鵰鵫鶴鸙黑������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������".split("");for(a=0;a!=t[252].length;++a)if(t[252][a].charCodeAt(0)!==65533){r[t[252][a]]=64512+a;e[64512+a]=t[252][a]}return{enc:r,dec:e}}();cptable[936]=function(){var e=[],r={},t=[],a;t[0]="\0\b\t\n\x0B\f\r !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~€�������������������������������������������������������������������������������������������������������������������������������".split("");for(a=0;a!=t[0].length;++a)if(t[0][a].charCodeAt(0)!==65533){r[t[0][a]]=0+a;e[0+a]=t[0][a]}t[129]="����������������������������������������������������������������丂丄丅丆丏丒丗丟丠両丣並丩丮丯丱丳丵丷丼乀乁乂乄乆乊乑乕乗乚乛乢乣乤乥乧乨乪乫乬乭乮乯乲乴乵乶乷乸乹乺乻乼乽乿亀亁亂亃亄亅亇亊�亐亖亗亙亜亝亞亣亪亯亰亱亴亶亷亸亹亼亽亾仈仌仏仐仒仚仛仜仠仢仦仧仩仭仮仯仱仴仸仹仺仼仾伀伂伃伄伅伆伇伈伋伌伒伓伔伕伖伜伝伡伣伨伩伬伭伮伱伳伵伷伹伻伾伿佀佁佂佄佅佇佈佉佊佋佌佒佔佖佡佢佦佨佪佫佭佮佱佲併佷佸佹佺佽侀侁侂侅來侇侊侌侎侐侒侓侕侖侘侙侚侜侞侟価侢�".split("");for(a=0;a!=t[129].length;++a)if(t[129][a].charCodeAt(0)!==65533){r[t[129][a]]=33024+a;e[33024+a]=t[129][a]}t[130]="����������������������������������������������������������������侤侫侭侰侱侲侳侴侶侷侸侹侺侻侼侽侾俀俁係俆俇俈俉俋俌俍俒俓俔俕俖俙俛俠俢俤俥俧俫俬俰俲俴俵俶俷俹俻俼俽俿倀倁倂倃倄倅倆倇倈倉倊�個倎倐們倓倕倖倗倛倝倞倠倢倣値倧倫倯倰倱倲倳倴倵倶倷倸倹倻倽倿偀偁偂偄偅偆偉偊偋偍偐偑偒偓偔偖偗偘偙偛偝偞偟偠偡偢偣偤偦偧偨偩偪偫偭偮偯偰偱偲偳側偵偸偹偺偼偽傁傂傃傄傆傇傉傊傋傌傎傏傐傑傒傓傔傕傖傗傘備傚傛傜傝傞傟傠傡傢傤傦傪傫傭傮傯傰傱傳傴債傶傷傸傹傼�".split("");for(a=0;a!=t[130].length;++a)if(t[130][a].charCodeAt(0)!==65533){r[t[130][a]]=33280+a;e[33280+a]=t[130][a]}t[131]="����������������������������������������������������������������傽傾傿僀僁僂僃僄僅僆僇僈僉僊僋僌働僎僐僑僒僓僔僕僗僘僙僛僜僝僞僟僠僡僢僣僤僥僨僩僪僫僯僰僱僲僴僶僷僸價僺僼僽僾僿儀儁儂儃億儅儈�儉儊儌儍儎儏儐儑儓儔儕儖儗儘儙儚儛儜儝儞償儠儢儣儤儥儦儧儨儩優儫儬儭儮儯儰儱儲儳儴儵儶儷儸儹儺儻儼儽儾兂兇兊兌兎兏児兒兓兗兘兙兛兝兞兟兠兡兣兤兦內兩兪兯兲兺兾兿冃冄円冇冊冋冎冏冐冑冓冔冘冚冝冞冟冡冣冦冧冨冩冪冭冮冴冸冹冺冾冿凁凂凃凅凈凊凍凎凐凒凓凔凕凖凗�".split("");for(a=0;a!=t[131].length;++a)if(t[131][a].charCodeAt(0)!==65533){r[t[131][a]]=33536+a;e[33536+a]=t[131][a]}t[132]="����������������������������������������������������������������凘凙凚凜凞凟凢凣凥処凧凨凩凪凬凮凱凲凴凷凾刄刅刉刋刌刏刐刓刔刕刜刞刟刡刢刣別刦刧刪刬刯刱刲刴刵刼刾剄剅剆則剈剉剋剎剏剒剓剕剗剘�剙剚剛剝剟剠剢剣剤剦剨剫剬剭剮剰剱剳剴創剶剷剸剹剺剻剼剾劀劃劄劅劆劇劉劊劋劌劍劎劏劑劒劔劕劖劗劘劙劚劜劤劥劦劧劮劯劰労劵劶劷劸効劺劻劼劽勀勁勂勄勅勆勈勊勌勍勎勏勑勓勔動勗務勚勛勜勝勞勠勡勢勣勥勦勧勨勩勪勫勬勭勮勯勱勲勳勴勵勶勷勸勻勼勽匁匂匃匄匇匉匊匋匌匎�".split("");for(a=0;a!=t[132].length;++a)if(t[132][a].charCodeAt(0)!==65533){r[t[132][a]]=33792+a;e[33792+a]=t[132][a]}t[133]="����������������������������������������������������������������匑匒匓匔匘匛匜匞匟匢匤匥匧匨匩匫匬匭匯匰匱匲匳匴匵匶匷匸匼匽區卂卄卆卋卌卍卐協単卙卛卝卥卨卪卬卭卲卶卹卻卼卽卾厀厁厃厇厈厊厎厏�厐厑厒厓厔厖厗厙厛厜厞厠厡厤厧厪厫厬厭厯厰厱厲厳厴厵厷厸厹厺厼厽厾叀參叄叅叆叇収叏叐叒叓叕叚叜叝叞叡叢叧叴叺叾叿吀吂吅吇吋吔吘吙吚吜吢吤吥吪吰吳吶吷吺吽吿呁呂呄呅呇呉呌呍呎呏呑呚呝呞呟呠呡呣呥呧呩呪呫呬呭呮呯呰呴呹呺呾呿咁咃咅咇咈咉咊咍咑咓咗咘咜咞咟咠咡�".split("");for(a=0;a!=t[133].length;++a)if(t[133][a].charCodeAt(0)!==65533){r[t[133][a]]=34048+a;e[34048+a]=t[133][a]}t[134]="����������������������������������������������������������������咢咥咮咰咲咵咶咷咹咺咼咾哃哅哊哋哖哘哛哠員哢哣哤哫哬哯哰哱哴哵哶哷哸哹哻哾唀唂唃唄唅唈唊唋唌唍唎唒唓唕唖唗唘唙唚唜唝唞唟唡唥唦�唨唩唫唭唲唴唵唶唸唹唺唻唽啀啂啅啇啈啋啌啍啎問啑啒啓啔啗啘啙啚啛啝啞啟啠啢啣啨啩啫啯啰啱啲啳啴啹啺啽啿喅喆喌喍喎喐喒喓喕喖喗喚喛喞喠喡喢喣喤喥喦喨喩喪喫喬喭單喯喰喲喴営喸喺喼喿嗀嗁嗂嗃嗆嗇嗈嗊嗋嗎嗏嗐嗕嗗嗘嗙嗚嗛嗞嗠嗢嗧嗩嗭嗮嗰嗱嗴嗶嗸嗹嗺嗻嗼嗿嘂嘃嘄嘅�".split("");for(a=0;a!=t[134].length;++a)if(t[134][a].charCodeAt(0)!==65533){r[t[134][a]]=34304+a;e[34304+a]=t[134][a]}t[135]="����������������������������������������������������������������嘆嘇嘊嘋嘍嘐嘑嘒嘓嘔嘕嘖嘗嘙嘚嘜嘝嘠嘡嘢嘥嘦嘨嘩嘪嘫嘮嘯嘰嘳嘵嘷嘸嘺嘼嘽嘾噀噁噂噃噄噅噆噇噈噉噊噋噏噐噑噒噓噕噖噚噛噝噞噟噠噡�噣噥噦噧噭噮噯噰噲噳噴噵噷噸噹噺噽噾噿嚀嚁嚂嚃嚄嚇嚈嚉嚊嚋嚌嚍嚐嚑嚒嚔嚕嚖嚗嚘嚙嚚嚛嚜嚝嚞嚟嚠嚡嚢嚤嚥嚦嚧嚨嚩嚪嚫嚬嚭嚮嚰嚱嚲嚳嚴嚵嚶嚸嚹嚺嚻嚽嚾嚿囀囁囂囃囄囅囆囇囈囉囋囌囍囎囏囐囑囒囓囕囖囘囙囜団囥囦囧囨囩囪囬囮囯囲図囶囷囸囻囼圀圁圂圅圇國圌圍圎圏圐圑�".split("");for(a=0;a!=t[135].length;++a)if(t[135][a].charCodeAt(0)!==65533){r[t[135][a]]=34560+a;e[34560+a]=t[135][a]}t[136]="����������������������������������������������������������������園圓圔圕圖圗團圙圚圛圝圞圠圡圢圤圥圦圧圫圱圲圴圵圶圷圸圼圽圿坁坃坄坅坆坈坉坋坒坓坔坕坖坘坙坢坣坥坧坬坮坰坱坲坴坵坸坹坺坽坾坿垀�垁垇垈垉垊垍垎垏垐垑垔垕垖垗垘垙垚垜垝垞垟垥垨垪垬垯垰垱垳垵垶垷垹垺垻垼垽垾垿埀埁埄埅埆埇埈埉埊埌埍埐埑埓埖埗埛埜埞埡埢埣埥埦埧埨埩埪埫埬埮埰埱埲埳埵埶執埻埼埾埿堁堃堄堅堈堉堊堌堎堏堐堒堓堔堖堗堘堚堛堜堝堟堢堣堥堦堧堨堩堫堬堭堮堯報堲堳場堶堷堸堹堺堻堼堽�".split("");for(a=0;a!=t[136].length;++a)if(t[136][a].charCodeAt(0)!==65533){r[t[136][a]]=34816+a;e[34816+a]=t[136][a]}t[137]="����������������������������������������������������������������堾堿塀塁塂塃塅塆塇塈塉塊塋塎塏塐塒塓塕塖塗塙塚塛塜塝塟塠塡塢塣塤塦塧塨塩塪塭塮塯塰塱塲塳塴塵塶塷塸塹塺塻塼塽塿墂墄墆墇墈墊墋墌�墍墎墏墐墑墔墕墖増墘墛墜墝墠墡墢墣墤墥墦墧墪墫墬墭墮墯墰墱墲墳墴墵墶墷墸墹墺墻墽墾墿壀壂壃壄壆壇壈壉壊壋壌壍壎壏壐壒壓壔壖壗壘壙壚壛壜壝壞壟壠壡壢壣壥壦壧壨壩壪壭壯壱売壴壵壷壸壺壻壼壽壾壿夀夁夃夅夆夈変夊夋夌夎夐夑夒夓夗夘夛夝夞夠夡夢夣夦夨夬夰夲夳夵夶夻�".split("");for(a=0;a!=t[137].length;++a)if(t[137][a].charCodeAt(0)!==65533){r[t[137][a]]=35072+a;e[35072+a]=t[137][a]}t[138]="����������������������������������������������������������������夽夾夿奀奃奅奆奊奌奍奐奒奓奙奛奜奝奞奟奡奣奤奦奧奨奩奪奫奬奭奮奯奰奱奲奵奷奺奻奼奾奿妀妅妉妋妌妎妏妐妑妔妕妘妚妛妜妝妟妠妡妢妦�妧妬妭妰妱妳妴妵妶妷妸妺妼妽妿姀姁姂姃姄姅姇姈姉姌姍姎姏姕姖姙姛姞姟姠姡姢姤姦姧姩姪姫姭姮姯姰姱姲姳姴姵姶姷姸姺姼姽姾娀娂娊娋娍娎娏娐娒娔娕娖娗娙娚娛娝娞娡娢娤娦娧娨娪娫娬娭娮娯娰娳娵娷娸娹娺娻娽娾娿婁婂婃婄婅婇婈婋婌婍婎婏婐婑婒婓婔婖婗婘婙婛婜婝婞婟婠�".split("");for(a=0;a!=t[138].length;++a)if(t[138][a].charCodeAt(0)!==65533){r[t[138][a]]=35328+a;e[35328+a]=t[138][a]}t[139]="����������������������������������������������������������������婡婣婤婥婦婨婩婫婬婭婮婯婰婱婲婳婸婹婻婼婽婾媀媁媂媃媄媅媆媇媈媉媊媋媌媍媎媏媐媑媓媔媕媖媗媘媙媜媝媞媟媠媡媢媣媤媥媦媧媨媩媫媬�媭媮媯媰媱媴媶媷媹媺媻媼媽媿嫀嫃嫄嫅嫆嫇嫈嫊嫋嫍嫎嫏嫐嫑嫓嫕嫗嫙嫚嫛嫝嫞嫟嫢嫤嫥嫧嫨嫪嫬嫭嫮嫯嫰嫲嫳嫴嫵嫶嫷嫸嫹嫺嫻嫼嫽嫾嫿嬀嬁嬂嬃嬄嬅嬆嬇嬈嬊嬋嬌嬍嬎嬏嬐嬑嬒嬓嬔嬕嬘嬙嬚嬛嬜嬝嬞嬟嬠嬡嬢嬣嬤嬥嬦嬧嬨嬩嬪嬫嬬嬭嬮嬯嬰嬱嬳嬵嬶嬸嬹嬺嬻嬼嬽嬾嬿孁孂孃孄孅孆孇�".split("");for(a=0;a!=t[139].length;++a)if(t[139][a].charCodeAt(0)!==65533){r[t[139][a]]=35584+a;e[35584+a]=t[139][a]}t[140]="����������������������������������������������������������������孈孉孊孋孌孍孎孏孒孖孞孠孡孧孨孫孭孮孯孲孴孶孷學孹孻孼孾孿宂宆宊宍宎宐宑宒宔宖実宧宨宩宬宭宮宯宱宲宷宺宻宼寀寁寃寈寉寊寋寍寎寏�寑寔寕寖寗寘寙寚寛寜寠寢寣實寧審寪寫寬寭寯寱寲寳寴寵寶寷寽対尀専尃尅將專尋尌對導尐尒尓尗尙尛尞尟尠尡尣尦尨尩尪尫尭尮尯尰尲尳尵尶尷屃屄屆屇屌屍屒屓屔屖屗屘屚屛屜屝屟屢層屧屨屩屪屫屬屭屰屲屳屴屵屶屷屸屻屼屽屾岀岃岄岅岆岇岉岊岋岎岏岒岓岕岝岞岟岠岡岤岥岦岧岨�".split("");for(a=0;a!=t[140].length;++a)if(t[140][a].charCodeAt(0)!==65533){r[t[140][a]]=35840+a;e[35840+a]=t[140][a]}t[141]="����������������������������������������������������������������岪岮岯岰岲岴岶岹岺岻岼岾峀峂峃峅峆峇峈峉峊峌峍峎峏峐峑峓峔峕峖峗峘峚峛峜峝峞峟峠峢峣峧峩峫峬峮峯峱峲峳峴峵島峷峸峹峺峼峽峾峿崀�崁崄崅崈崉崊崋崌崍崏崐崑崒崓崕崗崘崙崚崜崝崟崠崡崢崣崥崨崪崫崬崯崰崱崲崳崵崶崷崸崹崺崻崼崿嵀嵁嵂嵃嵄嵅嵆嵈嵉嵍嵎嵏嵐嵑嵒嵓嵔嵕嵖嵗嵙嵚嵜嵞嵟嵠嵡嵢嵣嵤嵥嵦嵧嵨嵪嵭嵮嵰嵱嵲嵳嵵嵶嵷嵸嵹嵺嵻嵼嵽嵾嵿嶀嶁嶃嶄嶅嶆嶇嶈嶉嶊嶋嶌嶍嶎嶏嶐嶑嶒嶓嶔嶕嶖嶗嶘嶚嶛嶜嶞嶟嶠�".split("");for(a=0;a!=t[141].length;++a)if(t[141][a].charCodeAt(0)!==65533){r[t[141][a]]=36096+a;e[36096+a]=t[141][a]}t[142]="����������������������������������������������������������������嶡嶢嶣嶤嶥嶦嶧嶨嶩嶪嶫嶬嶭嶮嶯嶰嶱嶲嶳嶴嶵嶶嶸嶹嶺嶻嶼嶽嶾嶿巀巁巂巃巄巆巇巈巉巊巋巌巎巏巐巑巒巓巔巕巖巗巘巙巚巜巟巠巣巤巪巬巭�巰巵巶巸巹巺巻巼巿帀帄帇帉帊帋帍帎帒帓帗帞帟帠帡帢帣帤帥帨帩帪師帬帯帰帲帳帴帵帶帹帺帾帿幀幁幃幆幇幈幉幊幋幍幎幏幐幑幒幓幖幗幘幙幚幜幝幟幠幣幤幥幦幧幨幩幪幫幬幭幮幯幰幱幵幷幹幾庁庂広庅庈庉庌庍庎庒庘庛庝庡庢庣庤庨庩庪庫庬庮庯庰庱庲庴庺庻庼庽庿廀廁廂廃廄廅�".split("");for(a=0;a!=t[142].length;++a)if(t[142][a].charCodeAt(0)!==65533){r[t[142][a]]=36352+a;e[36352+a]=t[142][a]}t[143]="����������������������������������������������������������������廆廇廈廋廌廍廎廏廐廔廕廗廘廙廚廜廝廞廟廠廡廢廣廤廥廦廧廩廫廬廭廮廯廰廱廲廳廵廸廹廻廼廽弅弆弇弉弌弍弎弐弒弔弖弙弚弜弝弞弡弢弣弤�弨弫弬弮弰弲弳弴張弶強弸弻弽弾弿彁彂彃彄彅彆彇彈彉彊彋彌彍彎彏彑彔彙彚彛彜彞彟彠彣彥彧彨彫彮彯彲彴彵彶彸彺彽彾彿徃徆徍徎徏徑従徔徖徚徛徝從徟徠徢徣徤徥徦徧復徫徬徯徰徱徲徳徴徶徸徹徺徻徾徿忀忁忂忇忈忊忋忎忓忔忕忚忛応忞忟忢忣忥忦忨忩忬忯忰忲忳忴忶忷忹忺忼怇�".split("");for(a=0;a!=t[143].length;++a)if(t[143][a].charCodeAt(0)!==65533){r[t[143][a]]=36608+a;e[36608+a]=t[143][a]}t[144]="����������������������������������������������������������������怈怉怋怌怐怑怓怗怘怚怞怟怢怣怤怬怭怮怰怱怲怳怴怶怷怸怹怺怽怾恀恄恅恆恇恈恉恊恌恎恏恑恓恔恖恗恘恛恜恞恟恠恡恥恦恮恱恲恴恵恷恾悀�悁悂悅悆悇悈悊悋悎悏悐悑悓悕悗悘悙悜悞悡悢悤悥悧悩悪悮悰悳悵悶悷悹悺悽悾悿惀惁惂惃惄惇惈惉惌惍惎惏惐惒惓惔惖惗惙惛惞惡惢惣惤惥惪惱惲惵惷惸惻惼惽惾惿愂愃愄愅愇愊愋愌愐愑愒愓愔愖愗愘愙愛愜愝愞愡愢愥愨愩愪愬愭愮愯愰愱愲愳愴愵愶愷愸愹愺愻愼愽愾慀慁慂慃慄慅慆�".split("");for(a=0;a!=t[144].length;++a)if(t[144][a].charCodeAt(0)!==65533){r[t[144][a]]=36864+a;e[36864+a]=t[144][a]}t[145]="����������������������������������������������������������������慇慉態慍慏慐慒慓慔慖慗慘慙慚慛慜慞慟慠慡慣慤慥慦慩慪慫慬慭慮慯慱慲慳慴慶慸慹慺慻慼慽慾慿憀憁憂憃憄憅憆憇憈憉憊憌憍憏憐憑憒憓憕�憖憗憘憙憚憛憜憞憟憠憡憢憣憤憥憦憪憫憭憮憯憰憱憲憳憴憵憶憸憹憺憻憼憽憿懀懁懃懄懅懆懇應懌懍懎懏懐懓懕懖懗懘懙懚懛懜懝懞懟懠懡懢懣懤懥懧懨懩懪懫懬懭懮懯懰懱懲懳懴懶懷懸懹懺懻懼懽懾戀戁戂戃戄戅戇戉戓戔戙戜戝戞戠戣戦戧戨戩戫戭戯戰戱戲戵戶戸戹戺戻戼扂扄扅扆扊�".split("");for(a=0;a!=t[145].length;++a)if(t[145][a].charCodeAt(0)!==65533){r[t[145][a]]=37120+a;e[37120+a]=t[145][a]}t[146]="����������������������������������������������������������������扏扐払扖扗扙扚扜扝扞扟扠扡扢扤扥扨扱扲扴扵扷扸扺扻扽抁抂抃抅抆抇抈抋抌抍抎抏抐抔抙抜抝択抣抦抧抩抪抭抮抯抰抲抳抴抶抷抸抺抾拀拁�拃拋拏拑拕拝拞拠拡拤拪拫拰拲拵拸拹拺拻挀挃挄挅挆挊挋挌挍挏挐挒挓挔挕挗挘挙挜挦挧挩挬挭挮挰挱挳挴挵挶挷挸挻挼挾挿捀捁捄捇捈捊捑捒捓捔捖捗捘捙捚捛捜捝捠捤捥捦捨捪捫捬捯捰捲捳捴捵捸捹捼捽捾捿掁掃掄掅掆掋掍掑掓掔掕掗掙掚掛掜掝掞掟採掤掦掫掯掱掲掵掶掹掻掽掿揀�".split("");for(a=0;a!=t[146].length;++a)if(t[146][a].charCodeAt(0)!==65533){r[t[146][a]]=37376+a;e[37376+a]=t[146][a]}t[147]="����������������������������������������������������������������揁揂揃揅揇揈揊揋揌揑揓揔揕揗揘揙揚換揜揝揟揢揤揥揦揧揨揫揬揮揯揰揱揳揵揷揹揺揻揼揾搃搄搆搇搈搉搊損搎搑搒搕搖搗搘搙搚搝搟搢搣搤�搥搧搨搩搫搮搯搰搱搲搳搵搶搷搸搹搻搼搾摀摂摃摉摋摌摍摎摏摐摑摓摕摖摗摙摚摛摜摝摟摠摡摢摣摤摥摦摨摪摫摬摮摯摰摱摲摳摴摵摶摷摻摼摽摾摿撀撁撃撆撈撉撊撋撌撍撎撏撐撓撔撗撘撚撛撜撝撟撠撡撢撣撥撦撧撨撪撫撯撱撲撳撴撶撹撻撽撾撿擁擃擄擆擇擈擉擊擋擌擏擑擓擔擕擖擙據�".split("");for(a=0;a!=t[147].length;++a)if(t[147][a].charCodeAt(0)!==65533){r[t[147][a]]=37632+a;e[37632+a]=t[147][a]}t[148]="����������������������������������������������������������������擛擜擝擟擠擡擣擥擧擨擩擪擫擬擭擮擯擰擱擲擳擴擵擶擷擸擹擺擻擼擽擾擿攁攂攃攄攅攆攇攈攊攋攌攍攎攏攐攑攓攔攕攖攗攙攚攛攜攝攞攟攠攡�攢攣攤攦攧攨攩攪攬攭攰攱攲攳攷攺攼攽敀敁敂敃敄敆敇敊敋敍敎敐敒敓敔敗敘敚敜敟敠敡敤敥敧敨敩敪敭敮敯敱敳敵敶數敹敺敻敼敽敾敿斀斁斂斃斄斅斆斈斉斊斍斎斏斒斔斕斖斘斚斝斞斠斢斣斦斨斪斬斮斱斲斳斴斵斶斷斸斺斻斾斿旀旂旇旈旉旊旍旐旑旓旔旕旘旙旚旛旜旝旞旟旡旣旤旪旫�".split("");for(a=0;a!=t[148].length;++a)if(t[148][a].charCodeAt(0)!==65533){r[t[148][a]]=37888+a;e[37888+a]=t[148][a]}t[149]="����������������������������������������������������������������旲旳旴旵旸旹旻旼旽旾旿昁昄昅昇昈昉昋昍昐昑昒昖昗昘昚昛昜昞昡昢昣昤昦昩昪昫昬昮昰昲昳昷昸昹昺昻昽昿晀時晄晅晆晇晈晉晊晍晎晐晑晘�晙晛晜晝晞晠晢晣晥晧晩晪晫晬晭晱晲晳晵晸晹晻晼晽晿暀暁暃暅暆暈暉暊暋暍暎暏暐暒暓暔暕暘暙暚暛暜暞暟暠暡暢暣暤暥暦暩暪暫暬暭暯暰暱暲暳暵暶暷暸暺暻暼暽暿曀曁曂曃曄曅曆曇曈曉曊曋曌曍曎曏曐曑曒曓曔曕曖曗曘曚曞曟曠曡曢曣曤曥曧曨曪曫曬曭曮曯曱曵曶書曺曻曽朁朂會�".split("");for(a=0;a!=t[149].length;++a)if(t[149][a].charCodeAt(0)!==65533){r[t[149][a]]=38144+a;e[38144+a]=t[149][a]}t[150]="����������������������������������������������������������������朄朅朆朇朌朎朏朑朒朓朖朘朙朚朜朞朠朡朢朣朤朥朧朩朮朰朲朳朶朷朸朹朻朼朾朿杁杄杅杇杊杋杍杒杔杕杗杘杙杚杛杝杢杣杤杦杧杫杬杮東杴杶�杸杹杺杻杽枀枂枃枅枆枈枊枌枍枎枏枑枒枓枔枖枙枛枟枠枡枤枦枩枬枮枱枲枴枹枺枻枼枽枾枿柀柂柅柆柇柈柉柊柋柌柍柎柕柖柗柛柟柡柣柤柦柧柨柪柫柭柮柲柵柶柷柸柹柺査柼柾栁栂栃栄栆栍栐栒栔栕栘栙栚栛栜栞栟栠栢栣栤栥栦栧栨栫栬栭栮栯栰栱栴栵栶栺栻栿桇桋桍桏桒桖桗桘桙桚桛�".split("");for(a=0;a!=t[150].length;++a)if(t[150][a].charCodeAt(0)!==65533){r[t[150][a]]=38400+a;e[38400+a]=t[150][a]}t[151]="����������������������������������������������������������������桜桝桞桟桪桬桭桮桯桰桱桲桳桵桸桹桺桻桼桽桾桿梀梂梄梇梈梉梊梋梌梍梎梐梑梒梔梕梖梘梙梚梛梜條梞梟梠梡梣梤梥梩梪梫梬梮梱梲梴梶梷梸�梹梺梻梼梽梾梿棁棃棄棅棆棇棈棊棌棎棏棐棑棓棔棖棗棙棛棜棝棞棟棡棢棤棥棦棧棨棩棪棫棬棭棯棲棳棴棶棷棸棻棽棾棿椀椂椃椄椆椇椈椉椊椌椏椑椓椔椕椖椗椘椙椚椛検椝椞椡椢椣椥椦椧椨椩椪椫椬椮椯椱椲椳椵椶椷椸椺椻椼椾楀楁楃楄楅楆楇楈楉楊楋楌楍楎楏楐楑楒楓楕楖楘楙楛楜楟�".split("");for(a=0;a!=t[151].length;++a)if(t[151][a].charCodeAt(0)!==65533){r[t[151][a]]=38656+a;e[38656+a]=t[151][a]}t[152]="����������������������������������������������������������������楡楢楤楥楧楨楩楪楬業楯楰楲楳楴極楶楺楻楽楾楿榁榃榅榊榋榌榎榏榐榑榒榓榖榗榙榚榝榞榟榠榡榢榣榤榥榦榩榪榬榮榯榰榲榳榵榶榸榹榺榼榽�榾榿槀槂槃槄槅槆槇槈槉構槍槏槑槒槓槕槖槗様槙槚槜槝槞槡槢槣槤槥槦槧槨槩槪槫槬槮槯槰槱槳槴槵槶槷槸槹槺槻槼槾樀樁樂樃樄樅樆樇樈樉樋樌樍樎樏樐樑樒樓樔樕樖標樚樛樜樝樞樠樢樣樤樥樦樧権樫樬樭樮樰樲樳樴樶樷樸樹樺樻樼樿橀橁橂橃橅橆橈橉橊橋橌橍橎橏橑橒橓橔橕橖橗橚�".split("");for(a=0;a!=t[152].length;++a)if(t[152][a].charCodeAt(0)!==65533){r[t[152][a]]=38912+a;e[38912+a]=t[152][a];
@@ -1149,7 +1246,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
   var IDX = PREFIX + 'index';
   /* 데이터 세대 값 — 올리면 예전 시드 데이터에서 남은 저장분만 지우고
      사용자가 새로 등록한 공사·일보는 그대로 둔다. */
-  var INIT_VER = '2026-12-13-empty.1';
+  var INIT_VER = '2026-12-13-menu13.1';
   /* 회사구분 = 계약서의 계약상대자(수급인·시공사) 회사명. 예전 저장값은 아래 표로 옮겨 읽는다. */
   var GROUPS = ['도방건설', '청솔토건', '한빛포장', '대성개발'];
   var GL = { '도방건설': '도방', '청솔토건': '청솔', '한빛포장': '한빛', '대성개발': '대성' };
@@ -1189,8 +1286,22 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     P.list.forEach(function (p) { if (p.group && out.indexOf(p.group) < 0) out.push(p.group); });
     return out;
   }
-  var STATUSES = ['진행중', '대금청구예정', '청구완료', '준공완료', '중지'];
-  var SC = { '진행중': 'live', '대금청구예정': 'bill', '청구완료': 'collect', '준공완료': 'done', '중지': 'stop' };
+  /* 공사 상태 8종 — 실제 업무 순서(준비 → 착공 → 과업 → 준공 → 청구 → 종료) */
+  var STATUSES = ['준비', '착공제출', '과업진행', '실정보고', '설계변경', '준공제출', '대금청구', '종료'];
+  var SC = {
+    '준비': 'ready', '착공제출': 'live', '과업진행': 'live', '실정보고': 'bill',
+    '설계변경': 'bill', '준공제출': 'bill', '대금청구': 'collect', '종료': 'done',
+    '중지': 'stop'
+  };
+  /* 상태 → 화면 표기 */
+  var STATUS_LABEL = {
+    '준비': '준비', '착공제출': '착공제출', '과업진행': '과업진행', '실정보고': '실정보고',
+    '설계변경': '설계변경', '준공제출': '준공제출', '대금청구': '대금청구', '종료': '종료', '중지': '중지'
+  };
+  /* 예전 저장분(5종 상태)을 8종으로 옮겨 읽는다 */
+  var STATUS_OLD = { '진행중': '과업진행', '대금청구예정': '준공제출', '청구완료': '대금청구', '준공완료': '종료', '중지': '준비' };
+  function statusOf(s) { return SC[s] ? s : (STATUS_OLD[s] || '준비'); }
+  function isEnded(p) { return p.status === '종료'; }
   var KINDS = ['자재', '폐기물', '장비', '직영 인력', '외주 인력', '외주업체', '경비'];
   var KC = { '자재': 'k-mat', '폐기물': 'k-waste', '장비': 'k-equip', '직영 인력': 'k-dir', '외주 인력': 'k-sub', '외주업체': 'k-out', '경비': 'k-exp' };
   var KIND_OLD = { '인건비': '직영 인력', '장비비': '장비', '자재비': '자재', '외주비': '외주업체', '경비': '경비' };
@@ -1216,8 +1327,19 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
   var FEE_ITEMS = [['safety', '산업안전보건관리비'], ['env', '환경보전비'], ['safe', '안전관리비'], ['quality', '품질관리비']];
   /* ② 항목별 세부 품목 칩 — 단가표에 없는 항목은 기본 단가(고쳐 쓸 수 있음) */
 
-  var HQ_CATS = ['임대료', '차량', '식대', '기타'];
-  var PH_TAGS = ['착공전', '시공중', '준공', '안전', '기타'];
+  /* 본사관리지출 — 보험료 · 본사경비 · 급여관리 3개 하위 탭 */
+  var HQ_GROUPS = ['보험료', '본사경비', '급여관리'];
+  var HQ_CATS_BY = {
+    '보험료': ['산재보험', '고용보험', '건강보험', '국민연금', '퇴직공제', '기타보험'],
+    '본사경비': ['임대료', '차량', '식대', '통신', '소모품', '기타'],
+    '급여관리': ['급여', '상여', '퇴직급여', '일용급여']
+  };
+  var HQ_CATS = HQ_CATS_BY['본사경비'];
+  /* 공정사진 14종 공정 분류 */
+  var PH_TAGS = ['착공 전', '안전시설 설치', '절삭', '철거', '굴착', '관로',
+    '시설 설치', '되메우기', '다짐', '기층 포설', '표층 포설', '경계석·측구', '준공', '기타'];
+  var PH_TAG_OLD = { '착공전': '착공 전', '시공중': '기타', '안전': '안전시설 설치', '준공': '준공', '기타': '기타' };
+  function phTagOf(t) { return PH_TAGS.indexOf(t) >= 0 ? t : (PH_TAG_OLD[t] || '기타'); }
   var TODAY = new Date();
   TODAY.setHours(0, 0, 0, 0);
 
@@ -1231,20 +1353,56 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     cam: '<path d="M4 8h3l1.5-2h7L17 8h3a1.5 1.5 0 0 1 1.5 1.5V18a1.5 1.5 0 0 1-1.5 1.5H4A1.5 1.5 0 0 1 2.5 18V9.5A1.5 1.5 0 0 1 4 8z"/><circle cx="12" cy="13" r="3.4"/>',
     plus: '<path d="M12 5v14M5 12h14"/>',
     search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/>',
-    trash: '<path d="M4 7h16M9 7V5h6v2M6 7l1 13h10l1-13"/>'
+    trash: '<path d="M4 7h16M9 7V5h6v2M6 7l1 13h10l1-13"/>',
+    gauge: '<path d="M4 18a8 8 0 1 1 16 0"/><path d="M12 14l4-4"/><circle cx="12" cy="18" r="1.4"/>',
+    check: '<circle cx="12" cy="12" r="8.5"/><path d="M8 12.5l2.6 2.6L16 9.6"/>',
+    receipt: '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/>',
+    folder: '<path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h5l2 2.4h8A1.5 1.5 0 0 1 21 10v8.5A1.5 1.5 0 0 1 19.5 20h-15A1.5 1.5 0 0 1 3 18.5z"/>',
+    doc: '<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4.5h4"/><path d="M9 12h7M9 16h7"/>',
+    wallet: '<rect x="3" y="6.5" width="18" height="12.5" rx="2"/><path d="M3 10h18"/><circle cx="17" cy="14.5" r="1.2"/>',
+    tag: '<path d="M4 4h8l8 8-8 8-8-8z"/><circle cx="8.5" cy="8.5" r="1.3"/>',
+    menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
+    flow: '<path d="M4 7h6l3 5h7"/><path d="M17 9l3 3-3 3"/><circle cx="4" cy="7" r="1.4"/>',
+    print: '<path d="M7 8V4h10v4"/><rect x="4" y="8" width="16" height="8" rx="1.6"/><path d="M7 16h10v4H7z"/>'
   };
   function ico(n) {
     return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICONS[n] + '</svg>';
   }
-  var NAV = [
-    { v: 'dash', label: '총괄 현황', short: '총괄', icon: 'grid' },
-    { v: 'projects', label: '공사현황 및 상세', short: '공사', icon: 'list' },
-    { v: 'worklog', label: '현장 투입일보', short: '일보', icon: 'clip' },
-    { v: 'sites', label: '현장별 투입현황', short: '집계', icon: 'bars' },
-    { v: 'vendors', label: '거래처 지급·단가', short: '거래처', icon: 'coins' },
-    { v: 'hq', label: '본사 지출·리포트', short: '본사', icon: 'bank' },
-    { v: 'docs', label: '서류·공정사진', short: '서류', icon: 'cam' }
+  /* 좌측 사이드바(모바일은 아래 메뉴) — 실제 업무 흐름 순서로 묶은 4개 그룹 + 기준정보.
+     앞의 13개가 챗지피티 ERP 의 13개 메뉴이고, 총괄 현황·단가표 관리·기존 모아보기를 함께 둔다. */
+  var NAV_GROUPS = [
+    { t: '대시보드 · 현황', items: [
+      { v: 'dash', label: '총괄 현황', short: '총괄', icon: 'grid' },
+      { v: 'dash-progress', label: '진행 공사별 대시보드', short: '공사별', icon: 'gauge' },
+      { v: 'progress', label: '전체 업무 진행현황', short: '진행', icon: 'list' },
+      { v: 'dash-completed', label: '완료 공사별 대시보드', short: '완료', icon: 'check' },
+      { v: 'monthly-inputs', label: '월별 투입현황', short: '월투입', icon: 'bars' }
+    ] },
+    { t: '현장 입력', items: [
+      { v: 'worklog', label: '투입일보', short: '일보', icon: 'clip' },
+      { v: 'photos', label: '공정사진', short: '사진', icon: 'cam' },
+      { v: 'statements', label: '거래명세서', short: '명세서', icon: 'receipt' }
+    ] },
+    { t: '공사 · 서류 관리', items: [
+      { v: 'projects', label: '공사등록 및 현황', short: '공사', icon: 'folder' },
+      { v: 'project-documents', label: '공사 제출서류', short: '서류', icon: 'doc' }
+    ] },
+    { t: '정산 · 지급 · 본사', items: [
+      { v: 'settlement', label: '현장별 지급·노무액', short: '현장지급', icon: 'wallet' },
+      { v: 'monthly-settlement', label: '월별 지급·노무액', short: '월지급', icon: 'coins' },
+      { v: 'payables', label: '미지급현황', short: '미지급', icon: 'bank' },
+      { v: 'hq', label: '본사관리지출', short: '본사', icon: 'bank' }
+    ] },
+    { t: '기준 · 모아보기', items: [
+      { v: 'prices', label: '단가표 관리', short: '단가', icon: 'tag' },
+      { v: 'sites', label: '현장별 투입현황', short: '집계', icon: 'bars' },
+      { v: 'vendors', label: '거래처 지급·단가', short: '거래처', icon: 'coins' },
+      { v: 'docs', label: '서류·공정사진 통합', short: '통합', icon: 'cam' }
+    ] }
   ];
+  var NAV = [];
+  NAV_GROUPS.forEach(function (g) { g.items.forEach(function (n) { NAV.push(n); }); });
+  function navOf(v) { return NAV.filter(function (n) { return n.v === v; })[0] || null; }
 
   /* ================= utils ================= */
   function $(id) { return document.getElementById(id); }
@@ -1372,16 +1530,27 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
   /* ================= data ================= */
   var P = { list: [], byId: {} };
   var WL = { list: [], byPid: {}, byVendor: {} };
-  var PAY = [], HQ = [], PH = [], PRICE = [], DOC = {}, PRATE = {};
+  var PAY = [], HQ = [], PH = [], PRICE = [], DOC = {}, PRATE = {}, STMT = [], VEND = {};
   var state = {
     view: 'dash', group: '전체', status: '전체', q: '', sort: 'urgent', ddayAll: false,
+    /* 13개 메뉴가 함께 쓰는 「고른 공사」 — 한 화면에서 공사를 고르면 다른 화면도 같은 공사로 이어진다 */
+    pickPid: '', docPid2: '', phPid: '', stPid: '', setPid: '', stmtPid: '',
+    menuOpen: false, progOnly: false, progHideEnd: true, progQ: '',
+    minMonth: '', minQ: '', minGroup: '전체', minNeed: false, minHideEmpty: true,
+    setTab: '거래처', setPayAmt: '',
+    msMonth: '', msTab: '거래처',
+    payMode: '거래처',
+    hqTab: '본사경비', hqCat: '',
+    stmtForm: false, stmtMsg: '', vendorEdit: null, stmtFilter: '',
+    docStepOpen: {}, printMsg: '',
     wlPidF: '', wlMonth: '', wlKindF: '전체', wlUnconf: false, wlLimit: 60,
     wlKindForm: '자재', wlConf: '확정', wlPid: '', wlDate: '', wlItems: null, wlDraft: null, wlEdit: null,
     wlKind: null, wlView: 'order', crewGroup: null, wlPend: false, wlClosed: {},
     billForm: false, prEdit: null,
     siteMode: '전체', siteSort: 'rate',
+    dashSum: false,
     vendorFilter: '전체', showPrice: false,
-    docPid: '', phTag: '시공중',
+    docPid: '', phTag: '착공 전',
     costText: '', costMsg: '', costMsgKind: '', costAuto: false,
     settleText: '', settleMsg: '', settleMsgKind: '', settleAuto: false,
     chgFile: null, chgText: '', chgMsg: '', chgMsgKind: '', chgAuto: false,
@@ -1401,7 +1570,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     out.contract = Number(p.contract) || 0;
     out.base = Number(p.base) || 0;
     out.change = Number(p.change) || 0;
-    out.status = SC[p.status] ? p.status : '진행중';
+    out.status = statusOf(p.status);
     out.docs = typeof p.docs === 'string' ? p.docs : '';
     out.memo = toMemos(p.memo);
     out.bills = (p.bills || []).map(function (b) {
@@ -1460,7 +1629,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
       var patch = readJSON(PREFIX + 'p:' + p.id);
       if (!patch) return;
       if (typeof patch.contract === 'number') p.contract = patch.contract;
-      if (patch.status && SC[patch.status]) p.status = patch.status;
+      if (patch.status) p.status = statusOf(patch.status);
       if (Array.isArray(patch.bills)) p.bills = normalizeProject({ bills: patch.bills }).bills;
       if (patch.memo) p.memo = toMemos(patch.memo);
       if (typeof patch.docs === 'string') p.docs = patch.docs;
@@ -1550,10 +1719,32 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     WL.list = loadWorklogs();
     PAY = scan('pay:').filter(function (x) { return x && x.vendor; })
       .sort(function (a, b) { return a.date < b.date ? 1 : -1; });
-    HQ = scan('hq:').filter(function (x) { return x && x.id; })
+    /* 시드(빌드에 넣은 표본) + 이 기기에서 고친 저장분 — 삭제 표시된 것은 뺀다 */
+    var hqDel = {}, phDel = {}, stDel = {};
+    scan('hqd:').forEach(function (x) { if (x && x.id) hqDel[x.id] = 1; });
+    scan('phd:').forEach(function (x) { if (x && x.id) phDel[x.id] = 1; });
+    scan('stmtd:').forEach(function (x) { if (x && x.id) stDel[x.id] = 1; });
+    var hqAll = {};
+    (EXTRA.hq || []).forEach(function (x) { if (x && x.id) hqAll[x.id] = x; });
+    scan('hq:').forEach(function (x) { if (x && x.id) hqAll[x.id] = x; });
+    hqDel && Object.keys(hqDel).forEach(function (id) { delete hqAll[id]; });
+    HQ = Object.keys(hqAll).map(function (k) { return hqAll[k]; })
       .sort(function (a, b) { return a.date < b.date ? 1 : -1; });
-    PH = scan('ph:').filter(function (x) { return x && x.id; })
+    var phAll = {};
+    (EXTRA.photos || []).forEach(function (x) { if (x && x.id) phAll[x.id] = x; });
+    scan('ph:').forEach(function (x) { if (x && x.id) phAll[x.id] = x; });
+    Object.keys(phDel).forEach(function (id) { delete phAll[id]; });
+    PH = Object.keys(phAll).map(function (k) { return phAll[k]; })
       .sort(function (a, b) { return a.date < b.date ? 1 : -1; });
+    var stAll = {};
+    (EXTRA.statements || []).forEach(function (x) { if (x && x.id) stAll[x.id] = x; });
+    scan('stmt:').forEach(function (x) { if (x && x.id) stAll[x.id] = x; });
+    Object.keys(stDel).forEach(function (id) { delete stAll[id]; });
+    STMT = Object.keys(stAll).map(function (k) { return stAll[k]; })
+      .sort(function (a, b) { return String(a.date) < String(b.date) ? 1 : -1; });
+    VEND = {};
+    (EXTRA.vendors || []).forEach(function (x) { if (x && x.name) VEND[x.name] = x; });
+    scan('vendor:').forEach(function (x) { if (x && x.name) VEND[x.name] = x; });
     var priceOver = {}, priceDel = {};
     scan('prd:').forEach(function (x) { if (x && x.id) priceDel[x.id] = 1; });
     scan('pr:').forEach(function (x) { if (x && x.id) priceOver[x.id] = x; });
@@ -1566,6 +1757,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
       if (id.indexOf('PRU-') === 0) PRICE.push(normalizePrice(priceOver[id]));
     }
     DOC = {};
+    (EXTRA.docs || []).forEach(function (x) { if (x && x.pid) DOC[x.pid] = x.v || {}; });
     scan('doc:').forEach(function (x) { if (x && x.pid) DOC[x.pid] = x.v || {}; });
     rebuild();
   }
@@ -1692,8 +1884,8 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
       t.billed += b; t.paid += q; t.ar += (b - q);
       if (b > 0) t.billedN++;
       if (b - q > 0) t.arN++;
-      if (p.status === '진행중') t.live++;
-      if (p.status === '대금청구예정') { t.unbilledN++; t.unbilledAmt += Math.max(p.contract - q, 0); }
+      if (!isEnded(p)) t.live++;
+      if (p.status === '준공제출' || (p.status === '대금청구' && b === 0)) { t.unbilledN++; t.unbilledAmt += Math.max(p.contract - q, 0); }
       var c = confOf(p.id), u = unconfOf(p.id);
       t.conf += c; t.unconf += u;
       if (c > 0) {
@@ -1709,9 +1901,11 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     var out = [];
     P.list.forEach(function (p) {
       var d = daysLeft(p.end);
-      if (p.status === '대금청구예정') out.push({ p: p, kind: 'bill', d: d });
-      else if (p.status === '진행중') { if (d !== null && d <= 21) out.push({ p: p, kind: d < 0 ? 'over' : 'due', d: d }); }
-      else if (p.status === '청구완료' && ar(p) > 0) {
+      if (p.status === '준공제출') out.push({ p: p, kind: 'bill', d: d });
+      else if (p.status === '과업진행' || p.status === '착공제출' || p.status === '설계변경' || p.status === '실정보고') {
+        if (d !== null && d <= 21) out.push({ p: p, kind: d < 0 ? 'over' : 'due', d: d });
+      }
+      else if (p.status === '대금청구' && ar(p) > 0) {
         var bd = lastBillDate(p), bdays = bd ? daysLeft(bd) : null;
         if (bdays !== null && bdays < -29) out.push({ p: p, kind: 'collect', d: bdays, ar: ar(p) });
       }
@@ -1883,24 +2077,63 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
   }
 
   /* ================= shell ================= */
-  var VIEW_BACK = { dash: '총괄', projects: '공사 목록', worklog: '일보 목록', sites: '현장 집계', vendors: '거래처 목록', hq: '본사 지출', docs: '서류·사진' };
+  var VIEW_BACK = {
+    dash: '총괄', 'dash-progress': '공사별 대시보드', progress: '전체 진행현황', 'dash-completed': '완료 대시보드',
+    'monthly-inputs': '월별 투입현황', projects: '공사 목록', worklog: '일보 목록', photos: '공정사진',
+    statements: '거래명세서', 'project-documents': '제출서류', settlement: '현장별 지급',
+    'monthly-settlement': '월별 지급', payables: '미지급현황', prices: '단가표',
+    sites: '현장 집계', vendors: '거래처 목록', hq: '본사관리지출', docs: '서류·사진'
+  };
   var VIEW_META = {
     dash: ['총괄 현황', '계약 · 청구 · 수금 · 투입 · 차액'],
-    projects: ['공사현황 및 상세', '공사 검색 · 청구·수금 · 서류 · 일보'],
+    'dash-progress': ['진행 공사별 대시보드', '공사 1건 선택 · 투입률·공사차액·미수금·공기·일보'],
+    progress: ['전체 업무 진행현황', '전체/진행·준비 · 서류 5종 매트릭스 · 확인할 공사'],
+    'dash-completed': ['완료 공사별 대시보드', '종료 공사 · 당초→변경 · 투입률 · 수금·미수'],
+    'monthly-inputs': ['월별 투입현황', '월별·비목별·현장별 확정 투입 · 금액 확인 필요'],
+    projects: ['공사현황 및 상세', '공사 검색 · 청구·수금 · 서류 · 5단계'],
     worklog: ['현장 투입일보', '하루치 품목 여러 줄 · 오전 미확정 · 오후 확정'],
+    photos: ['공정사진', '14종 공정 분류 · 공사별 사진 등록·조회'],
+    statements: ['거래명세서', '공사·거래처별 명세서 접수·등록·조회'],
+    'project-documents': ['공사 제출서류', '7단계 서류 체크리스트 · 검수표 인쇄'],
+    settlement: ['현장별 지급·노무액', '거래처/노무 탭 · 미지급 후보와 기지급 대조 · 지급 확정'],
+    'monthly-settlement': ['월별 지급·노무액', '월별 일보 대조 후보 vs 지급 정리'],
+    payables: ['미지급현황', '지급 장부 연동 · 거래처별 미지급 합계와 내역'],
+    hq: ['본사관리지출', '보험료 · 본사경비 · 급여관리'],
+    prices: ['단가표 관리', '품명·규격·단가·일보 7개 항목'],
     sites: ['현장별 투입현황', '계약 · 적용액 · 투입 · 원가율 비교'],
     vendors: ['거래처 지급·미지급', '발생액 자동집계 · 원터치 지급 · 단가표'],
-    hq: ['본사 관리지출·월간 리포트', '임대료 · 차량 · 식대 · 월별 요약'],
     docs: ['서류·공정사진', '착공서류 · 준공서류 · 공정사진']
   };
+  /* 모바일 아래 메뉴에 늘 보이는 5개 — 나머지는 「전체」에서 그룹별로 */
+  var PRIMARY = ['dash', 'progress', 'worklog', 'projects', 'payables'];
+  function navBtn(n, cur, cls) {
+    return '<button class="' + cls + '" data-nav="' + n.v + '"' + cur + '>' + ico(n.icon) + '<span>' + esc(cls === 'tab' ? n.short : n.label) + '</span></button>';
+  }
   function renderNav() {
-    var sh = '', th = '';
-    NAV.forEach(function (n) {
-      var cur = state.view === n.v ? ' aria-current="page"' : '';
-      sh += '<button class="snav" data-nav="' + n.v + '"' + cur + '>' + ico(n.icon) + '<span>' + esc(n.label) + '</span></button>';
-      th += '<button class="tab" data-nav="' + n.v + '"' + cur + '>' + ico(n.icon) + '<span>' + esc(n.short) + '</span></button>';
+    var sh = '';
+    NAV_GROUPS.forEach(function (g) {
+      sh += '<div class="snav-grp">' + esc(g.t) + '</div>';
+      g.items.forEach(function (n) {
+        sh += navBtn(n, state.view === n.v ? ' aria-current="page"' : '', 'snav');
+      });
     });
     $('side-nav').innerHTML = sh;
+    var th = '';
+    PRIMARY.forEach(function (v) {
+      var n = navOf(v); if (n) th += navBtn(n, state.view === v ? ' aria-current="page"' : '', 'tab');
+    });
+    th += '<button class="tab tab-all" data-act="menu-open" aria-expanded="' + (state.menuOpen ? 'true' : 'false') + '">' + ico('menu') + '<span>전체</span></button>';
+    /* 전체 메뉴(모바일) — 탭바 안에 두어 어느 화면에서나 한 번에 이동 */
+    th += '<div class="menu-all' + (state.menuOpen ? ' open' : '') + '" id="menu-all" role="dialog" aria-label="전체 메뉴">' +
+      '<div class="menu-all-h"><b>전체 메뉴</b><button class="menu-x" data-act="menu-close" aria-label="메뉴 닫기">✕</button></div>';
+    NAV_GROUPS.forEach(function (g) {
+      th += '<div class="menu-grp"><span>' + esc(g.t) + '</span>';
+      g.items.forEach(function (n) {
+        th += '<button class="menu-item' + (state.view === n.v ? ' on' : '') + '" data-nav="' + n.v + '">' + ico(n.icon) + '<b>' + esc(n.label) + '</b></button>';
+      });
+      th += '</div>';
+    });
+    th += '<p class="menu-foot">입력한 내용은 이 기기에만 저장됩니다.</p></div>';
     $('tabbar').innerHTML = th;
   }
   function go(v) {
@@ -1913,8 +2146,19 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     $('page-sub').textContent = meta[1];
     renderNav();
     if (state.view === 'dash') viewDash();
+    else if (state.view === 'dash-progress') viewDashProgress();
+    else if (state.view === 'progress') viewProgress();
+    else if (state.view === 'dash-completed') viewDashCompleted();
+    else if (state.view === 'monthly-inputs') viewMonthlyInputs();
     else if (state.view === 'projects') viewProjects();
     else if (state.view === 'worklog') viewWorklog();
+    else if (state.view === 'photos') viewPhotos();
+    else if (state.view === 'statements') viewStatements();
+    else if (state.view === 'project-documents') viewProjectDocs();
+    else if (state.view === 'settlement') viewSettlement();
+    else if (state.view === 'monthly-settlement') viewMonthlySettlement();
+    else if (state.view === 'payables') viewPayables();
+    else if (state.view === 'prices') viewPrices();
     else if (state.view === 'sites') viewSites();
     else if (state.view === 'vendors') viewVendors();
     else if (state.view === 'hq') viewHq();
@@ -1963,7 +2207,10 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
       kpi('예상 공사차액', compact(t.diff), '투입 있는 ' + t.confSites + '현장 기준', false, t.diff < 0 ? 'red' : 'green') +
       '</section>';
     html += '<div class="quick"><button class="btn btn-amber" data-act="go-wl">+ 투입일보 입력</button>' +
-      '<button class="btn btn-line" data-act="new-project">+ 새 공사</button></div>';
+      '<button class="btn btn-line" data-act="new-project">+ 새 공사</button>' +
+      '<button class="btn btn-line" data-act="open-view" data-v="payables">미지급현황</button>' +
+      '<button class="btn btn-line" data-act="open-view" data-v="progress">전체 진행현황</button></div>';
+    html += flowStrip('dash');
 
     var items = closingItems();
     var shown = state.ddayAll ? items : items.slice(0, 6);
@@ -2035,16 +2282,17 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
   /* ================= projects ================= */
   function rowTag(p) {
     var cls = 't-' + SC[p.status];
-    if (p.status === '대금청구예정') return '<span class="row-tag ' + cls + '">미청구</span>';
-    if (p.status === '청구완료') { var a = ar(p); return '<span class="row-tag ' + cls + '">' + (a > 0 ? '미수 ' + compact(a) : '수금완료') + '</span>'; }
-    if (p.status === '진행중') {
+    if (p.status === '준공제출') return '<span class="row-tag ' + cls + '">미청구</span>';
+    if (p.status === '대금청구') { var a = ar(p); return '<span class="row-tag ' + cls + '">' + (a > 0 ? '미수 ' + compact(a) : '수금완료') + '</span>'; }
+    if (p.status === '과업진행' || p.status === '착공제출' || p.status === '설계변경' || p.status === '실정보고') {
       var d = daysLeft(p.end);
       return '<span class="row-tag ' + cls + '">' + (d === null ? '진행' : (d < 0 ? '지연 ' + (-d) + '일' : dLabel(d))) + '</span>';
     }
     if (p.status === '중지') return '<span class="row-tag ' + cls + '">중지</span>';
-    return '<span class="row-tag ' + cls + '">완료</span>';
+    if (p.status === '준비') return '<span class="row-tag ' + cls + '">준비</span>';
+    return '<span class="row-tag ' + cls + '">종료</span>';
   }
-  var RANK = { '대금청구예정': 0, '진행중': 1, '청구완료': 2, '중지': 3, '준공완료': 4 };
+  var RANK = { '준공제출': 0, '대금청구': 1, '과업진행': 2, '착공제출': 3, '설계변경': 4, '실정보고': 5, '준비': 6, '종료': 7, '중지': 8 };
   var GKEY = { '도방건설': 'navy', '청솔토건': 'teal', '한빛포장': 'violet', '대성개발': 'amber' };
   var GCOLORS = ['navy', 'teal', 'violet', 'amber'];
   /* 목록에 없는 회사도 이름으로 색을 정해 준다(같은 회사는 늘 같은 색) */
@@ -2166,7 +2414,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
   /* ================= worklog ================= */
   function projectOptions(sel) {
     var out = '<option value="">현장 선택…</option>';
-    var FRM = { '진행중': 0, '대금청구예정': 1, '청구완료': 2, '중지': 3, '준공완료': 4 };
+    var FRM = { '과업진행': 0, '착공제출': 1, '준공제출': 2, '대금청구': 3, '준비': 4, '설계변경': 5, '실정보고': 6, '종료': 7 };
     groupsAll().forEach(function (g) {
       var list = P.list.filter(function (p) { return p.group === g; })
         .sort(function (a, b) { return (FRM[a.status] + 9) - (FRM[b.status] + 9) || b.contract - a.contract; });
@@ -2182,7 +2430,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
   function liveSites() {
     var last = {};
     WL.list.forEach(function (w) { if (!last[w.pid] || w.date > last[w.pid]) last[w.pid] = w.date; });
-    return P.list.filter(function (p) { return p.status === '진행중'; })
+    return P.list.filter(function (p) { return !isEnded(p) && p.status !== '준비'; })
       .sort(function (a, b) { return String(last[b.id] || '').localeCompare(String(last[a.id] || '')) || b.contract - a.contract; })
       .slice(0, 8);
   }
@@ -2219,6 +2467,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
       out.push(byName[nm]);
     }
     CREW_BASE.forEach(function (c) { add(c, false); });
+    (EXTRA.crew || []).forEach(function (c) { add(c, false); });
     crewExtras().forEach(function (c) { add(c, true); });
     return out;
   }
@@ -2628,45 +2877,39 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
         '<p class="hint">투입일보는 공사에 붙습니다. 공사를 하나 등록하면 이 화면에서 바로 입력할 수 있어요.</p>' +
         '<button class="btn btn-amber" data-act="new-project">+ 새 공사 등록</button></div></section>';
     }
-    html += '<section class="card wl-card" style="margin-top:12px"><div class="card-h"><h2>투입내역 <em>하루치 품목</em></h2>' +
-      '<div class="wltoggle" id="wl-viewtoggle">' +
-      '<button data-act="wl-view" data-v="order" aria-pressed="' + (state.wlView !== 'kind') + '">입력 순서</button>' +
-      '<button data-act="wl-view" data-v="kind" aria-pressed="' + (state.wlView === 'kind') + '">항목별 보기</button>' +
-      '</div></div><div class="card-b">';
-
-    /* ① 현장 · 작업일자 */
-    html += '<div class="wl-sec" id="wl-sec1"><div class="wl-h"><span class="wno">1</span><b>현장 · 작업일자</b><em>현장부터 고르세요</em></div>' +
+    /* ① 현장 · 작업일자 — 흰 카드 하나 */
+    html += '<section class="card wl-card" style="margin-top:12px"><div class="card-h"><h2>현장 · 작업일자</h2><span class="r">현장부터 고르세요</span></div><div class="card-b">' +
       '<div class="wl-grid2">' +
       '<label class="f wl-cell"><span>현장</span><select id="w-pid">' + projectOptions(state.wlPid) + '</select></label>' +
       '<label class="f wl-cell"><span>작업일자</span><input type="date" id="w-date" value="' + esc(state.wlDate || todayISO()) + '"></label>' +
       '</div>' + siteChipsHtml() +
       '<label class="f wl-cell"><span>적용공사 태그</span><input id="w-tag" value="' + esc(state.wlTag || '') + '" placeholder="단가계약 차수·구간 (선택)"></label>' +
-      '<div class="preview" id="w-preview">현장을 고르면 이 공사의 확정 투입액과 잔액이 바로 나옵니다.</div></div>';
+      '<div class="preview" id="w-preview">현장을 고르면 이 공사의 확정 투입액과 잔액이 바로 나옵니다.</div></div></section>';
 
-    /* ② 투입내역 — 7개 항목 + 빠른 입력 */
-    html += '<div class="wl-sec" id="wl-sec2"><div class="wl-h"><span class="wno">2</span><b>항목 · 빠른 입력</b><em id="wl-edit-hint">항목을 골라 추가</em></div>' +
-      '<p class="wl-desc">항목을 골라 아래 목록에 차례로 추가하세요. 오전에는 초안(미확정)으로 저장하고, 오후에 확인해 확정하세요.</p>' +
+    /* ② 투입내역 — 입력 순서/항목별 보기 + 7개 항목 + 빠른 입력 */
+    html += '<section class="card wl-card"><div class="card-h"><h2>투입내역</h2>' +
+      '<div class="wltoggle" id="wl-viewtoggle">' +
+      '<button data-act="wl-view" data-v="order" aria-pressed="' + (state.wlView !== 'kind') + '">입력 순서</button>' +
+      '<button data-act="wl-view" data-v="kind" aria-pressed="' + (state.wlView === 'kind') + '">항목별 보기</button>' +
+      '</div></div><div class="card-b">' +
+      '<p class="wl-desc">항목을 골라 아래 목록에 차례로 추가하세요. 오전에는 작업 내용을 초안으로 저장하고, 오후에 같은 일보를 열어 실제 투입을 확인한 뒤 확정하세요.</p>' +
       '<div class="kindgrid" id="w-kind">' + KINDS.map(function (k) {
         return '<button class="kindbig" data-act="w-kind" data-k="' + esc(k) + '" aria-pressed="' + (state.wlKind === k) + '">' + esc(k) + '</button>';
       }).join('') + '</div>' +
-      '<div id="wl-quick"></div></div>';
+      '<div id="wl-quick"></div></div></section>';
 
-    /* ③ 오늘 담은 품목 */
-    html += '<div class="wl-sec" id="wl-sec3"><div class="wl-h"><span class="wno">3</span><b>오늘 담은 품목</b><em id="wl-cnt">0건</em></div>' +
+    /* ③ 오늘 담은 품목 + ④ 저장 */
+    html += '<section class="card"><div class="card-h"><h2>오늘 담은 품목</h2><span class="r" id="wl-cnt">0건</span></div><div class="card-b">' +
       '<div class="wrecs" id="wl-items"></div>' +
       '<div class="day-total" id="w-day"></div>' +
-      '<button class="addbtn" data-act="wl-copy-last">직전 일보 복사</button></div>';
-
-    /* ④ 저장 */
-    html += '<div class="wl-sec" id="wl-sec4"><div class="wl-h"><span class="wno">4</span><b>저장</b><em id="wl-mode">' +
-      (state.wlConf === '확정' ? '오후 마감 · 확정' : '오전 예정 · 미확정') + '</em></div>' +
+      '<button class="addbtn" data-act="wl-copy-last">직전 일보 복사</button>' +
+      '<div class="wl-saverow"><span class="wl-modelab" id="wl-mode">' +
+      (state.wlConf === '확정' ? '오후 마감 · 확정' : '오전 예정 · 미확정') + '</span>' +
       '<div class="wlsave" id="w-conf">' +
       '<button class="btn btn-line" data-act="wl-save" data-v="미확정">오전 예정(미확정) 저장</button>' +
       '<button class="btn btn-amber" id="wl-save-btn" data-act="wl-save" data-v="확정">오후 마감(확정) 저장</button>' +
-      '</div><p class="hint" style="margin:9px 0 0">일보 금액은 <b>공급가(부가세 제외)</b>로 적습니다. 이 금액을 공사실행금액(공급가)에서 그대로 빼서 투입률을 계산합니다.</p></div>';
-
-    html += '</div></section>';
-
+      '</div></div>' +
+      '<p class="hint" style="margin:9px 0 0">일보 금액은 <b>공급가(부가세 제외)</b>로 적습니다. 이 금액을 공사실행금액(공급가)에서 그대로 빼서 투입률을 계산합니다.</p></div></section>';
     var months = {};
     WL.list.forEach(function (w) { if (w.date) months[monthOf(w.date)] = 1; });
     var mkeys = Object.keys(months).sort().reverse();
@@ -2974,8 +3217,8 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
   function siteRows() {
     var rows = [];
     P.list.forEach(function (p) {
-      if (state.siteMode === '진행 중' && p.status === '준공완료') return;
-      if (state.siteMode === '종료' && p.status !== '준공완료') return;
+      if (state.siteMode === '진행 중' && isEnded(p)) return;
+      if (state.siteMode === '종료' && !isEnded(p)) return;
       var c = confOf(p.id), std = stdOf(p);
       rows.push({ p: p, conf: c, std: std, diff: std - c, rate: std ? c / std : 0, n: (WL.byPid[p.id] || []).length, unconf: unconfOf(p.id) });
     });
@@ -3161,7 +3404,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
 
   /* ================= docs ================= */
   function viewDocs() {
-    var alive = P.list.filter(function (p) { return p.status !== '준공완료'; });
+    var alive = P.list.filter(function (p) { return !isEnded(p); });
     if (!state.docPid && alive.length) state.docPid = alive[0].id;
     if (!P.byId[state.docPid]) state.docPid = P.list[0] && P.list[0].id;
     var p = P.byId[state.docPid];
@@ -3251,6 +3494,37 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     };
     fr.onerror = function () { cb(null); };
     fr.readAsDataURL(file);
+  }
+
+  function vendorFileChosen(name, kind, file) {
+    var rec = vendorRec(name);
+    rec.name = name;
+    var isPdf = /pdf/i.test(file.type || '') || /\.pdf$/i.test(file.name || '');
+    function done(rec2, msg) {
+      if (saveVendorRec(rec2)) { renderSheet(); toast(msg); }
+    }
+    if (isPdf) {
+      if (file.size > 1500000) {
+        rec[kind] = { name: file.name, date: todayISO(), type: 'pdf', data: '' };
+        done(rec, 'PDF가 커서 이름만 기록했어요 · 미리보기는 파일에서 확인하세요');
+        return;
+      }
+      var fr = new FileReader();
+      fr.onload = function () {
+        rec[kind] = { name: file.name, date: todayISO(), type: 'pdf', data: String(fr.result || '') };
+        done(rec, '첨부했어요');
+      };
+      fr.onerror = function () {
+        rec[kind] = { name: file.name, date: todayISO(), type: 'pdf', data: '' };
+        done(rec, '파일 이름만 기록했어요');
+      };
+      fr.readAsDataURL(file);
+      return;
+    }
+    readPhoto(file, function (data) {
+      rec[kind] = { name: file.name, date: todayISO(), type: 'img', data: data || '' };
+      done(rec, data ? '첨부했어요' : '사진을 읽지 못했어요 · 형식을 확인해 주세요');
+    });
   }
 
   /* ================= sheet ================= */
@@ -5858,7 +6132,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     /* 회사구분 = 계약서의 계약상대자(시공사) 회사명 — 목록에 없으면 그대로 입력하면 된다 */
     var glist = groupsAll();
     var sopts = STATUSES.map(function (s) {
-      return '<option value="' + esc(s) + '"' + (s === dv('n-status', '진행중') ? ' selected' : '') + '>' + esc(s) + '</option>';
+      return '<option value="' + esc(s) + '"' + (s === dv('n-status', '준비') ? ' selected' : '') + '>' + esc(s) + '</option>';
     }).join('');
     var typopts = SUPPLY_TYPES.map(function (t) {
       return '<option value="' + t + '"' + (t === dv('n-supply', '관급') ? ' selected' : '') + '>' + t + '</option>';
@@ -5955,7 +6229,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     var p = normalizeProject({
       id: id, group: group, seq: 0, name: name, client: client, partner: partner, manager: '',
       base: amount, change: 0, contract: amount, contractDate: cDate, start: start, end: end,
-      status: $('n-status') ? $('n-status').value : '진행중', bills: [], docs: '', supply: supply,
+      status: $('n-status') ? $('n-status').value : '준비', bills: [], docs: '', supply: supply,
       shortJob: shortJob,
       cfile: state.newFile ? { name: state.newFile.name, date: todayISO(), size: state.newFile.size || 0 } : null,
       memo: [{ d: todayISO(), t: memo }].filter(function (m) { return m.t; }),
@@ -6017,21 +6291,53 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     toast('일보를 고쳤어요');
   }
 
+  function vendorAttHtml(rec, kind) {
+    var label = kind === 'biz' ? '사업자등록증' : '통장사본';
+    var f = rec[kind];
+    var inputId = kind === 'biz' ? 'vf-biz' : 'vf-bank';
+    var body;
+    if (!f) {
+      body = '<div class="att-empty">' + ico('doc') + '<span>' + label + ' 없음</span></div>';
+    } else if (f.type === 'pdf' && f.data) {
+      body = '<a class="att-pdf" href="' + f.data + '" download="' + esc(f.name) + '">' + ico('doc') + '<b>PDF</b><span>' + esc(f.name) + '</span></a>';
+    } else if (f.data) {
+      body = '<a class="att-img" href="' + f.data + '" target="_blank" rel="noopener"><img src="' + f.data + '" alt="' + esc(label) + '"></a>';
+    } else {
+      body = '<div class="att-empty">' + ico('doc') + '<span>' + esc(f.name || label) + '</span></div>';
+    }
+    return '<div class="att-box"><div class="att-h"><b>' + label + '</b>' +
+      (f ? '<button class="bill-x" data-act="vendor-file-del" data-k="' + kind + '">지우기</button>' : '') + '</div>' +
+      body +
+      '<label class="filebtn att-btn" for="' + inputId + '">' + (f ? '다른 파일' : label + ' 첨부') + '</label>' +
+      '<input type="file" id="' + inputId + '" accept="image/*,application/pdf" class="filenative"></div>';
+  }
   function renderVendor(name) {
     var vs = vendorStats().filter(function (x) { return x.name === name; })[0] || { name: name, acc: 0, pay: 0, n: 0, kinds: {}, pids: {} };
     var due = vs.acc - vs.pay;
+    var rec = vendorRec(name);
     var pays = PAY.filter(function (x) { return x.vendor === name; });
     var rowsByPid = {};
     (WL.byVendor[name] || []).forEach(function (w) {
       if (w.conf !== '확정') return;
+      var nm = w.kind === '직영 인력' ? w.item : name;
+      if (name !== '직영' && nm !== name) return;
       rowsByPid[w.pid] = (rowsByPid[w.pid] || 0) + w.amt;
     });
     var html = '<h2 class="d-name" id="sheet-title">' + esc(name) + '</h2>' +
-      '<p class="d-client">' + vendorKindTag(vs) + ' 확정 일보 ' + vs.n + '건</p>' +
-      '<div class="metrics"><div class="metric"><span>발생액</span><b>' + fmt(vs.acc) + '</b></div>' +
-      '<div class="metric"><span>지급액</span><b>' + fmt(vs.pay) + '</b></div>' +
+      '<p class="d-client">' + vendorKindTag(vs) + ' 확정 일보 ' + vs.n + '건' +
+      (rec.bizNo ? ' · 사업자 ' + esc(rec.bizNo) : '') + '</p>' +
+      '<div class="metrics"><div class="metric"><span>누적 투입</span><b>' + fmt(vs.acc) + '</b></div>' +
+      '<div class="metric"><span>기지급</span><b>' + fmt(vs.pay) + '</b></div>' +
       '<div class="metric ar"><span>미지급</span><b>' + fmt(due) + '</b></div></div>' +
-      '<section class="sec"><div class="sec-head"><h3>현장별 발생</h3></div>';
+      '<section class="sec"><div class="sec-head"><h3>사업자등록증 · 통장사본</h3><span class="sum">눌러서 크게 보기</span></div>' +
+      '<div class="att-grid">' + vendorAttHtml(rec, 'biz') + vendorAttHtml(rec, 'bank') + '</div>' +
+      '<div class="f2" style="margin-top:10px"><label class="f"><span>사업자등록번호</span><input id="v-bizno" value="' + esc(rec.bizNo || '') + '" placeholder="000-00-00000"></label>' +
+      '<label class="f"><span>계좌번호</span><input id="v-account" value="' + esc(rec.account || '') + '" placeholder="은행 · 계좌 · 예금주"></label></div>' +
+      '<label class="f"><span>담당자 연락처</span><input id="v-contact" value="' + esc(rec.contact || '') + '" placeholder="이름 · 010-0000-0000"></label>' +
+      '<label class="f"><span>메모</span><textarea id="v-memo" placeholder="정산 조건, 세금계산서 발행일 등">' + esc(rec.memo || '') + '</textarea></label>' +
+      '<button class="btn btn-solid btn-block" data-act="vendor-save">거래처 정보 저장</button>' +
+      '<p class="hint" style="margin:8px 0 0">이 카드는 「현장별 지급·노무액」「월별 지급·노무액」「미지급현황」「거래명세서」「단가표」 어디서든 거래처 이름을 누르면 열립니다. 첨부는 이 기기에만 저장됩니다.</p></section>';
+    html += '<section class="sec"><div class="sec-head"><h3>현장별 발생</h3></div>';
     var keys = Object.keys(rowsByPid).sort(function (a, b) { return rowsByPid[b] - rowsByPid[a]; });
     html += keys.length ? keys.map(function (pid) {
       var p = P.byId[pid];
@@ -6042,7 +6348,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     html += pays.length ? pays.map(function (x) {
       return '<div class="bill"><div class="bill-l">' + esc(x.date) + ' · <span class="num">' + fmt(x.amount) + '</span>원</div>' +
         '<div class="bill-btns"><button class="bill-x" data-act="pay-del" data-id="' + esc(x.id) + '">삭제</button></div>' +
-        '<div class="bill-m">' + esc(x.note || '지급') + '</div></div>';
+        '<div class="bill-m">' + esc(x.note || '지급') + (x.pid && P.byId[x.pid] ? ' · ' + esc(P.byId[x.pid].name) : '') + '</div></div>';
     }).join('') : '<p class="bills-empty">지급 기록이 없습니다.</p>';
     html += '</section>';
     if (due > 0) {
@@ -6062,6 +6368,790 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
       '<p class="d-client">' + esc(ph.date) + ' · ' + esc(ph.tag) + '</p>' +
       '<div style="border-radius:10px;overflow:hidden;border:1px solid var(--line)"><img src="' + ph.data + '" alt="공정사진" style="width:100%;display:block"></div>' +
       '<button class="danger" data-act="ph-del" data-id="' + esc(ph.id) + '">사진 삭제</button>';
+  }
+
+  /* =====================================================================
+     13개 메뉴 — 대시보드 · 현황 / 현장 입력 / 공사·서류 / 정산·지급·본사
+     모든 화면이 같은 숫자 규칙을 쓴다:
+       · 총액 = 부가세 포함, 공급가 = 총액 ÷ 1.1, 부가세 = 총액 − 공급가
+       · 공사실행금액(공급가) = 공급가 − 보험료 − 법정관리비 − 건설기계·분담금 (투입률 전용)
+       · 투입률 = 확정 투입 ÷ 적용 기준액(공사실행금액 × 낙찰률)
+       · 최종 대금청구 = 최종 계약총액 ± 정산 차액
+       · 일보 금액은 공급가 기준
+     ===================================================================== */
+  function moneyLegend() {
+    return '<p class="hint money-legend"><b>숫자 규칙</b> 총액 = 부가세 포함 · 공급가 = 총액 ÷ 1.1 · ' +
+      '공사실행금액 = 공급가 − 보험료·법정관리비(투입률 전용) · 투입률 = 확정 투입 ÷ 적용 기준액 · ' +
+      '최종 대금청구 = 최종 계약총액 ± 정산 차액 · 일보는 공급가 기준</p>';
+  }
+  function activeList() { return P.list.filter(function (p) { return !isEnded(p); }); }
+  /* 어느 화면에서든 같은 「고른 공사」를 쓴다 */
+  function pickedPid() {
+    if (state.pickPid && P.byId[state.pickPid]) return state.pickPid;
+    var a = activeList();
+    if (a.length) return a[0].id;
+    return P.list[0] ? P.list[0].id : '';
+  }
+  function setPick(pid) {
+    if (!pid || !P.byId[pid]) return;
+    state.pickPid = pid; state.docPid = pid; state.wlPid = pid;
+    state.setPid = pid; state.phPid = pid; state.stPid = pid; state.stmtPid = pid;
+    try { sessionStorage.setItem('wl-last', pid); } catch (e) {}
+  }
+  function moveTo(v, pid) { if (pid) setPick(pid); go(v); }
+  function projectSelectHtml(id, sel, onlyActive) {
+    var list = onlyActive ? activeList() : P.list;
+    var out = '<option value="">공사 선택…</option>';
+    groupsAll().forEach(function (g) {
+      var sub = list.filter(function (p) { return p.group === g; });
+      if (!sub.length) return;
+      out += '<optgroup label="' + esc(g) + '">';
+      sub.forEach(function (p) {
+        out += '<option value="' + esc(p.id) + '"' + (sel === p.id ? ' selected' : '') + '>' +
+          esc(p.name) + ' · ' + compact(p.contract) + '</option>';
+      });
+      out += '</optgroup>';
+    });
+    return '<select id="' + id + '" aria-label="공사 선택">' + out + '</select>';
+  }
+  function emptyCard(msg, btn) {
+    return '<section class="card empty-hero"><div class="eh-art">' + ico('clip') + '</div>' +
+      '<h2>' + esc(msg) + '</h2><p>공사를 하나 등록하면 이 화면이 채워집니다.</p>' +
+      (btn === false ? '' : '<button class="btn btn-amber btn-block" data-act="new-project">+ 새 공사 등록</button>') + '</section>';
+  }
+  function flowStrip(cur) {
+    var steps = [
+      ['projects', '계약', '계약서 등록'], ['project-documents', '착공', '착공서류'],
+      ['worklog', '일보', '투입일보'], ['photos', '사진', '공정사진'],
+      ['statements', '명세서', '거래명세서'], ['project-documents', '변경·준공', '변경·준공서류'],
+      ['settlement', '지급', '지급·노무'], ['payables', '미지급', '미지급'], ['hq', '본사', '본사지출']
+    ];
+    return '<div class="flowbar">' + steps.map(function (s) {
+      return '<button class="flowstep' + (cur === s[0] ? ' on' : '') + '" data-act="open-view" data-v="' + s[0] + '">' +
+        '<b>' + esc(s[1]) + '</b><span>' + esc(s[2]) + '</span></button>';
+    }).join('<i class="flowarrow">›</i>') + '</div>';
+  }
+  function periodStats(p) {
+    var s = parseDate(p.start), e = parseDate(p.end);
+    var total = (s && e) ? Math.round((e - s) / 86400000) + 1 : null;
+    var elapsed = s ? Math.round((TODAY - s) / 86400000) + 1 : null;
+    var pct = (total && total > 0) ? Math.max(0, Math.min(1, elapsed / total)) : 0;
+    var days = {};
+    (WL.byPid[p.id] || []).forEach(function (w) { if (w.date) days[w.date] = 1; });
+    var logged = Object.keys(days).length;
+    var rec = (elapsed && elapsed > 0) ? Math.min(1, logged / elapsed) : 0;
+    return { total: total, elapsed: elapsed, pct: pct, dl: daysLeft(p.end), logged: logged, rec: rec };
+  }
+  function vendorRec(name) {
+    return VEND[name] || { name: name, biz: null, bank: null, bizNo: '', account: '', contact: '', memo: '' };
+  }
+  function saveVendorRec(rec) {
+    if (!rec || !rec.name) return false;
+    rec.ts = Date.now();
+    if (put('vendor:' + rec.name, rec)) { VEND[rec.name] = rec; stampSaved(); return true; }
+    return false;
+  }
+  /* ---- 지급 후보/기지급 (공사 1건) ---- */
+  function settleRows(pid, tab) {
+    var map = {}, order = [];
+    (WL.byPid[pid] || []).forEach(function (w) {
+      if (w.conf !== '확정' || !w.amt) return;
+      var labor = LABOR_KINDS.indexOf(w.kind) >= 0;
+      if (tab === '노무' ? !labor : labor) return;
+      var name = (tab === '노무' && w.kind === '직영 인력') ? (w.item || '직영') : w.vendor;
+      if (!name || name === '투입없음' || (name === '직영' && tab !== '노무')) return;
+      if (!map[name]) { map[name] = { vendor: name, cand: 0, n: 0, kinds: {} }; order.push(name); }
+      map[name].cand += w.amt; map[name].n++; map[name].kinds[w.kind] = 1;
+    });
+    var rows = order.map(function (k) {
+      var r = map[k];
+      var paid = 0;
+      PAY.forEach(function (x) { if (x.vendor === k && x.pid === pid) paid += Number(x.amount) || 0; });
+      r.paid = paid; r.due = r.cand - paid;
+      return r;
+    });
+    rows.sort(function (a, b) { return b.due - a.due || b.cand - a.cand; });
+    return rows;
+  }
+  /* ---- 미지급 (전체) ---- */
+  function payableRows(tab) {
+    var map = {}, order = [];
+    WL.list.forEach(function (w) {
+      if (w.conf !== '확정' || !w.amt) return;
+      var labor = LABOR_KINDS.indexOf(w.kind) >= 0;
+      if (tab === '노무' ? !labor : labor) return;
+      var name = (tab === '노무' && w.kind === '직영 인력') ? (w.item || '직영') : w.vendor;
+      if (!name || name === '투입없음' || name === '직영') return;
+      if (!map[name]) { map[name] = { vendor: name, acc: 0, n: 0, pids: {} }; order.push(name); }
+      map[name].acc += w.amt; map[name].n++; map[name].pids[w.pid] = 1;
+    });
+    var rows = order.map(function (k) {
+      var r = map[k], paid = 0;
+      PAY.forEach(function (x) { if (x.vendor === k) paid += Number(x.amount) || 0; });
+      r.paid = paid; r.due = r.acc - paid;
+      return r;
+    });
+    rows.sort(function (a, b) { return b.due - a.due || b.acc - a.acc; });
+    return rows;
+  }
+  function statementsOf(pid, vendor) {
+    return STMT.filter(function (s) {
+      if (pid && s.pid !== pid) return false;
+      if (vendor && s.vendor !== vendor) return false;
+      return true;
+    });
+  }
+
+  /* ================= ① 진행 공사별 대시보드 ================= */
+  function viewDashProgress() {
+    if (!P.list.length) { $('view').innerHTML = emptyCard('아직 등록된 공사가 없습니다'); return; }
+    var pid = pickedPid(), p = P.byId[pid];
+    var html = '<div class="pickbar"><label class="f pickbar-f"><span>공사 선택</span>' + projectSelectHtml('dp-pid', pid) + '</label>' +
+      '<div class="pickbar-acts"><button class="btn btn-line btn-sm" data-act="open-view" data-v="projects">공사 목록</button>' +
+      '<button class="btn btn-amber btn-sm" data-act="open-view" data-v="worklog" data-pid="' + esc(pid) + '">+ 일보 입력</button></div></div>';
+    if (!p) { $('view').innerHTML = html + '<p class="empty">공사를 골라 주세요.</p>'; return; }
+    var c = confOf(p.id), std = stdOf(p), run = supplyOf(p), rate = std ? c / std : 0, diff = std - c;
+    var b = billed(p), arp = b - paidAmt(p);
+    var ps = periodStats(p);
+    html += '<section class="kpis">' +
+      kpi('투입금액 (확정)', compact(c), '공급가 · 일보 ' + fmt((WL.byPid[p.id] || []).length) + '건') +
+      kpi('계약 공급가 / 총액', compact(vatBase(p)), '총액 ' + fmt(p.contract) + ' · 부가세 ' + fmt(p.contract - vatBase(p))) +
+      kpi('공사실행금액', compact(run), '보험료·관리비 제외 · 공급가', false) +
+      kpi('투입률', rateTxt(rate), '기준 ' + fmt(std) + ' ÷ 투입 ' + fmt(c), true) +
+      kpi('공사차액 추정', compact(diff), '적용 기준 − 확정 투입', false, diff < 0 ? 'red' : 'green') +
+      kpi('미수금', compact(Math.max(arp, 0)), '청구 ' + compact(b) + ' · 수금 ' + compact(paidAmt(p)), true) +
+      '</section>';
+    html += '<div class="prog wide"><i style="width:' + Math.min(100, Math.round(rate * 100)) + '%"></i></div>';
+    html += '<section class="card"><div class="card-h"><h2>' + esc(p.name) + '</h2><span class="r">' + esc(p.group) + ' · ' + esc(p.status) + '</span></div>' +
+      '<div class="card-b"><div class="dp-grid">' +
+      '<div class="dp-stat"><span>공기 경과율</span><b>' + (ps.total ? rateTxt(ps.pct) : '—') + '</b><i>' + (ps.elapsed || 0) + '일 / ' + (ps.total || '—') + '일</i></div>' +
+      '<div class="dp-stat"><span>일보 기록률</span><b>' + (ps.elapsed ? rateTxt(ps.rec) : '—') + '</b><i>' + ps.logged + '일 기록</i></div>' +
+      '<div class="dp-stat"><span>D-day</span><b>' + (ps.dl === null ? '—' : dLabel(ps.dl)) + '</b><i>준공 ' + esc(p.end || '—') + '</i></div>' +
+      '<div class="dp-stat"><span>공정사진</span><b>' + phOf(p.id).length + '장</b><i>14종 공정 분류</i></div>' +
+      '</div>' +
+      '<div class="vatline"><span>총액 <b>' + fmt(p.contract) + '</b></span><span>공급가 <b>' + fmt(vatBase(p)) + '</b></span>' +
+      '<span>부가세 <b>' + fmt(p.contract - vatBase(p)) + '</b></span><span>적용 기준액 <b>' + fmt(std) + '</b></span></div>' +
+      moneyLegend() + '</div></section>';
+
+    var phs = phOf(p.id), recent = phs.slice(0, 4);
+    html += '<section class="card"><div class="card-h"><h2>공정사진 <em>' + phs.length + '장</em></h2>' +
+      '<span class="r"><button class="btn btn-line btn-sm" data-act="open-view" data-v="photos" data-pid="' + esc(p.id) + '">사진 열기</button></span></div>' +
+      (recent.length ? '<div class="photos">' + recent.map(function (ph) {
+        return '<button class="ph" data-act="ph-open" data-id="' + esc(ph.id) + '"><img src="' + ph.data + '" alt="' + esc(ph.tag) + '"><b>' + esc(ph.tag) + '</b></button>';
+      }).join('') + '</div>' : '<p class="empty">등록한 공정사진이 0장입니다. 현장에서 찍어 14종 공정으로 올려 두세요.</p>') + '</section>';
+
+    var srows = settleRows(p.id, '거래처'), lrows = settleRows(p.id, '노무');
+    var sDue = 0, sPaid = 0, lDue = 0;
+    srows.forEach(function (r) { sDue += r.due; sPaid += r.paid; }); lrows.forEach(function (r) { lDue += r.due; });
+    html += '<section class="card"><div class="card-h"><h2>지급 요약</h2><span class="r">' +
+      '<button class="btn btn-line btn-sm" data-act="open-view" data-v="settlement" data-pid="' + esc(p.id) + '">현장별 지급</button></span></div>' +
+      '<div class="card-b"><div class="dp-grid">' +
+      '<div class="dp-stat"><span>거래처 미지급</span><b class="neg">' + fmt(sDue) + '</b><i>기지급 ' + fmt(sPaid) + '</i></div>' +
+      '<div class="dp-stat"><span>노무 미지급</span><b class="neg">' + fmt(lDue) + '</b><i>노무 후보</i></div>' +
+      '<div class="dp-stat"><span>거래명세서</span><b>' + statementsOf(p.id).length + '건</b><i>접수·등록</i></div>' +
+      '<div class="dp-stat"><span>제출서류</span><b>' + doc5Count(p.id) + '/5</b><i>5종 서류</i></div>' +
+      '</div></div></section>';
+
+    html += '<div class="quick wide">' +
+      '<button class="btn btn-line" data-act="open-view" data-v="project-documents" data-pid="' + esc(p.id) + '">제출서류</button>' +
+      '<button class="btn btn-line" data-act="open-view" data-v="statements" data-pid="' + esc(p.id) + '">거래명세서</button>' +
+      '<button class="btn btn-line" data-act="open-view" data-v="photos" data-pid="' + esc(p.id) + '">공정사진</button>' +
+      '<button class="btn btn-line" data-act="open-view" data-v="monthly-inputs">월별 투입</button>' +
+      '<button class="btn btn-solid" data-act="detail" data-pid="' + esc(p.id) + '">공사 상세 5단계</button></div>';
+    $('view').innerHTML = html;
+    $('dp-pid').addEventListener('change', function (e) { setPick(e.target.value); viewDashProgress(); });
+  }
+
+  /* ================= ② 전체 업무 진행현황 ================= */
+  var DOC5 = [['계약서류', '계약서류'], ['착공계', '착공계'], ['준공계', '준공계'], ['대금청구', '대금청구'], ['노무비청구', '노무비청구']];
+  function docDoneOf(pid, k) { return !!((DOC[pid] || {})[k]); }
+  function doc5Count(pid) { var n = 0; DOC5.forEach(function (d) { if (docDoneOf(pid, d[0])) n++; }); return n; }
+  function doc5Need(p) { return DOC5.some(function (d) { return !docDoneOf(p.id, d[0]); }); }
+  function viewProgress() {
+    var list = P.list.filter(function (p) {
+      if (state.progHideEnd && isEnded(p)) return false;
+      if (state.progOnly && !doc5Need(p)) return false;
+      if (state.progQ && (p.name + ' ' + p.client + ' ' + p.partner).toLowerCase().indexOf(state.progQ.trim().toLowerCase()) < 0) return false;
+      return true;
+    });
+    var all = P.list, live = all.filter(function (p) { return !isEnded(p); });
+    var need = live.filter(doc5Need).length;
+    var startPlan = 0, startDone = 0, endPlan = 0, endDone = 0, billPlan = 0, billDone = 0;
+    all.forEach(function (p) {
+      if (p.status !== '준비') startDone++; else startPlan++;
+      if (p.status === '준공제출' || p.status === '대금청구' || isEnded(p)) endDone++;
+      else { var d = daysLeft(p.end); if (d !== null && d <= 30) endPlan++; }
+      if (billed(p) > 0) billDone++;
+      else if (p.status === '준공제출' || p.status === '대금청구') billPlan++;
+    });
+    if (!P.list.length) { $('view').innerHTML = emptyCard('아직 등록된 공사가 없습니다'); return; }
+    var html = flowStrip('progress');
+    html += '<section class="kpis">' +
+      kpi('전체 공사', fmt(all.length), '진행·준비 ' + live.length) +
+      kpi('확인 필요', fmt(need), '서류 5종 미완료', true) +
+      kpi('착공 제출', startPlan + ' / ' + startDone, '예정 / 완료') +
+      kpi('준공 제출', endPlan + ' / ' + endDone, '예정(30일) / 완료') +
+      kpi('대금청구', billPlan + ' / ' + billDone, '예정 / 완료', true) +
+      kpi('종료', fmt(all.filter(isEnded).length), '완료 대시보드', false) +
+      '</section>';
+    html += '<div class="toolbar"><div class="chips"><button class="chip mini" data-act="pg-only" aria-pressed="' + state.progOnly + '">확인할 공사만</button>' +
+      '<button class="chip mini" data-act="pg-hide" aria-pressed="' + state.progHideEnd + '">종료 숨기기</button></div>' +
+      '<div class="list-meta"><span id="pg-sum">' + list.length + '건</span></div></div>';
+    html += '<section class="card"><div class="card-h"><h2>서류 5열 매트릭스</h2><span class="r">계약서류 · 착공계 · 준공계 · 대금청구 · 노무비청구</span></div>' +
+      '<div class="tbl-wrap"><table class="tbl docmatrix"><thead><tr><th>공사</th><th>상태</th>' +
+      DOC5.map(function (d) { return '<th>' + esc(d[1]) + '</th>'; }).join('') + '<th>계약금액</th><th>바로가기</th></tr></thead><tbody>';
+    if (!list.length) html += '<tr><td colspan="9" class="tbl-empty">조건에 맞는 공사가 없습니다.</td></tr>';
+    list.forEach(function (p) {
+      html += '<tr data-pid="' + esc(p.id) + '" class="mrow"><td>' + esc(p.name) + '<span class="code">' + esc(p.id) + '</span></td>' +
+        '<td><span class="row-tag t-' + SC[p.status] + '">' + esc(STATUS_LABEL[p.status] || p.status) + '</span></td>' +
+        DOC5.map(function (d) {
+          var on = docDoneOf(p.id, d[0]);
+          return '<td><span class="docdot' + (on ? ' on' : '') + '" title="' + esc(d[1]) + '">' + (on ? '✓' : '·') + '</span></td>';
+        }).join('') +
+        '<td>' + fmt(p.contract) + '</td>' +
+        '<td class="nowrap"><button class="bill-x" data-act="open-view" data-v="project-documents" data-pid="' + esc(p.id) + '">서류</button>' +
+        '<button class="bill-x" data-act="open-view" data-v="worklog" data-pid="' + esc(p.id) + '">일보</button>' +
+        '<button class="bill-x" data-act="open-view" data-v="settlement" data-pid="' + esc(p.id) + '">지급</button></td></tr>';
+    });
+    html += '</tbody></table></div></section>';
+    html += '<p class="hint" style="padding:10px var(--pad) 0">' + moneyLegend().replace(/^<p class="hint money-legend">|<\/p>$/g, '') + '</p>';
+    $('view').innerHTML = html;
+    var box = $('view');
+    box.querySelectorAll('.mrow').forEach(function (tr) {
+      tr.addEventListener('click', function (e) {
+        if (e.target.closest('[data-act]')) return;
+        var pid = tr.getAttribute('data-pid');
+        setPick(pid); openDetail(pid);
+      });
+    });
+  }
+
+  /* ================= ③ 월별 투입현황 ================= */
+  function monthsWithLogs() {
+    var m = {};
+    WL.list.forEach(function (w) { if (w.date) m[monthOf(w.date)] = 1; });
+    return Object.keys(m).sort().reverse();
+  }
+  function viewMonthlyInputs() {
+    var months = monthsWithLogs();
+    var cur = state.minMonth || (months[0] || monthOf(todayISO()));
+    var q = state.minQ.trim().toLowerCase();
+    var list = WL.list.filter(function (w) {
+      if (cur !== 'all' && monthOf(w.date) !== cur) return false;
+      if (state.minGroup !== '전체') {
+        var p = P.byId[w.pid];
+        if (!p || p.group !== state.minGroup) return false;
+      }
+      if (state.minNeed && !(w.pend || !w.amt)) return false;
+      if (q) {
+        var p2 = P.byId[w.pid];
+        var hay = ((p2 && p2.name) || '') + ' ' + w.item + ' ' + w.vendor;
+        if (hay.toLowerCase().indexOf(q) < 0) return false;
+      }
+      return true;
+    });
+    var conf = 0, pendN = 0, sites = {}, days = {};
+    list.forEach(function (w) {
+      if (w.conf === '확정' && w.amt) conf += w.amt;
+      if (w.pend || !w.amt) pendN++;
+      sites[w.pid] = 1; if (w.date) days[w.date] = 1;
+    });
+    var map = {};
+    list.forEach(function (w) {
+      var r = map[w.pid] || (map[w.pid] = { pid: w.pid, sum: 0, n: 0, pend: 0, kinds: {} });
+      if (w.conf === '확정' && w.amt) r.sum += w.amt;
+      r.n++;
+      if (w.pend || !w.amt) r.pend++;
+      r.kinds[w.kind] = (r.kinds[w.kind] || 0) + (w.amt || 0);
+    });
+    var rows = Object.keys(map).map(function (k) { return map[k]; })
+      .sort(function (a, b) { return b.sum - a.sum || a.pid.localeCompare(b.pid); });
+    var kindTot = {};
+    list.forEach(function (w) {
+      if (w.conf !== '확정' || !w.amt) return;
+      kindTot[w.kind] = (kindTot[w.kind] || 0) + w.amt;
+    });
+    var html = flowStrip('monthly-inputs');
+    html += '<div class="pickbar"><label class="f pickbar-f"><span>월</span><select id="mi-month"><option value="all"' + (cur === 'all' ? ' selected' : '') + '>전체 기간</option>' +
+      months.map(function (m) { return '<option value="' + m + '"' + (cur === m ? ' selected' : '') + '>' + esc(m.replace('-', '년 ') + '월') + '</option>'; }).join('') +
+      '</select></label>' +
+      '<label class="f pickbar-f"><span>현장 검색</span><input id="mi-q" type="search" value="' + esc(state.minQ) + '" placeholder="공사명 · 품목 · 거래처"></label>' +
+      '<label class="f pickbar-f"><span>회사</span><select id="mi-g">' + ['전체'].concat(groupsAll()).map(function (g) {
+        return '<option value="' + esc(g) + '"' + (state.minGroup === g ? ' selected' : '') + '>' + esc(g) + '</option>';
+      }).join('') + '</select></label></div>';
+    html += '<div class="chips" style="padding:0 var(--pad) 4px"><button class="chip mini" data-act="mi-need" aria-pressed="' + state.minNeed + '">금액 확인 필요만</button>' +
+      '<button class="chip mini" data-act="mi-hide" aria-pressed="' + state.minHideEmpty + '">일보 없는 달 숨기기</button></div>';
+    html += '<section class="kpis">' +
+      kpi('확정 투입', compact(conf), (cur === 'all' ? '전체 기간' : cur.replace('-', '. ') + '월') + ' · 공급가') +
+      kpi('현장', fmt(Object.keys(sites).length), '일보 있는 현장') +
+      kpi('일보', fmt(list.length) + '건', Object.keys(days).length + '일 기록') +
+      kpi('금액 확인 필요', fmt(pendN) + '건', '합계에서 제외', true) +
+      '</section>';
+    html += '<div class="dash-2col" style="padding:0"><section class="card"><div class="card-h"><h2>비목별 누계 <em>7종</em></h2><span class="r">확정 일보</span></div>' +
+      '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>비목</th><th>금액</th><th>비중</th></tr></thead><tbody>' +
+      KINDS.map(function (k) {
+        var v = kindTot[k] || 0;
+        return '<tr><td><span class="kbadge ' + KC[k] + '">' + esc(k) + '</span></td><td>' + fmt(v) + '</td><td>' + (conf ? rateTxt(v / conf) : '—') + '</td></tr>';
+      }).join('') +
+      '</tbody><tfoot><tr><td>합계</td><td>' + fmt(conf) + '</td><td>100%</td></tr></tfoot></table></div></section>' +
+      '<section class="card"><div class="card-h"><h2>현장별 누계</h2><span class="r">' + rows.length + '현장</span></div>' +
+      '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>현장</th><th>확정 투입</th><th>일보</th><th>미확인</th></tr></thead><tbody>' +
+      (rows.length ? rows.map(function (r) {
+        var p = P.byId[r.pid];
+        return '<tr><td><button class="linkname" data-act="open-view" data-v="dash-progress" data-pid="' + esc(r.pid) + '">' +
+          esc(p ? p.name : r.pid) + '</button></td><td>' + fmt(r.sum) + '</td><td>' + r.n + '</td><td>' + (r.pend ? r.pend + '건' : '—') + '</td></tr>';
+      }).join('') : '<tr><td colspan="4" class="tbl-empty">이 기간에 일보가 없습니다.</td></tr>') +
+      '</tbody></table></div></section></div>';
+    if (cur === 'all' && state.minHideEmpty) {
+      html += '<section class="card"><div class="card-h"><h2>월별 합계</h2><span class="r">일보 없는 달 숨김</span></div><div class="tbl-wrap"><table class="tbl"><thead><tr><th>월</th><th>확정 투입</th><th>일보</th><th>현장</th></tr></thead><tbody>';
+      months.forEach(function (m) {
+        var s = 0, n = 0, ss = {};
+        WL.list.forEach(function (w) {
+          if (monthOf(w.date) !== m) return;
+          n++; ss[w.pid] = 1;
+          if (w.conf === '확정' && w.amt) s += w.amt;
+        });
+        html += '<tr><td><button class="linkname" data-act="mi-month-pick" data-m="' + m + '">' + m.replace('-', '. ') + '</button></td><td>' + fmt(s) + '</td><td>' + n + '</td><td>' + Object.keys(ss).length + '</td></tr>';
+      });
+      html += '</tbody></table></div></section>';
+    }
+    html += '<p class="hint" style="padding:10px var(--pad) 0">금액 확인 중인 항목은 0원으로 잡지 않고 합계에서 제외합니다. 일보 금액은 공급가 기준입니다.</p>';
+    $('view').innerHTML = html;
+    $('mi-month').addEventListener('change', function (e) { state.minMonth = e.target.value; viewMonthlyInputs(); });
+    $('mi-g').addEventListener('change', function (e) { state.minGroup = e.target.value; viewMonthlyInputs(); });
+    var qi = $('mi-q');
+    qi.addEventListener('input', function (e) { state.minQ = e.target.value; });
+    qi.addEventListener('change', function () { viewMonthlyInputs(); });
+  }
+
+  /* ================= ④ 완료 공사별 대시보드 ================= */
+  function viewDashCompleted() {
+    var done = P.list.filter(isEnded);
+    if (!P.list.length) { $('view').innerHTML = emptyCard('아직 등록된 공사가 없습니다'); return; }
+    var html = flowStrip('dash-completed');
+    var cSum = 0, inSum = 0, recSum = 0, arSum = 0;
+    done.forEach(function (p) { cSum += p.contract; inSum += confOf(p.id); recSum += paidAmt(p); arSum += Math.max(ar(p), 0); });
+    html += '<section class="kpis">' +
+      kpi('종료 공사', fmt(done.length) + '건', '전체 ' + P.list.length + '건 중') +
+      kpi('최종 계약', compact(cSum), '변경 반영 총액') +
+      kpi('확정 투입', compact(inSum), '공급가') +
+      kpi('수금', compact(recSum), '입금 누계') +
+      kpi('미수금', compact(arSum), '청구 후 미입금', true) +
+      '</section>';
+    html += '<section class="card"><div class="card-h"><h2>완료 공사별 정산</h2><span class="r">당초 → 변경 · 투입률 · 수금</span></div>' +
+      '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>공사</th><th>당초</th><th>변경</th><th>증감</th><th>확정 투입</th><th>투입률</th><th>수금</th><th>미수금</th></tr></thead><tbody>';
+    if (!done.length) html += '<tr><td colspan="8" class="tbl-empty">종료 상태인 공사가 없습니다. 준공·정산이 끝난 공사는 상태를 「종료」로 바꿔 주세요.</td></tr>';
+    done.forEach(function (p) {
+      var std = stdOf(p), c = confOf(p.id), base = Number(p.base) || (p.contract - (Number(p.change) || 0));
+      html += '<tr><td><button class="linkname" data-act="detail" data-pid="' + esc(p.id) + '">' + esc(p.name) + '</button>' +
+        '<span class="code">' + esc(p.id) + ' · ' + esc(gshort(p.group)) + '</span></td>' +
+        '<td>' + fmt(base) + '</td><td>' + fmt(p.contract) + '</td><td>' + (p.contract - base > 0 ? '+' : '') + fmt(p.contract - base) + '</td>' +
+        '<td>' + (c ? fmt(c) : '—') + '</td><td>' + (c ? ratePill(std ? c / std : 0) : '—') + '</td>' +
+        '<td>' + fmt(paidAmt(p)) + '</td><td>' + fmt(Math.max(ar(p), 0)) + '</td></tr>';
+    });
+    html += '</tbody>' + (done.length ? '<tfoot><tr><td>합계</td><td>—</td><td>' + fmt(cSum) + '</td><td>—</td><td>' + fmt(inSum) + '</td>' +
+      '<td>' + rateTxt(done.reduce(function (s, p) { return s + stdOf(p); }, 0) ? inSum / done.reduce(function (s, p) { return s + stdOf(p); }, 0) : 0) + '</td>' +
+      '<td>' + fmt(recSum) + '</td><td>' + fmt(arSum) + '</td></tr></tfoot>' : '') + '</table></div></section>';
+    html += '<p class="hint" style="padding:10px var(--pad) 0">투입률은 공사실행금액(공급가−보험료·법정관리비)×낙찰률을 기준으로 계산합니다. 미수금 = 청구 누계 − 입금 누계입니다.</p>';
+    $('view').innerHTML = html;
+  }
+
+  /* ================= ⑥ 공정사진 (14종) ================= */
+  function viewPhotos() {
+    if (!P.list.length) { $('view').innerHTML = emptyCard('아직 등록된 공사가 없습니다'); return; }
+    var pid = (state.phPid && P.byId[state.phPid]) ? state.phPid : pickedPid();
+    var p = P.byId[pid];
+    if (PH_TAGS.indexOf(state.phTag) < 0) state.phTag = PH_TAGS[0];
+    var all = phOf(pid);
+    /* 이 공사에 사진이 있으면 사진이 있는 분류를 먼저 보여 준다 */
+    if (all.length && !all.some(function (ph) { return phTagOf(ph.tag) === state.phTag; })) {
+      state.phTag = phTagOf(all[0].tag);
+    }
+    var mine = all.filter(function (ph) { return phTagOf(ph.tag) === state.phTag; });
+    var html = flowStrip('photos');
+    html += '<div class="pickbar"><label class="f pickbar-f"><span>공사</span>' + projectSelectHtml('ph2-pid', pid) + '</label>' +
+      '<div class="pickbar-acts"><button class="btn btn-line btn-sm" data-act="open-view" data-v="dash-progress" data-pid="' + esc(pid) + '">공사 대시보드</button></div></div>';
+    html += '<section class="card"><div class="card-h"><h2>공정 분류 <em>14종</em></h2><span class="r">' + all.length + '장 등록</span></div>' +
+      '<div class="card-b" style="padding-bottom:6px"><div class="chips phtags">' + PH_TAGS.map(function (t) {
+        var n = all.filter(function (ph) { return phTagOf(ph.tag) === t; }).length;
+        return '<button class="chip' + (state.phTag === t ? ' on' : '') + '" data-act="ph2-tag" data-k="' + esc(t) + '" aria-pressed="' + (state.phTag === t) + '">' +
+          esc(t) + '<span class="n">' + n + '</span></button>';
+      }).join('') + '</div></div></section>';
+    html += '<section class="card"><div class="card-h"><h2>' + esc(state.phTag) + ' <em>' + mine.length + '장</em></h2><span class="r">' + esc(p ? p.name : '') + '</span></div>' +
+      '<div class="photos">' + mine.map(function (ph) {
+        return '<button class="ph" data-act="ph-open" data-id="' + esc(ph.id) + '"><img src="' + ph.data + '" alt="' + esc(ph.tag) + '"><b>' + esc(ph.date.slice(5)) + '</b></button>';
+      }).join('') +
+      '<label class="addph" for="ph2-file">' + ico('cam') + '<span>사진 추가</span></label></div>' +
+      '<div class="card-b" style="padding-top:0"><input type="file" id="ph2-file" accept="image/*" multiple class="filenative"><p class="hint">' +
+      '지금 고른 분류 「' + esc(state.phTag) + '」로 저장됩니다. 사진은 이 기기에 줄여서(장당 약 100KB) 보관합니다. 한 번에 12장까지.</p></div></section>';
+    html += '<section class="card"><div class="card-h"><h2>공사별 사진 현황</h2><span class="r">' + P.list.length + '건</span></div><div class="rows">' +
+      P.list.slice(0, 40).map(function (pp) {
+        var n = phOf(pp.id).length;
+        return '<button class="wl-row phproj" data-act="open-view" data-v="photos" data-pid="' + esc(pp.id) + '"><div class="wl-l"><div class="wl-t"><b>' + esc(pp.name) + '</b>' +
+          (n ? '<span class="cbadge">' + n + '장</span>' : '<span class="ubadge">0장</span>') + '</div>' +
+          '<div class="wl-m">' + esc(pp.client) + ' · ' + esc(gshort(pp.group)) + '</div></div><div class="wl-r"><div class="wl-amt">' + (n ? '보기' : '추가') + '</div></div></button>';
+      }).join('') + '</div></section>';
+    $('view').innerHTML = html;
+    $('ph2-pid').addEventListener('change', function (e) { state.phPid = e.target.value; viewPhotos(); });
+    $('ph2-file').addEventListener('change', function (e) {
+      var files = e.target.files;
+      if (!files || !files.length) return;
+      addPhotos(files, pid, state.phTag);
+      e.target.value = '';
+    });
+  }
+
+  /* ================= ⑦ 거래명세서 ================= */
+  function viewStatements() {
+    var pid = (state.stmtPid && P.byId[state.stmtPid]) ? state.stmtPid : pickedPid();
+    var fpid = state.stmtFilter || '';
+    if (!P.list.length) { $('view').innerHTML = emptyCard('아직 등록된 공사가 없습니다'); return; }
+    var list = statementsOf(fpid, '');
+    var sum = 0; list.forEach(function (s) { sum += Number(s.amount) || 0; });
+    var html = flowStrip('statements');
+    html += '<section class="kpis k3">' +
+      kpi('접수 명세서', fmt(list.length) + '건', '공사·거래처별') +
+      kpi('명세서 합계', compact(sum), '공급가 기준') +
+      kpi('이번 달', fmt(list.filter(function (s) { return monthOf(s.date) === monthOf(todayISO()); }).length) + '건', monthLabel(monthOf(todayISO())), false) +
+      '</section>';
+    html += '<section class="card"><div class="card-h"><h2>거래명세서 등록</h2><span class="r">' +
+      '<button class="btn btn-line btn-sm" data-act="stmt-toggle">' + (state.stmtForm ? '닫기' : '+ 명세서 접수') + '</button></span></div>';
+    if (state.stmtForm) {
+      html += '<div class="card-b"><div class="f2"><label class="f"><span>공사</span>' + projectSelectHtml('st-pid', pid) + '</label>' +
+        '<label class="f"><span>거래처</span><input id="st-vendor" list="dl-vendor" placeholder="예: ○○자재"></label></div>' +
+        '<div class="f2"><label class="f"><span>명세서 날짜</span><input type="date" id="st-date" value="' + todayISO() + '"></label>' +
+        '<label class="f"><span>금액 (공급가)</span><input id="st-amt" inputmode="numeric" placeholder="0"></label></div>' +
+        '<label class="f"><span>품목·내용</span><input id="st-note" placeholder="예: 아스콘 25톤 · 12월분"></label>' +
+        '<button class="btn btn-amber btn-block" data-act="stmt-add">명세서 접수</button></div>';
+    }
+    html += '</section>';
+    html += '<section class="card"><div class="card-h"><h2>접수한 명세서</h2><span class="r">' + list.length + '건 · ' + fmt(sum) + '원</span></div>';
+    html += '<div class="card-b" style="padding-bottom:4px"><label class="f" style="margin:0"><span>공사로 걸러보기</span><select id="st-fpid">' +
+      '<option value="">전체 공사</option>' + P.list.map(function (p) {
+        return '<option value="' + esc(p.id) + '"' + (fpid === p.id ? ' selected' : '') + '>' + esc(p.name) + '</option>';
+      }).join('') + '</select></label></div>';
+    html += '<div class="rows">';
+    if (!list.length) html += '<p class="empty">접수한 거래명세서가 없습니다.<br>위 「+ 명세서 접수」로 협력사 명세서를 등록하세요.</p>';
+    list.forEach(function (s) {
+      var p = P.byId[s.pid];
+      html += '<div class="wl-row"><div class="wl-l"><div class="wl-t"><b>' + esc(s.vendor || '거래처') + '</b>' +
+        '<span class="cbadge">' + fmt(s.amount) + '원</span></div>' +
+        '<div class="wl-m">' + esc(s.date) + ' · <button class="linkname" data-act="v-open" data-name="' + esc(s.vendor) + '">' + esc(s.vendor) + '</button>' +
+        ' · <button class="linkname" data-act="detail" data-pid="' + esc(s.pid) + '">' + esc(p ? p.name : s.pid) + '</button>' +
+        (s.note ? ' · ' + esc(s.note) : '') + '</div></div>' +
+        '<div class="wl-r"><div class="wl-btns"><button class="bill-x" data-act="stmt-del" data-id="' + esc(s.id) + '">삭제</button></div></div></div>';
+    });
+    html += '</div></section><datalist id="dl-vendor">' + vendorList().map(function (v) { return '<option value="' + esc(v) + '"></option>'; }).join('') + '</datalist>';
+    $('view').innerHTML = html;
+    if ($('st-fpid')) $('st-fpid').addEventListener('change', function (e) { state.stmtFilter = e.target.value; viewStatements(); });
+  }
+
+  /* ================= ⑨ 공사 제출서류 — 7단계 ================= */
+  var DOC_STEPS = [
+    { n: 1, t: '계약 서류', items: [['계약서류', '계약서'], ['사업자등록증', '사업자등록증'], ['통장사본', '통장사본'], ['계약보증서', '계약보증서']] },
+    { n: 2, t: '착공 서류', items: [['착공계', '착공계'], ['착공원가계산서', '착공원가계산서'], ['착공사진대지', '착공사진대지'], ['현장대리인계', '현장대리인계'], ['하도급계약서', '하도급계약서']] },
+    { n: 3, t: '변경 서류', items: [['변경계약서', '변경계약서'], ['변경원가계산서', '변경원가계산서']] },
+    { n: 4, t: '정산 서류', items: [['보험료정산서', '보험료 정산내역서'], ['법정관리비정산서', '법정관리비 정산내역서'], ['최종정산내역서', '최종 정산내역서']] },
+    { n: 5, t: '준공 서류', items: [['준공계', '준공계'], ['준공사진대지', '준공사진대지'], ['준공원가계산서', '준공원가계산서'], ['하자보증서', '하자보증서']] },
+    { n: 6, t: '노무청구 서류', items: [['노무비청구', '노무비 청구서'], ['임금대장', '임금대장'], ['납부확인', '건강보험·연금 납부확인']] },
+    { n: 7, t: '대금청구 서류', items: [['대금청구', '대금청구서'], ['세금계산서', '세금계산서'], ['수금확인', '수금 확인']] }
+  ];
+  function stepDoneCount(pid, st) {
+    var n = 0; st.items.forEach(function (it) { if (docDoneOf(pid, it[0])) n++; }); return n;
+  }
+  function overallDocCount(pid) {
+    var n = 0, t = 0;
+    DOC_STEPS.forEach(function (st) { n += stepDoneCount(pid, st); t += st.items.length; });
+    return { n: n, t: t };
+  }
+  function viewProjectDocs() {
+    if (!P.list.length) { $('view').innerHTML = emptyCard('아직 등록된 공사가 없습니다'); return; }
+    var pid = (state.docPid2 && P.byId[state.docPid2]) ? state.docPid2 : pickedPid();
+    setPick(pid);
+    var p = P.byId[pid];
+    var d = overallDocCount(pid);
+    var html = flowStrip('project-documents');
+    html += '<div class="pickbar"><label class="f pickbar-f"><span>공사</span>' + projectSelectHtml('pd-pid', pid) + '</label>' +
+      '<div class="pickbar-acts"><button class="btn btn-line btn-sm" data-act="open-view" data-v="dash-progress" data-pid="' + esc(pid) + '">공사 대시보드</button>' +
+      '<button class="btn btn-solid btn-sm" data-act="doc-print" data-pid="' + esc(pid) + '">검수표 인쇄</button></div></div>';
+    html += '<section class="card"><div class="card-h"><h2>제출서류 진행 <em>' + d.n + '/' + d.t + '</em></h2><span class="r">' + esc(p ? p.name : '') + '</span></div>' +
+      '<div class="card-b"><div class="prog"><i style="width:' + Math.round(d.n / d.t * 100) + '%"></i></div>' +
+      '<div class="vatline" style="margin:10px 0 0"><span>계약 <b>' + fmt(p ? p.contract : 0) + '</b></span>' +
+      '<span>공급가 <b>' + fmt(p ? vatBase(p) : 0) + '</b></span><span>상태 <b>' + esc(p ? p.status : '') + '</b></span>' +
+      '<span>준공 <b>' + esc(p ? p.end : '') + '</b></span></div></div></section>';
+    DOC_STEPS.forEach(function (st) {
+      var n = stepDoneCount(pid, st), full = n === st.items.length;
+      html += '<section class="card step7' + (full ? ' done' : '') + '"><div class="card-h"><h2><span class="stepno">' + st.n + '</span>' + esc(st.t) + '</h2>' +
+        '<span class="r">' + n + '/' + st.items.length + (full ? ' 완료' : ' 확인 필요') + '</span></div><div class="card-b" style="padding-top:4px;padding-bottom:6px">' +
+        st.items.map(function (it) {
+          var on = docDoneOf(pid, it[0]);
+          return '<button class="chk" data-act="doc-toggle" data-k="' + esc(it[0]) + '">' +
+            '<span class="box' + (on ? ' on' : '') + '">' + (on ? '✓' : '') + '</span><span>' + esc(it[1]) + '</span>' +
+            '<em>' + (on ? '완료' : '확인 필요') + '</em></button>';
+        }).join('') + '</div></section>';
+    });
+    html += '<p class="hint" style="padding:10px var(--pad) 0">체크는 공사 상세 ②·⑤의 서류 체크와 같은 장부에 저장됩니다. 검수표 인쇄는 이 공사의 7단계 서류 상태를 A4 한 장으로 출력합니다.</p>';
+    $('view').innerHTML = html;
+    $('pd-pid').addEventListener('change', function (e) { setPick(e.target.value); state.docPid2 = e.target.value; viewProjectDocs(); });
+  }
+  /* 검수표 인쇄 — 인쇄할 때만 #print-sheet 만 보인다 */
+  function printInspect(pid) {
+    var p = P.byId[pid]; if (!p) return;
+    var old = document.getElementById('print-sheet');
+    if (old) old.parentNode.removeChild(old);
+    var el = document.createElement('div');
+    el.id = 'print-sheet';
+    var rows = DOC_STEPS.map(function (st) {
+      return '<tr><td>' + st.n + '. ' + esc(st.t) + '</td><td>' +
+        st.items.map(function (it) { return (docDoneOf(pid, it[0]) ? '☑ ' : '☐ ') + esc(it[1]); }).join(' · ') + '</td>' +
+        '<td>' + stepDoneCount(pid, st) + '/' + st.items.length + '</td></tr>';
+    }).join('');
+    el.innerHTML = '<h1>공사 검수표</h1>' +
+      '<table class="pt"><tr><th>공사명</th><td colspan="2">' + esc(p.name) + '</td></tr>' +
+      '<tr><th>공사번호</th><td>' + esc(p.id) + '</td><th>시공회사</th><td>' + esc(p.group) + '</td></tr>' +
+      '<tr><th>발주처</th><td>' + esc(p.client) + '</td><th>계약금액</th><td>' + fmt(p.contract) + '원 (공급가 ' + fmt(vatBase(p)) + ')</td></tr>' +
+      '<tr><th>공사기간</th><td colspan="3">' + esc(p.start) + ' ~ ' + esc(p.end) + '</td></tr>' +
+      '<tr><th>서류 단계</th><td colspan="3"><table class="pt2">' + rows + '</table></td></tr>' +
+      '<tr><th>검수일</th><td>' + todayISO() + '</td><th>서명</th><td></td></tr></table>' +
+      '<p class="pfoot">도방건설 공사 ERP · 제출서류 7단계 검수표</p>';
+    document.body.appendChild(el);
+    try { window.print(); } catch (e) {}
+    state.printMsg = p.name + ' 검수표를 인쇄했습니다';
+    setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 1500);
+    toast(state.printMsg);
+  }
+
+  /* ================= ⑩ 현장별 지급·노무액 ================= */
+  function viewSettlement() {
+    if (!P.list.length) { $('view').innerHTML = emptyCard('아직 등록된 공사가 없습니다'); return; }
+    var pid = (state.setPid && P.byId[state.setPid]) ? state.setPid : pickedPid();
+    setPick(pid);
+    var p = P.byId[pid];
+    var tab = state.setTab === '노무' ? '노무' : '거래처';
+    var rows = settleRows(pid, tab);
+    var cand = 0, paid = 0;
+    rows.forEach(function (r) { cand += r.cand; paid += r.paid; });
+    var html = flowStrip('settlement');
+    html += '<div class="pickbar"><label class="f pickbar-f"><span>공사</span>' + projectSelectHtml('se-pid', pid) + '</label>' +
+      '<div class="pickbar-acts"><button class="btn btn-line btn-sm" data-act="open-view" data-v="dash-progress" data-pid="' + esc(pid) + '">공사 대시보드</button>' +
+      '<button class="btn btn-line btn-sm" data-act="open-view" data-v="payables">미지급현황</button>' +
+      '<button class="btn btn-line btn-sm" data-act="open-view" data-v="monthly-settlement">월별 지급</button></div></div>';
+    html += '<section class="kpis k3">' +
+      kpi('일보 대조 후보', compact(cand), tab + ' · 확정 일보 기준') +
+      kpi('기지급', compact(paid), '이 공사에 기록된 지급') +
+      kpi('미지급', compact(cand - paid), '후보 − 기지급', true) +
+      '</section>';
+    html += '<div class="segtabs"><button class="segtab' + (tab === '거래처' ? ' on' : '') + '" data-act="se-tab" data-k="거래처">거래처 지급</button>' +
+      '<button class="segtab' + (tab === '노무' ? ' on' : '') + '" data-act="se-tab" data-k="노무">노무비 지급</button></div>';
+    html += '<section class="card"><div class="card-h"><h2>' + esc(p ? p.name : '') + ' <em>' + tab + '</em></h2><span class="r">' + rows.length + '곳 · ' + fmt(cand) + '원</span></div>' +
+      '<div class="rows">';
+    if (!rows.length) html += '<p class="empty">' + tab + ' 후보가 없습니다.<br>투입일보를 확정하면 여기에 자동으로 모입니다.</p>';
+    rows.forEach(function (r, i) {
+      html += '<div class="pay-row"><div class="pay-l"><button class="linkname" data-act="v-open" data-name="' + esc(r.vendor) + '">' + esc(r.vendor) + '</button>' +
+        '<span class="v-s">일보 ' + r.n + '건 · 후보 ' + fmt(r.cand) + ' · 기지급 ' + fmt(r.paid) + '</span></div>' +
+        '<div class="pay-r"><div class="' + (r.due > 0 ? 'v-due' : 'v-paid') + '">' + (r.due > 0 ? fmt(r.due) : '완료') + '</div>' +
+        (r.due > 0 ? '<div class="pay-form"><input id="se-amt-' + i + '" inputmode="numeric" value="' + fmt(r.due) + '" aria-label="' + esc(r.vendor) + ' 지급액">' +
+          '<button class="btn btn-line btn-sm" data-act="se-pay" data-name="' + esc(r.vendor) + '" data-i="' + i + '">지급 확정</button></div>' : '') +
+        '</div></div>';
+    });
+    html += '</div></section>';
+    html += '<p class="hint" style="padding:10px var(--pad) 0">후보는 확정된 투입일보의 ' + (tab === '노무' ? '노무' : '거래처') +
+      ' 금액이고, 지급 확정은 이 공사에 지급 기록을 남깁니다. 거래처 이름을 누르면 사업자등록증·통장사본 카드가 열립니다.</p>';
+    $('view').innerHTML = html;
+    $('se-pid').addEventListener('change', function (e) { setPick(e.target.value); state.setPid = e.target.value; viewSettlement(); });
+  }
+
+  /* ================= ⑪ 월별 지급·노무액 ================= */
+  function viewMonthlySettlement() {
+    var months = monthsWithLogs();
+    var cur = state.msMonth || (months[0] || monthOf(todayISO()));
+    var tab = state.msTab === '노무' ? '노무' : '거래처';
+    var map = {}, order = [];
+    WL.list.forEach(function (w) {
+      if (monthOf(w.date) !== cur) return;
+      var labor = LABOR_KINDS.indexOf(w.kind) >= 0;
+      if (tab === '노무' ? !labor : labor) return;
+      var name = (tab === '노무' && w.kind === '직영 인력') ? (w.item || '직영') : w.vendor;
+      if (!name || name === '투입없음' || name === '직영') return;
+      if (!map[name]) { map[name] = { vendor: name, cand: 0, n: 0 }; order.push(name); }
+      map[name].cand += (w.conf === '확정' && w.amt) ? w.amt : 0; map[name].n++;
+    });
+    var rows = order.map(function (k) {
+      var r = map[k];
+      r.paid = PAY.filter(function (x) { return x.vendor === k && monthOf(x.date) === cur; }).reduce(function (s, x) { return s + (Number(x.amount) || 0); }, 0);
+      var allCand = 0, allPaid = 0;
+      WL.list.forEach(function (w) {
+        var labor = LABOR_KINDS.indexOf(w.kind) >= 0;
+        if (tab === '노무' ? !labor : labor) return;
+        var nm = (tab === '노무' && w.kind === '직영 인력') ? (w.item || '직영') : w.vendor;
+        if (nm === k && w.conf === '확정') allCand += w.amt || 0;
+      });
+      PAY.forEach(function (x) { if (x.vendor === k) allPaid += Number(x.amount) || 0; });
+      r.allDue = allCand - allPaid;
+      return r;
+    });
+    rows.sort(function (a, b) { return b.cand - a.cand; });
+    var cand = 0, paid = 0; rows.forEach(function (r) { cand += r.cand; paid += r.paid; });
+    var html = flowStrip('monthly-settlement');
+    html += '<div class="pickbar"><label class="f pickbar-f"><span>월</span><select id="ms-month">' + months.map(function (m) {
+      return '<option value="' + m + '"' + (cur === m ? ' selected' : '') + '>' + esc(m.replace('-', '년 ') + '월') + '</option>';
+    }).join('') + '</select></label></div>';
+    html += '<section class="kpis k3">' + kpi('월 후보', compact(cand), monthLabel(cur) + ' · ' + tab) +
+      kpi('월 지급', compact(paid), '지급 기록') + kpi('월 차액', compact(cand - paid), '후보 − 지급', true) + '</section>';
+    html += '<div class="segtabs"><button class="segtab' + (tab === '거래처' ? ' on' : '') + '" data-act="ms-tab" data-k="거래처">거래처</button>' +
+      '<button class="segtab' + (tab === '노무' ? ' on' : '') + '" data-act="ms-tab" data-k="노무">노무</button></div>';
+    html += '<section class="card"><div class="card-h"><h2>' + monthLabel(cur) + ' 지급 정리</h2><span class="r">' + rows.length + '곳</span></div>' +
+      '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>거래처</th><th>월 후보</th><th>월 지급</th><th>월 차액</th><th>누적 미지급</th><th>정리</th></tr></thead><tbody>';
+    if (!rows.length) html += '<tr><td colspan="6" class="tbl-empty">이 달에 지급할 ' + tab + ' 후보가 없습니다.</td></tr>';
+    rows.forEach(function (r, i) {
+      html += '<tr><td><button class="linkname" data-act="v-open" data-name="' + esc(r.vendor) + '">' + esc(r.vendor) + '</button></td>' +
+        '<td>' + fmt(r.cand) + '</td><td>' + fmt(r.paid) + '</td><td>' + fmt(r.cand - r.paid) + '</td>' +
+        '<td>' + fmt(Math.max(r.allDue, 0)) + '</td><td>' + (r.paid >= r.cand && r.cand > 0 ? '<span class="cbadge">정리 완료</span>' : '<span class="ubadge">재확인</span>') + '</td></tr>';
+    });
+    html += '</tbody></table></div></section>';
+    html += '<p class="hint" style="padding:10px var(--pad) 0">월 후보는 그 달 확정 일보의 ' + tab + ' 금액, 월 지급은 그 달 지급 기록입니다. 누적 미지급은 전체 기간 후보 − 지급입니다.</p>';
+    $('view').innerHTML = html;
+    $('ms-month').addEventListener('change', function (e) { state.msMonth = e.target.value; viewMonthlySettlement(); });
+  }
+
+  /* ================= ⑫ 미지급현황 ================= */
+  function viewPayables() {
+    var tab = state.payMode === '노무' ? '노무' : '거래처';
+    var rows = payableRows(tab);
+    var acc = 0, paid = 0, dueN = 0;
+    rows.forEach(function (r) { acc += r.acc; paid += r.paid; if (r.due > 0) dueN++; });
+    var html = flowStrip('payables');
+    html += '<section class="kpis">' +
+      kpi('발생액', compact(acc), tab + ' · 확정 일보') +
+      kpi('기지급', compact(paid), '지급 장부') +
+      kpi('미지급 합계', compact(acc - paid), dueN + '곳 미지급', true) +
+      kpi('거래처', fmt(rows.length) + '곳', tab) +
+      '</section>';
+    html += '<div class="segtabs"><button class="segtab' + (tab === '거래처' ? ' on' : '') + '" data-act="pv-tab" data-k="거래처">거래처 미지급</button>' +
+      '<button class="segtab' + (tab === '노무' ? ' on' : '') + '" data-act="pv-tab" data-k="노무">노무 미지급</button></div>';
+    html += '<section class="card"><div class="card-h"><h2>거래처별 미지급</h2><span class="r">' + rows.length + '곳</span></div><div class="rows">';
+    if (!rows.length) html += '<p class="empty">지급 장부가 비어 있습니다.<br>일보를 확정하면 거래처별 미지급이 여기에 모입니다.</p>';
+    rows.forEach(function (r) {
+      html += '<div class="v-row"><button class="v-l" data-act="v-open" data-name="' + esc(r.vendor) + '">' +
+        '<span class="v-n">' + esc(r.vendor) + '</span><span class="v-s">일보 ' + r.n + '건 · 발생 ' + fmt(r.acc) + '</span></button>' +
+        '<div class="v-r"><div class="' + (r.due > 0 ? 'v-due' : 'v-paid') + '">' + (r.due > 0 ? fmt(r.due) : '완료') + '</div>' +
+        '<div class="v-s">기지급 ' + fmt(r.paid) + '</div></div></div>';
+    });
+    html += '</div></section>';
+    html += '<section class="card"><div class="card-h"><h2>공사별 지급 현황</h2><span class="r">후보 · 기지급 · 차액</span></div>' +
+      '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>공사</th><th>후보</th><th>기지급</th><th>차액</th></tr></thead><tbody>';
+    var any = false;
+    P.list.forEach(function (p) {
+      var s = 0, q = 0;
+      settleRows(p.id, tab).forEach(function (r) { s += r.cand; q += r.paid; });
+      if (!s && !q) return;
+      any = true;
+      html += '<tr><td><button class="linkname" data-act="open-view" data-v="settlement" data-pid="' + esc(p.id) + '">' + esc(p.name) + '</button></td>' +
+        '<td>' + fmt(s) + '</td><td>' + fmt(q) + '</td><td>' + fmt(s - q) + '</td></tr>';
+    });
+    if (!any) html += '<tr><td colspan="4" class="tbl-empty">아직 지급 후보가 없습니다.</td></tr>';
+    html += '</tbody></table></div></section>';
+    html += '<p class="hint" style="padding:10px var(--pad) 0">미지급 = 확정 일보 후보 − 지급 장부. 거래처를 누르면 사업자등록증·통장사본 카드가 열립니다.</p>';
+    $('view').innerHTML = html;
+  }
+
+  /* ================= ⑬ 본사관리지출 (3탭) ================= */
+  function hqOf(grp) { return HQ.filter(function (h) { return (h.grp || '본사경비') === grp; }); }
+  function viewHq() {
+    var tab = HQ_GROUPS.indexOf(state.hqTab) >= 0 ? state.hqTab : '본사경비';
+    var cats = HQ_CATS_BY[tab];
+    var list = hqOf(tab);
+    var html = flowStrip('hq');
+    var html2 = '<div class="segtabs">' + HQ_GROUPS.map(function (g) {
+      return '<button class="segtab' + (tab === g ? ' on' : '') + '" data-act="hq-tab" data-k="' + g + '">' + g + '</button>';
+    }).join('') + '</div>';
+    html += html2;
+    var kp = '<section class="kpis k3">' + kpi(tab + ' 합계', compact(list.reduce(function (s, h) { return s + h.amount; }, 0)), list.length + '건') +
+      kpi('이번 달', compact(list.filter(function (h) { return monthOf(h.date) === monthOf(todayISO()); }).reduce(function (s, h) { return s + h.amount; }, 0)), monthLabel(monthOf(todayISO()))) +
+      kpi('본사 전체', compact(HQ.reduce(function (s, h) { return s + h.amount; }, 0)), HQ.length + '건', true) + '</section>';
+    html += kp;
+    html += '<section class="card"><div class="card-h"><h2>' + tab + ' 입력</h2><span class="r">' + cats.join(' · ') + '</span></div><div class="card-b">' +
+      '<div class="f2"><label class="f"><span>날짜</span><input type="date" id="h-date" value="' + todayISO() + '"></label>' +
+      '<label class="f"><span>금액</span><input id="h-amt" inputmode="numeric" placeholder="0"></label></div>' +
+      '<div class="chips" id="h-cat" style="padding-top:0;margin-bottom:9px">' + cats.map(function (c, i) {
+        return '<button class="chip mini" data-act="h-cat" data-c="' + esc(c) + '" aria-pressed="' + (i === 0) + '">' + esc(c) + '</button>';
+      }).join('') + '</div>' +
+      '<label class="f"><span>내용' + (tab === '급여관리' ? ' (성명 포함)' : '') + '</span><input id="h-memo" placeholder="' +
+      (tab === '급여관리' ? '예: 홍길동 12월 급여' : '예: 사무실 월세 12월분') + '"></label>' +
+      '<button class="btn btn-amber btn-block" data-act="hq-add">' + tab + ' 추가</button></div></section>';
+    var byMonth = {};
+    list.forEach(function (h) { (byMonth[monthOf(h.date)] || (byMonth[monthOf(h.date)] = [])).push(h); });
+    var keys = Object.keys(byMonth).sort().reverse();
+    html += '<section class="card"><div class="card-h"><h2>' + tab + ' 내역</h2><span class="r">' + list.length + '건</span></div><div class="rows">';
+    if (!list.length) html += '<p class="empty">' + (tab === '본사경비' ? '아직 입력한 본사지출이 없습니다.' : '아직 입력한 ' + tab + ' 내역이 없습니다.') + '<br>' + (tab === '보험료' ? '산재·고용·건강·연금 보험료를 넣으면 월간 리포트에 반영됩니다.' : (tab === '급여관리' ? '직원 급여를 넣으면 본사지출에 반영됩니다.' : '임대료·차량·식대를 넣으면 월간 리포트에 반영됩니다.')) + '</p>';
+    keys.forEach(function (k) {
+      var sum = 0; byMonth[k].forEach(function (h) { sum += h.amount; });
+      html += '<div class="card-h sub"><h2>' + esc(monthLabel(k)) + '</h2><span class="r num">' + fmt(sum) + '원</span></div>';
+      byMonth[k].forEach(function (h) {
+        html += '<div class="wl-row"><div class="wl-l"><div class="wl-t"><span class="kbadge k-exp">' + esc(h.cat || tab) + '</span><b>' + esc(h.memo || h.cat) + '</b></div>' +
+          '<div class="wl-m">' + esc(h.date) + '</div></div><div class="wl-r"><div class="wl-amt">' + fmt(h.amount) + '</div>' +
+          '<div class="wl-btns"><button class="bill-x" data-act="hq-del" data-id="' + esc(h.id) + '">삭제</button></div></div></div>';
+      });
+    });
+    html += '</div></section>';
+    /* 월간 리포트 (전체 본사지출 + 청구·수금·투입) */
+    var m = monthly(), rows = Object.keys(m).sort();
+    var t = { bill: 0, paid: 0, cost: 0, hq: 0 };
+    rows.forEach(function (k) { t.bill += m[k].bill; t.paid += m[k].paid; t.cost += m[k].cost; t.hq += m[k].hq; });
+    html += '<section class="card"><div class="card-h"><h2>월간 리포트 <em>본사 전체</em></h2><span class="r">청구 · 수금 · 투입 · 본사</span></div>' +
+      '<div class="tbl-wrap report-tbl"><table class="tbl"><thead><tr><th>월</th><th>청구</th><th>수금</th><th>확정투입</th><th>본사지출</th><th>남는돈</th></tr></thead><tbody>';
+    rows.forEach(function (k) {
+      var r = m[k];
+      html += '<tr><td>' + esc(monthLabel(k)) + '</td><td>' + fmt(r.bill) + '</td><td>' + fmt(r.paid) + '</td><td>' + fmt(r.cost) + '</td><td>' + fmt(r.hq) + '</td><td>' + fmt(r.paid - r.cost - r.hq) + '</td></tr>';
+    });
+    html += '</tbody><tfoot><tr><td>합계</td><td>' + fmt(t.bill) + '</td><td>' + fmt(t.paid) + '</td><td>' + fmt(t.cost) + '</td><td>' + fmt(t.hq) + '</td><td>' + fmt(t.paid - t.cost - t.hq) + '</td></tr></tfoot></table></div>' +
+      '<div class="rep">' + rows.map(function (k) {
+        var r = m[k], net = r.paid - r.cost - r.hq;
+        return '<div class="rep-row"><div class="rep-h"><b>' + esc(monthLabel(k)) + '</b><span class="' + (net < 0 ? 'neg' : '') + '">' + fmt(net) + '</span></div>' +
+          '<div class="rep-g"><span>청구<b>' + fmt(r.bill) + '</b></span><span>수금<b>' + fmt(r.paid) + '</b></span>' +
+          '<span>투입<b>' + fmt(r.cost) + '</b></span><span>본사<b>' + fmt(r.hq) + '</b></span></div></div>';
+      }).join('') + '</div>' +
+      '<p class="hint" style="padding:0 13px 12px">남는돈 = 수금 − 확정투입 − 본사지출(단순 계산).</p></section>';
+    $('view').innerHTML = html;
+    $('h-cat').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-c]'); if (!b) return;
+      $('h-cat').querySelectorAll('[data-c]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+    });
+  }
+
+  /* ================= 단가표 관리 ================= */
+  function priceFormHtml() {
+    var ed = state.prEdit ? PRICE.filter(function (x) { return x.id === state.prEdit; })[0] : null;
+    return '<div class="card-b" style="border-bottom:1px solid var(--line2)"><div class="f3"><label class="f"><span>품명</span><input id="pr-name" value="' + (ed ? esc(ed.name) : '') + '" placeholder="예: 덤프트럭"></label>' +
+      '<label class="f"><span>규격</span><input id="pr-spec" value="' + (ed ? esc(ed.spec) : '') + '" placeholder="예: 15ton"></label>' +
+      '<label class="f"><span>단가</span><input id="pr-price" inputmode="numeric" value="' + (ed && ed.price ? fmt(ed.price) : '') + '" placeholder="0"></label></div>' +
+      '<label class="f"><span>항목 (일보 7종)</span><select id="pr-kind">' + KINDS.map(function (k) {
+        return '<option value="' + esc(k) + '"' + (ed && ed.kind === k ? ' selected' : '') + '>' + esc(k) + '</option>';
+      }).join('') + '</select></label>' +
+      '<div class="form-actions"><button class="btn btn-solid" data-act="pr-add">' + (ed ? '단가 수정 저장' : '단가 추가') + '</button>' +
+      (ed ? '<button class="btn btn-line" data-act="pr-cancel">취소</button>' : '') + '</div></div>';
+  }
+  function priceListHtml() {
+    var html = '<div class="rows">';
+    if (!PRICE.length) html += '<p class="empty">등록된 단가가 없습니다.<br>품명·규격·단가를 넣으면 투입일보 「자주 쓰는 품목」에 바로 뜹니다.</p>';
+    PRICE.forEach(function (x) {
+      html += '<div class="wl-row"><div class="wl-l"><div class="wl-t"><span class="kbadge ' + KC[x.kind] + '">' + esc(x.kind) + '</span><b>' + esc(x.name) + '</b></div>' +
+        '<div class="wl-m">' + (x.spec ? esc(x.spec) + ' · ' : '') + '단가표</div></div>' +
+        '<div class="wl-r"><div class="wl-amt">' + fmt(x.price) + '</div>' +
+        '<div class="wl-btns"><button class="bill-x" data-act="pr-edit" data-id="' + esc(x.id) + '">수정</button>' +
+        '<button class="bill-x" data-act="pr-del" data-id="' + esc(x.id) + '">삭제</button></div></div></div>';
+    });
+    return html + '</div>';
+  }
+  function viewPrices() {
+    var html = flowStrip('prices');
+    html += '<section class="kpis k3">' + kpi('단가표', fmt(PRICE.length) + '건', '품명·규격·단가') +
+      kpi('자주 쓰는 품목', fmt(PRICE.length) + '개', '일보 칩에 노출') +
+      kpi('7개 항목', '7종', '자재·폐기물·장비·인력·업체·경비', false) + '</section>';
+    html += '<section class="card"><div class="card-h"><h2>단가 추가·수정</h2><span class="r"><button class="btn btn-line btn-sm" data-act="pr-toggle">' +
+      (state.showPrice ? '접기' : '추가·수정') + '</button></span></div>' + (state.showPrice ? priceFormHtml() : '') + priceListHtml() + '</section>';
+    html += '<p class="hint" style="padding:10px var(--pad) 0">단가표는 투입일보 「자주 쓰는 품목」 칩과 연결됩니다. 거래처별 지급은 「미지급현황」에서 봅니다.</p>';
+    $('view').innerHTML = html;
   }
 
   /* ================= actions ================= */
@@ -6084,6 +7174,87 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
 
     switch (act) {
       case 'go-wl': go('worklog'); break;
+      case 'menu-open': state.menuOpen = true; renderNav(); break;
+      case 'menu-close': state.menuOpen = false; renderNav(); break;
+      case 'open-view': {
+        var ov = el.getAttribute('data-v');
+        var opid = el.getAttribute('data-pid');
+        if (ov && navOf(ov)) { moveTo(ov, opid); }
+        break;
+      }
+      case 'detail': {
+        var dpid0 = el.getAttribute('data-pid');
+        if (dpid0 && P.byId[dpid0]) { setPick(dpid0); openDetail(dpid0); }
+        break;
+      }
+      case 'pg-only': state.progOnly = !state.progOnly; viewProgress(); break;
+      case 'pg-hide': state.progHideEnd = !state.progHideEnd; viewProgress(); break;
+      case 'mi-need': state.minNeed = !state.minNeed; viewMonthlyInputs(); break;
+      case 'mi-hide': state.minHideEmpty = !state.minHideEmpty; viewMonthlyInputs(); break;
+      case 'mi-month-pick': state.minMonth = el.getAttribute('data-m'); viewMonthlyInputs(); break;
+      case 'ph2-tag': state.phTag = el.getAttribute('data-k'); viewPhotos(); break;
+      case 'stmt-toggle': state.stmtForm = !state.stmtForm; viewStatements(); break;
+      case 'stmt-add': {
+        var spid = $('st-pid') ? $('st-pid').value : '';
+        if (!spid) { toast('공사를 골라 주세요'); break; }
+        var svendor = $('st-vendor') ? $('st-vendor').value.trim() : '';
+        var samt = Number(digits($('st-amt') ? $('st-amt').value : '')) || 0;
+        if (!svendor) { toast('거래처를 넣어 주세요'); break; }
+        if (!samt) { toast('금액을 넣어 주세요'); break; }
+        var st = { id: 'ST-' + Date.now().toString(36) + Math.floor(Math.random() * 90 + 10), pid: spid, vendor: svendor, date: ($('st-date') && $('st-date').value) || todayISO(), amount: samt, note: $('st-note') ? $('st-note').value.trim() : '' };
+        if (put('stmt:' + st.id, st)) {
+          STMT.unshift(st); STMT.sort(function (a, b) { return String(a.date) < String(b.date) ? 1 : -1; });
+          stampSaved(); state.stmtForm = false; state.stmtPid = spid; viewStatements();
+          toast(svendor + ' 명세서 ' + fmt(samt) + '원을 접수했어요');
+        }
+        break;
+      }
+      case 'stmt-del': {
+        confirmTap(el, 'stdel-' + id, function () {
+          drop('stmt:' + id); put('stmtd:' + id, { id: id, d: 1 });
+          STMT = STMT.filter(function (x) { return x.id !== id; });
+          viewStatements(); toast('명세서를 지웠어요');
+        });
+        break;
+      }
+      case 'doc-print': printInspect(el.getAttribute('data-pid') || state.docPid2); break;
+      case 'se-tab': state.setTab = el.getAttribute('data-k') === '노무' ? '노무' : '거래처'; viewSettlement(); break;
+      case 'se-pay': {
+        var seName = el.getAttribute('data-name');
+        var seIdx = el.getAttribute('data-i');
+        var seAmt = Number(digits($('se-amt-' + seIdx) ? $('se-amt-' + seIdx).value : '')) || 0;
+        if (!seAmt) { toast('지급액을 넣어 주세요'); break; }
+        confirmTap(el, 'sepay-' + seName + seIdx, function () {
+          var pidSe = state.setPid || pickedPid();
+          var pay = { id: 'PAY-' + Date.now().toString(36) + Math.floor(Math.random() * 90 + 10), vendor: seName, pid: pidSe, date: todayISO(), amount: seAmt, note: '현장별 지급 확정' };
+          if (put('pay:' + pay.id, pay)) { PAY.unshift(pay); stampSaved(); viewSettlement(); toast(seName + ' ' + fmt(seAmt) + '원 지급 확정'); }
+        });
+        break;
+      }
+      case 'ms-tab': state.msTab = el.getAttribute('data-k') === '노무' ? '노무' : '거래처'; viewMonthlySettlement(); break;
+      case 'pv-tab': state.payMode = el.getAttribute('data-k') === '노무' ? '노무' : '거래처'; viewPayables(); break;
+      case 'hq-tab': state.hqTab = el.getAttribute('data-k'); viewHq(); break;
+      case 'vendor-save': {
+        var vnm = state.sheet && state.sheet.kind === 'vendor' ? state.sheet.id : '';
+        if (!vnm) break;
+        var rec = vendorRec(vnm);
+        rec.name = vnm;
+        if ($('v-bizno')) rec.bizNo = $('v-bizno').value.trim();
+        if ($('v-account')) rec.account = $('v-account').value.trim();
+        if ($('v-contact')) rec.contact = $('v-contact').value.trim();
+        if ($('v-memo')) rec.memo = $('v-memo').value.trim();
+        if (saveVendorRec(rec)) { renderSheet(); toast(vnm + ' 거래처 정보를 저장했어요'); }
+        break;
+      }
+      case 'vendor-file-del': {
+        var vnm2 = state.sheet && state.sheet.kind === 'vendor' ? state.sheet.id : '';
+        if (!vnm2) break;
+        var kk = el.getAttribute('data-k');
+        var rec2 = vendorRec(vnm2);
+        rec2[kk] = null;
+        if (saveVendorRec(rec2)) { renderSheet(); toast('첨부를 지웠어요'); }
+        break;
+      }
       case 'reset': {
         confirmTap(el, 'reset-all', function () {
           var keys = [];
@@ -6197,7 +7368,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
         });
         break;
       }
-      case 'pr-toggle': state.showPrice = !state.showPrice; viewVendors(); break;
+      case 'pr-toggle': state.showPrice = !state.showPrice; if (state.view === 'prices') viewPrices(); else viewVendors(); break;
       case 'pr-add': {
         var nm = $('pr-name').value.trim(), sp = $('pr-spec').value.trim(), pr = Number(digits($('pr-price').value)) || 0;
         if (!nm) { toast('품명을 입력해 주세요'); break; }
@@ -6206,41 +7377,42 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
           var px = PRICE.filter(function (x) { return x.id === state.prEdit; })[0];
           if (px) {
             px.name = nm; px.spec = sp; px.price = pr; px.kind = kind;
-            if (put('pr:' + px.id, px)) { stampSaved(); state.prEdit = null; viewVendors(); toast('단가를 고쳤어요'); }
+            if (put('pr:' + px.id, px)) { stampSaved(); state.prEdit = null; if (state.view === 'prices') viewPrices(); else viewVendors(); toast('단가를 고쳤어요'); }
           }
           break;
         }
         var item = { id: 'PRU-' + Date.now().toString(36), name: nm, spec: sp, price: pr, kind: kind };
-        if (put('pr:' + item.id, item)) { PRICE.push(item); stampSaved(); viewVendors(); toast('단가를 추가했어요'); }
+        if (put('pr:' + item.id, item)) { PRICE.push(item); stampSaved(); if (state.view === 'prices') viewPrices(); else viewVendors(); toast('단가를 추가했어요'); }
         break;
       }
-      case 'pr-edit': state.prEdit = id; state.showPrice = true; viewVendors(); break;
-      case 'pr-cancel': state.prEdit = null; viewVendors(); break;
+      case 'pr-edit': state.prEdit = id; state.showPrice = true; if (state.view === 'prices') viewPrices(); else viewVendors(); break;
+      case 'pr-cancel': state.prEdit = null; if (state.view === 'prices') viewPrices(); else viewVendors(); break;
       case 'pr-del': {
         var pz = PRICE.filter(function (x) { return x.id === id; })[0];
         confirmTap(el, 'prdel-' + id, function () {
           if (pz) { if (pz.id.indexOf('PRU-') === 0) drop('pr:' + pz.id); else put('prd:' + pz.id, { id: pz.id, d: 1 }); }
           PRICE = PRICE.filter(function (x) { return x.id !== id; });
-          viewVendors(); toast('단가를 지웠어요');
+          if (state.view === 'prices') viewPrices(); else viewVendors(); toast('단가를 지웠어요');
         });
         break;
       }
       case 'hq-add': {
         var amt2 = Number(digits($('h-amt').value)) || 0;
         if (!amt2) { toast('금액을 입력해 주세요'); break; }
-        var cat = '기타';
+        var grp = HQ_GROUPS.indexOf(state.hqTab) >= 0 ? state.hqTab : '본사경비';
+        var cat = HQ_CATS_BY[grp][0];
         $('h-cat').querySelectorAll('[data-c]').forEach(function (x) { if (x.getAttribute('aria-pressed') === 'true') cat = x.getAttribute('data-c'); });
-        var h = { id: 'HQ-' + Date.now().toString(36), date: $('h-date').value || todayISO(), cat: cat, amount: amt2, memo: $('h-memo').value.trim() };
+        var h = { id: 'HQ-' + Date.now().toString(36), date: $('h-date').value || todayISO(), grp: grp, cat: cat, amount: amt2, memo: $('h-memo').value.trim() };
         if (put('hq:' + h.id, h)) {
           HQ.unshift(h); HQ.sort(function (a, b) { return a.date < b.date ? 1 : -1; });
-          stampSaved(); viewHq(); toast('본사지출을 기록했어요');
+          stampSaved(); viewHq(); toast(grp + ' ' + fmt(amt2) + '원을 기록했어요');
         }
         break;
       }
       case 'hq-del': {
         var hq = HQ.filter(function (x) { return x.id === id; })[0];
         confirmTap(el, 'hqdel-' + id, function () {
-          drop('hq:' + id);
+          drop('hq:' + id); put('hqd:' + id, { id: id, d: 1 });
           HQ = HQ.filter(function (x) { return x.id !== id; });
           viewHq(); toast('지출을 지웠어요');
         });
@@ -6255,6 +7427,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
         if (put('doc:' + dpid, { pid: dpid, v: d })) {
           stampSaved();
           if (state.sheet && state.sheet.kind === 'detail') { renderSheet(); render(); }
+          else if (state.view === 'project-documents') { viewProjectDocs(); }
           else viewDocs();
         }
         break;
@@ -6262,7 +7435,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
       case 'ph-open': openSheet('photo', id); break;
       case 'ph-del': {
         confirmTap(el, 'phdel-' + id, function () {
-          drop('ph:' + id);
+          drop('ph:' + id); put('phd:' + id, { id: id, d: 1 });
           PH = PH.filter(function (x) { return x.id !== id; });
           closeSheet(); render(); toast('사진을 지웠어요');
         });
@@ -6444,10 +7617,10 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
           p.bills.push({ date: p.settle.date || todayISO(), amount: left, paidDate: '', paid: 0, note: '보험료 정산 반영 최종 대금청구' });
           state.claimEdit = null;
           var moved = false;
-          if (p.status === '대금청구예정' || p.status === '진행중') { p.status = '청구완료'; moved = true; }
+          if (!isEnded(p) && p.status !== '대금청구') { p.status = '대금청구'; moved = true; }
           p.settle.applied = { date: todayISO(), amount: left };
           saveProject(p); renderSheet(); render();
-          toast('최종 대금청구 ' + fmt(left) + '원을 청구 이력에 넣었어요' + (moved ? ' · 상태 청구완료' : ''));
+          toast('최종 대금청구 ' + fmt(left) + '원을 청구 이력에 넣었어요' + (moved ? ' · 상태 대금청구' : ''));
         });
         break;
       }
@@ -6467,12 +7640,12 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
         if (!a && !pd) { toast('청구금액이나 입금액을 넣어 주세요'); break; }
         p.bills.push({ date: $('b-date').value || '', amount: a, paidDate: $('b-pdate').value || '', paid: pd, note: $('b-note').value.trim() });
         var moved = false, done = false;
-        if (p.status === '대금청구예정' && a > 0) { p.status = '청구완료'; moved = true; }
-        if ((p.status === '청구완료' || moved) && billed(p) > 0 && ar(p) <= 0) { p.status = '준공완료'; done = true; }
+        if (a > 0 && !isEnded(p) && p.status !== '대금청구') { p.status = '대금청구'; moved = true; }
+        if ((p.status === '대금청구' || moved) && billed(p) > 0 && ar(p) <= 0) { p.status = '종료'; done = true; }
         saveProject(p);
         state.billForm = false;
         renderSheet(); render();
-        toast(done ? '저장 · 상태를 "준공완료"로 바꿨어요' : (moved ? '저장 · 상태를 "청구완료"로 바꿨어요' : '청구·수금 이력을 저장했어요'));
+        toast(done ? '저장 · 상태를 "종료"로 바꿨어요' : (moved ? '저장 · 상태를 "대금청구"로 바꿨어요' : '청구·수금 이력을 저장했어요'));
         break;
       }
       case 'bill-paid': {
@@ -6481,11 +7654,11 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
         if (!bill) break;
         bill.paid = bill.amount; bill.paidDate = todayISO();
         var auto = false;
-        if (p.status === '청구완료' || p.status === '대금청구예정') {
-          if (ar(p) <= 0) { p.status = '준공완료'; auto = true; } else p.status = '청구완료';
+        if (p.status === '대금청구' || p.status === '준공제출') {
+          if (ar(p) <= 0) { p.status = '종료'; auto = true; } else p.status = '대금청구';
         }
         saveProject(p); renderSheet(); render();
-        toast(auto ? '수금 완료 — 상태를 "준공완료"로 바꿨어요' : '입금을 기록했어요');
+        toast(auto ? '수금 완료 — 상태를 "종료"로 바꿨어요' : '입금을 기록했어요');
         break;
       }
       case 'bill-del': {
@@ -6673,6 +7846,13 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
         var cf = e.target.files && e.target.files[0];
         if (cf) chgFileChosen(cf);
         e.target.value = '';
+        return;
+      }
+      if (tid2 === 'vf-biz' || tid2 === 'vf-bank') {
+        var vf = e.target.files && e.target.files[0];
+        e.target.value = '';
+        if (!vf) return;
+        vendorFileChosen(state.sheet.id, tid2 === 'vf-biz' ? 'biz' : 'bank', vf);
         return;
       }
       if (tid2 !== 'r-efile' && tid2 !== 'r-sfile') return;
