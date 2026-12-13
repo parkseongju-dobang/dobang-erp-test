@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#0B416E">
-<title>도방건설 ERP v2 · 샘플 테스트</title>
+<title>도방건설 ERP v2 · 빈 상태 테스트</title>
 <style>
 /* =====================================================================
    도방 공사 ERP — design system v2
@@ -196,6 +196,24 @@ h1,h2,h3{margin:0;line-height:1.3;letter-spacing:-.02em}
 .linkbtn{color:var(--faint);font-size:11px;text-decoration:underline;text-underline-offset:2px}
 .linkbtn:hover{color:var(--rose)}
 .empty{padding:30px 18px;text-align:center;color:var(--muted);font-size:12.5px;line-height:1.7}
+/* 빈 상태(0건) 안내 */
+.empty-hero{text-align:center;padding:34px 22px 26px}
+.empty-hero .eh-art{
+  width:52px;height:52px;margin:0 auto 13px;border-radius:16px;display:grid;place-items:center;
+  background:var(--blueS);color:var(--blue);border:1px solid var(--line);
+}
+.empty-hero .eh-art svg{width:26px;height:26px}
+.empty-hero h2{font-size:15px;font-weight:750;letter-spacing:-.02em;margin-bottom:7px}
+.empty-hero p{font-size:12.5px;line-height:1.7;color:var(--muted);margin-bottom:15px}
+.empty-hero .btn-block{max-width:320px;margin:0 auto}
+.empty-hero .eh-hint{font-size:11px;color:var(--faint);margin:14px 0 0}
+.eh-inline{text-align:center;padding:20px 16px}
+.eh-inline b{font-size:14px;font-weight:700;display:block;margin-bottom:4px}
+.eh-inline p{margin:0 0 12px}
+.q-empty{
+  margin:9px 0 0;font-size:11.5px;line-height:1.65;color:var(--faint);
+  background:var(--paper2);border:1px dashed var(--line);border-radius:10px;padding:9px 11px;
+}
 
 /* buttons */
 .btn{
@@ -995,11 +1013,11 @@ table.tbl thead th{border-bottom:1px solid var(--line);box-shadow:0 1px 0 var(--
   <aside class="side">
     <div class="side-brand">
       <span class="dbmark" aria-hidden="true"><img class="dbimg" src="data:image/png;base64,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" alt="" width="92" height="69"></span>
-      <div><b>주식회사 도방건설</b><span>ERP v2 · 샘플 데이터</span></div>
+      <div><b>주식회사 도방건설</b><span>ERP v2 · 빈 상태 테스트</span></div>
     </div>
     <nav class="side-nav" id="side-nav" aria-label="전체 메뉴"></nav>
     <div class="side-foot">
-      <b>샘플 데이터 · 실제 계약 정보 없음</b>
+      <b>빈 상태 테스트 · 실제 계약·거래처 정보 없음</b>
       입력한 내용은 이 기기에만 저장됩니다.
     </div>
   </aside>
@@ -1038,8 +1056,8 @@ table.tbl thead th{border-bottom:1px solid var(--line);box-shadow:0 1px 0 var(--
 
 <div class="toast" id="toast" role="status" hidden></div>
 
-<script id="seed" type="application/json">[{"id":"TST-01","group":"도방직영","seq":1,"name":"샘터로 보도정비공사","client":"A구청","partner":"도방건설","manager":"","base":182000000,"change":0,"contract":182000000,"contractDate":"2026-02-18","start":"2026-03-02","end":"2026-06-30","status":"준공완료","bills":[{"date":"2026-06-05","amount":182000000,"paidDate":"2026-07-10","paid":182000000,"note":"준공금 정산"}],"docs":"준공계·하자보증서 제출 완료","memo":[],"workType":"도로","ctype":"입찰"},{"id":"TST-02","group":"직영외","seq":2,"name":"샘터로 하수관로 정비공사","client":"A구청","partner":"한결토건(주)","manager":"","base":264000000,"change":0,"contract":264000000,"contractDate":"2026-09-08","start":"2026-09-21","end":"2026-12-20","status":"진행중","bills":[{"date":"2026-11-12","amount":100000000,"paidDate":"2026-11-28","paid":100000000,"note":"1차 기성"}],"docs":"","memo":[{"d":"2026-11-28","t":"1차 기성 1억 입금 확인"}],"workType":"하수도","ctype":"입찰"},{"id":"TST-03","group":"협력사A","seq":3,"name":"B교육청 앞 보도블록 교체공사","client":"B교육청","partner":"도방건설","manager":"","base":96500000,"change":0,"contract":96500000,"contractDate":"2026-09-14","start":"2026-09-28","end":"2026-11-30","status":"대금청구예정","bills":[],"docs":"","memo":[{"d":"2026-11-30","t":"준공 후 대금청구서 작성 예정"}],"workType":"포장","ctype":"수의계약"},{"id":"TST-04","group":"협력사B","seq":4,"name":"C시청 뒤편 도로포장 보수공사","client":"C시청","partner":"도방건설","manager":"","base":148300000,"change":0,"contract":148300000,"contractDate":"2026-08-21","start":"2026-09-01","end":"2026-10-15","status":"청구완료","bills":[{"date":"2026-10-15","amount":148300000,"paidDate":"2026-11-05","paid":70000000,"note":"일부 입금"}],"docs":"대금청구서 10-15 제출 · 잔금 미입금","memo":[],"workType":"포장","ctype":"입찰"},{"id":"TST-05","group":"도방직영","seq":5,"name":"C시청 어린이공원 진입로 정비","client":"C시청","partner":"도방건설","manager":"","base":42000000,"change":0,"contract":42000000,"contractDate":"2026-10-26","start":"2026-11-09","end":"2026-12-08","status":"진행중","bills":[{"date":"2026-11-20","amount":20000000,"paidDate":"2026-11-27","paid":20000000,"note":"1차 기성"}],"docs":"","memo":[],"workType":"포장","ctype":"수의계약"},{"id":"TST-06","group":"직영외","seq":6,"name":"A구청 관내 차선도색 연간단가공사","client":"A구청","partner":"대원건설(주)","manager":"","base":330000000,"change":0,"contract":330000000,"contractDate":"2026-10-01","start":"2026-10-12","end":"2027-02-28","status":"진행중","bills":[{"date":"2026-10-30","amount":110000000,"paidDate":"2026-11-14","paid":110000000,"note":"1차 기성"}],"docs":"","memo":[],"workType":"유지보수","ctype":"단가계약"},{"id":"TST-07","group":"협력사A","seq":7,"name":"B교육청 운동장 배수로 정비","client":"B교육청","partner":"도방건설","manager":"","base":58700000,"change":0,"contract":58700000,"contractDate":"2026-07-13","start":"2026-07-27","end":"2026-08-28","status":"준공완료","bills":[{"date":"2026-08-20","amount":58700000,"paidDate":"2026-09-05","paid":58700000,"note":"준공금"}],"docs":"준공계 제출 완료","memo":[],"workType":"하수도","ctype":"수의계약"},{"id":"TST-08","group":"협력사B","seq":8,"name":"C시청 옆 골목길 하수도 준설공사","client":"C시청","partner":"도방건설","manager":"","base":27400000,"change":0,"contract":27400000,"contractDate":"2026-08-26","start":"2026-09-07","end":"2026-09-30","status":"청구완료","bills":[{"date":"2026-09-18","amount":27400000,"paidDate":"2026-10-02","paid":20000000,"note":"일부 입금"}],"docs":"","memo":[],"workType":"하수도","ctype":"수의계약"},{"id":"TST-09","group":"도방직영","seq":9,"name":"샘터지구 도로 배수시설 보수","client":"A구청","partner":"도방건설","manager":"","base":74200000,"change":0,"contract":74200000,"contractDate":"2026-11-02","start":"2026-11-16","end":"2026-12-31","status":"중지","bills":[],"docs":"","memo":[{"d":"2026-12-02","t":"주민 민원으로 공정 중단, 재개 일정 미정"}],"workType":"도로","ctype":"수의계약"},{"id":"TST-10","group":"직영외","seq":10,"name":"B교육청 담장·경계석 정비공사","client":"B교육청","partner":"서한산업","manager":"","base":63800000,"change":0,"contract":63800000,"contractDate":"2026-10-19","start":"2026-11-02","end":"2026-12-15","status":"대금청구예정","bills":[],"docs":"","memo":[],"workType":"유지보수","ctype":"수의계약"}]</script>
-<script id="seed2" type="application/json">{"worklogs":[{"pid":"TST-02","date":"2026-12-09","kind":"인건비","vendor":"대성인력(4)","item":"보통인부","spec":"1인/일","price":165000.0,"qty":4.0,"amt":660000.0,"conf":"확정","note":"","task":"관로 부설","s":1,"id":"W-0001"},{"pid":"TST-02","date":"2026-12-08","kind":"장비비","vendor":"동해중기","item":"굴삭기 06W","spec":"","price":750000.0,"qty":1.0,"amt":750000.0,"conf":"확정","note":"","task":"터파기","s":1,"id":"W-0002"},{"pid":"TST-02","date":"2026-12-05","kind":"자재비","vendor":"우리자재","item":"아스콘 표층(재생)","spec":"t","price":78000.0,"qty":30.0,"amt":2340000.0,"conf":"확정","note":"","task":"노면 복구","s":1,"id":"W-0003"},{"pid":"TST-02","date":"2026-12-02","kind":"외주비","vendor":"한빛포장","item":"관로 되메우기 및 다짐","spec":"","price":3800000.0,"qty":1.0,"amt":3800000.0,"conf":"미확정","note":"","task":"되메우기","s":1,"id":"W-0004"},{"pid":"TST-06","date":"2026-12-10","kind":"자재비","vendor":"한빛포장","item":"차선도색(백색)","spec":"m","price":3200.0,"qty":1200.0,"amt":3840000.0,"conf":"확정","note":"","task":"차선도색","s":1,"id":"W-0005"},{"pid":"TST-06","date":"2026-12-06","kind":"장비비","vendor":"부산살수","item":"살수차","spec":"","price":380000.0,"qty":1.0,"amt":380000.0,"conf":"확정","note":"","task":"노면 청소","s":1,"id":"W-0006"},{"pid":"TST-06","date":"2026-11-25","kind":"인건비","vendor":"대성인력(4)","item":"보통인부","spec":"1인/일","price":165000.0,"qty":3.0,"amt":495000.0,"conf":"확정","note":"","task":"포장 보조","s":1,"id":"W-0007"},{"pid":"TST-06","date":"2026-11-18","kind":"자재비","vendor":"우리자재","item":"아스콘 표층(재생)","spec":"t","price":78000.0,"qty":40.0,"amt":3120000.0,"conf":"확정","note":"","task":"포장","s":1,"id":"W-0008"},{"pid":"TST-06","date":"2026-11-10","kind":"장비비","vendor":"동해중기","item":"미니굴삭기 03W","spec":"","price":650000.0,"qty":1.0,"amt":650000.0,"conf":"확정","note":"","task":"절삭","s":1,"id":"W-0009"},{"pid":"TST-05","date":"2026-12-03","kind":"자재비","vendor":"세경철물","item":"경계석(보도)","spec":"m","price":18000.0,"qty":60.0,"amt":1080000.0,"conf":"확정","note":"","task":"경계석 설치","s":1,"id":"W-0010"},{"pid":"TST-05","date":"2026-11-28","kind":"장비비","vendor":"동해중기","item":"덤프트럭 15t","spec":"","price":780000.0,"qty":2.0,"amt":1560000.0,"conf":"확정","note":"","task":"자재 반입","s":1,"id":"W-0011"},{"pid":"TST-05","date":"2026-11-22","kind":"인건비","vendor":"대성인력(4)","item":"보통인부","spec":"1인/일","price":165000.0,"qty":2.0,"amt":330000.0,"conf":"미확정","note":"","task":"진입로 정비","s":1,"id":"W-0012"},{"pid":"TST-03","date":"2026-11-26","kind":"자재비","vendor":"세경철물","item":"경계석(보도)","spec":"m","price":18000.0,"qty":90.0,"amt":1620000.0,"conf":"확정","note":"","task":"보도 경계석","s":1,"id":"W-0013"},{"pid":"TST-03","date":"2026-11-19","kind":"인건비","vendor":"대성인력(4)","item":"보통인부","spec":"1인/일","price":165000.0,"qty":6.0,"amt":990000.0,"conf":"확정","note":"","task":"보도블록 교체","s":1,"id":"W-0014"},{"pid":"TST-03","date":"2026-11-12","kind":"장비비","vendor":"부산살수","item":"살수차","spec":"","price":380000.0,"qty":1.0,"amt":380000.0,"conf":"확정","note":"","task":"먼지 억제","s":1,"id":"W-0015"},{"pid":"TST-01","date":"2026-06-20","kind":"자재비","vendor":"우리자재","item":"아스콘 표층(재생)","spec":"t","price":78000.0,"qty":120.0,"amt":9360000.0,"conf":"확정","note":"","task":"보도 포장","s":1,"id":"W-0016"},{"pid":"TST-01","date":"2026-05-14","kind":"장비비","vendor":"동해중기","item":"굴삭기 06W","spec":"","price":750000.0,"qty":2.0,"amt":1500000.0,"conf":"확정","note":"","task":"기층 정리","s":1,"id":"W-0017"},{"pid":"TST-10","date":"2026-12-07","kind":"인건비","vendor":"대성인력(4)","item":"보통인부","spec":"1인/일","price":165000.0,"qty":4.0,"amt":660000.0,"conf":"확정","note":"","task":"담장 철거","s":1,"id":"W-0018"},{"pid":"TST-10","date":"2026-12-01","kind":"장비비","vendor":"동해중기","item":"덤프트럭 15t","spec":"","price":780000.0,"qty":1.0,"amt":780000.0,"conf":"확정","note":"","task":"폐기물 반출","s":1,"id":"W-0019"},{"pid":"TST-04","date":"2026-10-08","kind":"외주비","vendor":"한빛포장","item":"도로포장 보수(외주)","spec":"","price":5200000.0,"qty":1.0,"amt":5200000.0,"conf":"확정","note":"","task":"노면 보수","s":1,"id":"W-0020"}],"prices":[{"id":"PR-01","name":"미니굴삭기 03W","spec":"","price":650000,"kind":"장비비"},{"id":"PR-02","name":"굴삭기 06W","spec":"","price":750000,"kind":"장비비"},{"id":"PR-03","name":"덤프트럭 15t","spec":"","price":780000,"kind":"장비비"},{"id":"PR-04","name":"아스콘 표층(재생)","spec":"t","price":78000,"kind":"자재비"},{"id":"PR-05","name":"경계석(보도)","spec":"m","price":18000,"kind":"자재비"},{"id":"PR-06","name":"차선도색(백색)","spec":"m","price":3200,"kind":"자재비"},{"id":"PR-07","name":"보통인부","spec":"1인/일","price":165000,"kind":"인건비"},{"id":"PR-08","name":"살수차","spec":"","price":380000,"kind":"장비비"}],"hq":[]}</script>
+<script id="seed" type="application/json">[]</script>
+<script id="seed2" type="application/json">{"worklogs":[],"prices":[],"hq":[]}</script>
 <script>
 /* 도방 공사 ERP v2 — 현장·일보·원가·자금 */
 (function () {
@@ -1050,6 +1068,9 @@ table.tbl thead th{border-bottom:1px solid var(--line);box-shadow:0 1px 0 var(--
   var EXTRA = JSON.parse(document.getElementById('seed2').textContent);
   var PREFIX = 'dp-erp-v1:';
   var IDX = PREFIX + 'index';
+  /* 데이터 세대 값 — 올리면 예전 시드 데이터에서 남은 저장분만 지우고
+     사용자가 새로 등록한 공사·일보는 그대로 둔다. */
+  var INIT_VER = '2026-12-13-empty.1';
   var GROUPS = ['도방직영', '직영외', '협력사A', '협력사B'];
   var GL = { '도방직영': '도방', '직영외': '직영외', '협력사A': '협력A', '협력사B': '협력B' };
   var STATUSES = ['진행중', '대금청구예정', '청구완료', '준공완료', '중지'];
@@ -1059,39 +1080,10 @@ table.tbl thead th{border-bottom:1px solid var(--line);box-shadow:0 1px 0 var(--
   var KIND_OLD = { '인건비': '직영 인력', '장비비': '장비', '자재비': '자재', '외주비': '외주업체', '경비': '경비' };
   var LABOR_KINDS = ['직영 인력', '외주 인력', '외주업체'];
   var CREW_KINDS = ['직영 인력', '외주 인력'];
-  var CREW_DIRECT = ['김반장', '이반장'];
+  var CREW_DIRECT = []; /* 직영 인력 성명 — 처음에는 비어 있고 「+ 인력 추가」로 채운다 */
   /* 7개 항목별 자주 쓰는 품목 (단가표에 없는 항목은 기본 단가 — 고쳐 쓸 수 있음) */
   var KIND_ITEMS = {
-    '자재': [
-      { label: '아스콘표층', price: 93000 }, { label: '아스콘기층', price: 78000 },
-      { label: '골재', price: 15000 }, { label: '유제', price: 220000 },
-      { label: '경계석', price: 0 }, { label: '레미콘', price: 0 }
-    ],
-    '폐기물': [
-      { label: '폐기물 반출', price: 0 }, { label: '폐기물 처리', price: 0 }, { label: '건설폐기물', price: 0 }
-    ],
-    '장비': [
-      { label: '미니035', price: 650000 }, { label: '굴삭기03W', price: 650000 },
-      { label: '굴삭기06W', price: 750000 }, { label: '덤프트럭15ton', price: 650000 },
-      { label: '콤비롤러', price: 600000 }, { label: '살수차', price: 380000 },
-      { label: '미니파쇄기', price: 1200000 }, { label: '청소차', price: 800000 }
-    ],
-    '직영 인력': [
-      { label: '반장', price: 220000 }, { label: '기능공', price: 250000 },
-      { label: '보통인부', price: 165000 }, { label: '신호수', price: 160000 }
-    ],
-    '외주 인력': [
-      { label: '반장', price: 220000 }, { label: '용역사무실', price: 0 },
-      { label: '기능공', price: 250000 }, { label: '보통인부', price: 165000 }
-    ],
-    '외주업체': [
-      { label: '포장 외주', price: 0 }, { label: '관로 부설', price: 0 },
-      { label: '철거 외주', price: 0 }, { label: '기타 외주', price: 0 }
-    ],
-    '경비': [
-      { label: '아침', price: 0 }, { label: '간식', price: 0 }, { label: '주차/통행', price: 0 },
-      { label: '안전용품', price: 0 }, { label: '기타 경비', price: 0 }
-    ]
+    '자재': [], '폐기물': [], '장비': [], '직영 인력': [], '외주 인력': [], '외주업체': [], '경비': []
   };
   var DOC_START = ['계약서류', '착공계', '안전·보험'];
   var DOC_END = ['준공계', '대금청구', '노무비청구'];
@@ -1226,6 +1218,35 @@ table.tbl thead th{border-bottom:1px solid var(--line);box-shadow:0 1px 0 var(--
     var hh = h % 12; if (hh === 0) hh = 12;
     var el = $('save-stamp');
     if (el) el.textContent = ampm + ' ' + hh + ':' + String(d.getMinutes()).padStart(2, '0') + ' 저장';
+  }
+  /* 데이터 세대가 바뀌었을 때 한 번만 도는 정리.
+     - 새 빌드에 들어 있는 공사(SEED)와 사용자가 등록한 공사(index + p:NEW-…)만 남긴다.
+     - 그 밖의 p:(예전 시드 공사의 저장분), 일보 저장분 w:·삭제표시 wd:는 지운다.
+     - 인력·단가·본사지출·사진·서류는 손대지 않는다. */
+  function migrateSeeds() {
+    if (readJSON(PREFIX + 'init_ver') === INIT_VER) return false;
+    var keep = {}, idx = readJSON(IDX);
+    SEED.forEach(function (p) { if (p && p.id) keep[p.id] = 1; });
+    if (Array.isArray(idx)) idx.forEach(function (id) { if (id) keep[id] = 1; });
+    var kill = [];
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (!k || k.indexOf(PREFIX) !== 0) continue;
+        var rest = k.slice(PREFIX.length);
+        if (rest.indexOf('p:') === 0) {
+          if (!keep[rest.slice(2)]) kill.push(k);
+        } else if (rest.indexOf('wd:') === 0) {
+          kill.push(k);
+        } else if (rest.indexOf('w:') === 0) {
+          var v = readJSON(k);
+          if (!v || !v.pid || !keep[v.pid]) kill.push(k);
+        }
+      }
+    } catch (e) {}
+    kill.forEach(function (k) { removeKey(k); });
+    writeJSON(PREFIX + 'init_ver', INIT_VER);
+    return true;
   }
 
   /* ================= data ================= */
@@ -1710,7 +1731,7 @@ table.tbl thead th{border-bottom:1px solid var(--line);box-shadow:0 1px 0 var(--
   var VIEW_BACK = { dash: '총괄', projects: '공사 목록', worklog: '일보 목록', sites: '현장 집계', vendors: '거래처 목록', hq: '본사 지출', docs: '서류·사진' };
   var VIEW_META = {
     dash: ['총괄 현황', '계약 · 청구 · 수금 · 투입 · 차액'],
-    projects: ['공사현황 및 상세', '샘플 10건 · 검색 · 청구·수금 · 서류 · 일보'],
+    projects: ['공사현황 및 상세', '공사 검색 · 청구·수금 · 서류 · 일보'],
     worklog: ['현장 투입일보', '하루치 품목 여러 줄 · 오전 미확정 · 오후 확정'],
     sites: ['현장별 투입현황', '계약 · 적용액 · 투입 · 원가율 비교'],
     vendors: ['거래처 지급·미지급', '발생액 자동집계 · 원터치 지급 · 단가표'],
@@ -1765,7 +1786,17 @@ table.tbl thead th{border-bottom:1px solid var(--line);box-shadow:0 1px 0 var(--
     if (it.kind === 'collect') return '미수 <b>' + fmt(it.ar) + '</b>원 · ' + md(lastBillDate(p)) + ' 청구 후 ' + Math.abs(it.d) + '일';
     return '준공 ' + md(p.end) + ' · ' + won;
   }
+  function emptyHeroHtml() {
+    return '<section class="card empty-hero">' +
+      '<div class="eh-art">' + ico('clip') + '</div>' +
+      '<h2>아직 등록된 공사가 없습니다</h2>' +
+      '<p>계약서를 보고 공사를 하나 등록하면<br>착공세팅 → 투입일보 → 변경 → 정산 순서로 진행할 수 있어요.</p>' +
+      '<button class="btn btn-amber btn-block" data-act="new-project">+ 새 공사 등록</button>' +
+      '<p class="eh-hint">일보·단가표·인력은 공사를 등록한 뒤에 채워집니다. 처음 상태로 되돌리려면 <button class="linkbtn" data-act="reset">데이터 초기화</button></p>' +
+      '</section>';
+  }
   function viewDash() {
+    if (!P.list.length) { $('view').innerHTML = emptyHeroHtml(); return; }
     var t = kpiAll();
     var rate = t.billed > 0 ? Math.round(t.paid / t.billed * 100) : 0;
     var html = '<section class="kpis">' +
@@ -1842,7 +1873,7 @@ table.tbl thead th{border-bottom:1px solid var(--line);box-shadow:0 1px 0 var(--
     rc += '</div></section>';
 
     html += '<div class="dash-2col"><div>' + dday + grp + '</div><div>' + chart + rc + '</div></div>';
-    html += '<p class="hint" style="padding:16px var(--pad) 0">샘플 데이터 테스트 화면입니다 · 공사 10건 · 투입일보 20건 · 단가표 8건. 실제 계약·거래처·일보 자료는 들어 있지 않으며, 고친 내용은 이 기기에만 저장됩니다. · <button class="linkbtn" data-act="reset">데이터 초기화</button></p>';
+    html += '<p class="hint" style="padding:16px var(--pad) 0">공사 ' + fmt(t.n) + '건 · 투입일보 ' + fmt(WL.list.length) + '건 기준이며, 고친 내용은 이 기기에만 저장됩니다. · <button class="linkbtn" data-act="reset">데이터 초기화</button></p>';
     $('view').innerHTML = html;
   }
 
@@ -1859,7 +1890,7 @@ table.tbl thead th{border-bottom:1px solid var(--line);box-shadow:0 1px 0 var(--
     return '<span class="row-tag ' + cls + '">완료</span>';
   }
   var RANK = { '대금청구예정': 0, '진행중': 1, '청구완료': 2, '중지': 3, '준공완료': 4 };
-  var GKEY = { '도방직영': 'navy', '직영외': 'teal', '신우토건': 'violet', '광평산업개발': 'amber' };
+  var GKEY = { '도방직영': 'navy', '직영외': 'teal', '협력사A': 'violet', '협력사B': 'amber' };
   var GCOLORS = ['navy', 'teal', 'violet', 'amber'];
   function gkey(g) {
     if (GKEY[g]) return GKEY[g];
@@ -1926,6 +1957,7 @@ table.tbl thead th{border-bottom:1px solid var(--line);box-shadow:0 1px 0 var(--
   function viewProjects() {
     var html = '<div class="srch"><span>' + ico('search') + '</span>' +
       '<input id="pq" type="search" placeholder="공사명 · 발주처 · 협력사 검색" value="' + esc(state.q) + '" autocomplete="off" aria-label="검색"></div>';
+    html += '<div class="quick"><button class="btn btn-amber" data-act="new-project">+ 새 공사 등록</button></div>';
     html += '<div class="toolbar"><div class="chips" id="chips-g"></div><div class="chips" id="chips-s"></div>' +
       '<div class="list-meta"><span id="pcount">—</span><select id="psort" aria-label="정렬">' +
       '<option value="urgent">급한 순</option><option value="amount">금액 큰 순</option>' +
@@ -1966,7 +1998,11 @@ table.tbl thead th{border-bottom:1px solid var(--line);box-shadow:0 1px 0 var(--
   function renderProjectRows() {
     var list = visible(), total = 0;
     list.forEach(function (p) { total += p.contract; });
-    $('prows').innerHTML = list.length ? list.map(projectRow).join('') : '<p class="empty">조건에 맞는 공사가 없습니다.<br>검색어나 필터를 풀어 보세요.</p>';
+    $('prows').innerHTML = list.length ? list.map(projectRow).join('')
+      : (P.list.length ? '<p class="empty">조건에 맞는 공사가 없습니다.<br>검색어나 필터를 풀어 보세요.</p>'
+        : '<div class="empty-hero"><div class="eh-art">' + ico('clip') + '</div><h2>아직 등록된 공사가 없습니다</h2>' +
+          '<p>공사를 하나 등록하면 여기에 쌓입니다.</p>' +
+          '<button class="btn btn-amber btn-block" data-act="new-project">+ 새 공사 등록</button></div>');
     $('pcount').textContent = list.length + '건 · ' + fmt(total) + '원';
   }
 
@@ -2009,18 +2045,8 @@ table.tbl thead th{border-bottom:1px solid var(--line);box-shadow:0 1px 0 var(--
     return Object.keys(names).sort(function (a, b) { return a.localeCompare(b, 'ko'); });
   }
   /* ================= 직영·외주 인력 명단 ================= */
-  /* 「현장관리 프로그램」 인건비사용원장(2026-11·12)에 실제로 오른 성명·일당·팀.
-     김반장·이반장은 사내 직영, 나머지 일용 인력과 인력팀은 외주 인력으로 둔다.
-     여기 없는 사람은 「+ 인력 추가」로 넣고 이 기기에 저장해 계속 쓴다. */
-  var CREW_BASE = [
-    { name: '김반장', price: 165000, group: '직영 인력' },
-    { name: '이반장', price: 180000, group: '직영 인력' },
-    { name: '박기사', price: 200000, group: '외주 인력' },
-    { name: '최기사', price: 170000, group: '외주 인력' },
-    { name: '정반장', price: 175000, group: '외주 인력' },
-    { name: '강기사', price: 210000, group: '외주 인력' },
-    { name: '한용역', price: 150000, group: '외주 인력' }
-  ];
+  /* 직영·외주 인력 명단 — 처음에는 비어 있다. 「+ 인력 추가」로 넣은 사람만 이 기기에 저장된다. */
+  var CREW_BASE = [];
   function crewExtras() {
     return scan('crew:').filter(function (x) { return x && x.name; })
       .sort(function (a, b) { return (a.ts || 0) - (b.ts || 0); });
@@ -2107,8 +2133,23 @@ table.tbl thead th{border-bottom:1px solid var(--line);box-shadow:0 1px 0 var(--
     var a = dr.pend ? 0 : draftAmt(dr);
     return '+ 이 품목 담기' + (a ? ' · ' + fmt(a) + '원' : '');
   }
+  /* 자주 쓰는 품목 칩 = 단가표에 넣은 그 항목 품목 + 기본 품목(지금은 비어 있음) */
+  function kindChips(dr) {
+    var out = [], seen = {};
+    function add(name, spec, price) {
+      var label = String(name || '').replace(/\s+/g, ' ').trim();
+      if (!label) return;
+      var key = label + '|' + String(spec || '');
+      if (seen[key]) return;
+      seen[key] = 1;
+      out.push({ label: label, price: Number(price) || 0 });
+    }
+    PRICE.forEach(function (x) { if (x.kind === dr.kind) add(x.name, x.spec, x.price); });
+    (KIND_ITEMS[dr.kind] || []).forEach(function (x) { add(x.label, '', x.price); });
+    return out;
+  }
   function quickChipsHtml(dr) {
-    return (KIND_ITEMS[dr.kind] || []).map(function (x) {
+    return kindChips(dr).map(function (x) {
       return '<button class="chip qchip" data-act="wl-item" data-v="' + esc(x.label) + '" data-price="' + (x.price || 0) + '" aria-pressed="' + (String(dr.item || '').trim() === x.label) + '">' +
         esc(x.label) + (x.price ? '<em>' + compact(x.price) + '</em>' : '') + '</button>';
     }).join('');
@@ -2142,14 +2183,18 @@ table.tbl thead th{border-bottom:1px solid var(--line);box-shadow:0 1px 0 var(--
         }).join('') + '</div>';
     }
     var people = nameChipsHtml(dr);
+    var isCrew = CREW_KINDS.indexOf(kind) >= 0;
+    var items = quickChipsHtml(dr);
     return '<div class="qcard">' +
       '<div class="qcard-h"><b>' + esc(kind) + ' 빠른 입력</b>' +
       '<button class="q-close" data-act="wl-close-kind">입력 닫기</button></div>' +
       '<div class="qcard-b">' +
       '<div class="fld-lab q-lab">자주 쓰는 품목</div>' +
-      '<div class="chips qchips" id="w-ichips">' + quickChipsHtml(dr) + '</div>' +
-      (people ? '<div class="fld-lab q-lab">이름·팀 빠른 선택 <button class="q-mini" data-act="crew-open">+ 인력 추가</button></div>' +
-        '<div class="chips qchips" id="wl-names">' + people + '</div>' +
+      (items ? '<div class="chips qchips" id="w-ichips">' + items + '</div>'
+        : '<p class="q-empty" id="w-ichips">아직 품목이 없습니다 · 아래에 직접 입력하거나 「거래처」의 단가표에 넣어 두면 여기에 나옵니다</p>') +
+      (isCrew ? '<div class="fld-lab q-lab">이름·팀 빠른 선택 <button class="q-mini" data-act="crew-open">+ 인력 추가</button></div>' +
+        (people ? '<div class="chips qchips" id="wl-names">' + people + '</div>'
+          : '<p class="q-empty" id="wl-names">아직 등록된 인력이 없습니다 · 「+ 인력 추가」로 이름과 일당을 넣으세요</p>') +
         (state.crewGroup === kind ? crewAddHtml() : '') : '') +
       '<label class="f"><span>품목 / 내용</span><input id="w-item" list="dl-item" value="' + esc(dr.item) + '" placeholder="예: 아스콘표층, 굴삭기03W, 반장" autocomplete="off"></label>' +
       '<div class="wl-nums">' +
@@ -2421,6 +2466,11 @@ table.tbl thead th{border-bottom:1px solid var(--line);box-shadow:0 1px 0 var(--
   function viewWorklog() {
     ensureWlDraft();
     var html = '';
+    if (!P.list.length) {
+      html += '<section class="card"><div class="card-b eh-inline"><b>공사를 먼저 등록해 주세요</b>' +
+        '<p class="hint">투입일보는 공사에 붙습니다. 공사를 하나 등록하면 이 화면에서 바로 입력할 수 있어요.</p>' +
+        '<button class="btn btn-amber" data-act="new-project">+ 새 공사 등록</button></div></section>';
+    }
     html += '<section class="card wl-card" style="margin-top:12px"><div class="card-h"><h2>투입내역 <em>하루치 품목</em></h2>' +
       '<div class="wltoggle" id="wl-viewtoggle">' +
       '<button data-act="wl-view" data-v="order" aria-pressed="' + (state.wlView !== 'kind') + '">입력 순서</button>' +
@@ -2805,6 +2855,10 @@ table.tbl thead th{border-bottom:1px solid var(--line);box-shadow:0 1px 0 var(--
       html += '<div class="card-b" style="border-bottom:1px solid var(--line2)"><div class="f3"><label class="f"><span>품명</span><input id="pr-name" value="' + (ed ? esc(ed.name) : '') + '" placeholder="예: 덤프트럭"></label>' +
         '<label class="f"><span>규격</span><input id="pr-spec" value="' + (ed ? esc(ed.spec) : '') + '" placeholder="예: 15ton"></label>' +
         '<label class="f"><span>단가</span><input id="pr-price" inputmode="numeric" value="' + (ed && ed.price ? fmt(ed.price) : '') + '" placeholder="0"></label></div>' +
+        '<label class="f"><span>항목 (일보 7종)</span><select id="pr-kind">' + KINDS.map(function (k) {
+          var on = ed ? ed.kind === k : false;
+          return '<option value="' + esc(k) + '"' + (on ? ' selected' : '') + '>' + esc(k) + '</option>';
+        }).join('') + '</select></label>' +
         '<div class="form-actions"><button class="btn btn-solid" data-act="pr-add">' + (ed ? '단가 수정 저장' : '단가 추가') + '</button>' +
         (ed ? '<button class="btn btn-line" data-act="pr-cancel">취소</button>' : '') + '</div></div>';
     }
@@ -2820,6 +2874,21 @@ table.tbl thead th{border-bottom:1px solid var(--line);box-shadow:0 1px 0 var(--
     html += '</div></section>';
     html += '<p class="hint" style="padding:10px var(--pad) 0">발생액은 확정 처리된 투입일보만 모은 값입니다. 「지급 완료」는 남은 금액 전액을 오늘 날짜로 기록하며, 거래처를 열면 일부 지급·취소도 할 수 있습니다.</p>';
     $('view').innerHTML = html;
+    /* 품명을 치면 항목(7종)을 이름으로 어림잡아 골라 둔다 — 사용자가 직접 고르면 그선 유지 */
+    var pn = $('pr-name'), pk = $('pr-kind');
+    if (pn && pk) {
+      pn.addEventListener('input', function () {
+        if (!pk.getAttribute('data-touched')) pk.value = guessKind(pn.value);
+      });
+      pk.addEventListener('change', function () { pk.setAttribute('data-touched', '1'); });
+    }
+  }
+  /* 품명으로 일보 7개 항목 어림잡기 */
+  function guessKind(nm) {
+    var s = String(nm || '');
+    if (/미니|굴삭|덤프|롤러|지게차|파쇄|청소차|휘니|마카덤|운반|중기|트럭|살수|로더|크레인|천공|절단/.test(s)) return '장비';
+    if (/폐기물|폐기|잔토|반출/.test(s)) return '폐기물';
+    return '자재';
   }
 
   /* ================= hq ================= */
@@ -3382,7 +3451,7 @@ table.tbl thead th{border-bottom:1px solid var(--line);box-shadow:0 1px 0 var(--
       '<h2 class="d-name" id="sheet-title">새 공사 등록</h2>' +
       '<p class="d-client">① 구분(관급·사급)부터 넣고, 계약서 → 원가계산서 → 변경 → 정산 순으로 이어집니다.</p>' +
       '<label class="f"><span>공사명 *</span><input type="text" id="n-name" placeholder="예: 2027년 상반기 보도정비공사"></label>' +
-      '<label class="f"><span>발주처 *</span><input type="text" id="n-client" placeholder="예: 서구청"></label>' +
+      '<label class="f"><span>발주처 *</span><input type="text" id="n-client" placeholder="예: A구청"></label>' +
       '<div class="f2"><label class="f"><span>구분</span><select id="n-supply">' + typopts + '</select></label>' +
       '<label class="f"><span>회사 구분</span><select id="n-group">' + opts + '</select></label></div>' +
       '<div class="f2"><label class="f"><span>진행상태</span><select id="n-status">' + sopts + '</select></label>' +
@@ -3391,7 +3460,7 @@ table.tbl thead th{border-bottom:1px solid var(--line);box-shadow:0 1px 0 var(--
       '<div class="f2"><label class="f"><span>계약일</span><input type="date" id="n-cdate" value="' + todayISO() + '"></label>' +
       '<label class="f"><span>착공일 *</span><input type="date" id="n-start" value="' + todayISO() + '"></label></div>' +
       '<div class="f2"><label class="f"><span>준공일 *</span><input type="date" id="n-end" value="' + todayISO() + '"></label>' +
-      '<label class="f"><span>협력사 (직영외)</span><input type="text" id="n-partner" placeholder="예: 신우토건"></label></div>' +
+      '<label class="f"><span>협력사 (직영외)</span><input type="text" id="n-partner" placeholder="예: 협력사A"></label></div>' +
       '<label class="f"><span>메모</span><textarea id="n-memo" placeholder="계약 조건, 담당자 등"></textarea></label>' +
       '<label class="pendck"><input type="checkbox" id="n-short"><span>단기·무계약 (계약서·원가계산서 생략) — 총액만 등록</span></label>' +
       '<div class="form-actions"><button class="btn btn-line" data-act="new-cancel">취소</button><button class="btn btn-solid" data-act="new-save">등록</button></div>';
@@ -3639,7 +3708,7 @@ table.tbl thead th{border-bottom:1px solid var(--line);box-shadow:0 1px 0 var(--
       case 'pr-add': {
         var nm = $('pr-name').value.trim(), sp = $('pr-spec').value.trim(), pr = Number(digits($('pr-price').value)) || 0;
         if (!nm) { toast('품명을 입력해 주세요'); break; }
-        var kind = /미니|굴삭|덤프|롤러|지게차|파쇄|청소차|휘니|마카덤|운반|중기|트럭/.test(nm) ? '장비' : '자재';
+        var kind = ($('pr-kind') && KINDS.indexOf($('pr-kind').value) >= 0) ? $('pr-kind').value : guessKind(nm);
         if (state.prEdit) {
           var px = PRICE.filter(function (x) { return x.id === state.prEdit; })[0];
           if (px) {
@@ -3727,6 +3796,8 @@ table.tbl thead th{border-bottom:1px solid var(--line);box-shadow:0 1px 0 var(--
       case 'start-confirm': {
         if (!p) break;
         p.agent = p.agent || { name: '', phone: '' };
+        if ($('ag-name')) p.agent.name = $('ag-name').value.trim();
+        if ($('ag-phone')) p.agent.phone = $('ag-phone').value.trim();
         if (!p.agent.name) { toast('현장대리인 성명을 넣고 확정해 주세요'); var an = $('ag-name'); if (an) an.focus(); break; }
         p.startOk = true; p.startDate = todayISO();
         saveProject(p); renderSheet(); render();
@@ -4053,6 +4124,7 @@ table.tbl thead th{border-bottom:1px solid var(--line);box-shadow:0 1px 0 var(--
     var last = sessionStorage.getItem('wl-last');
     if (last) state.wlPid = last;
   } catch (e) {}
+  migrateSeeds();
   loadAll();
   bind();
   render();
