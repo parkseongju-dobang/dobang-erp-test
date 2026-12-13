@@ -758,6 +758,7 @@ button:focus-visible,.chip:focus-visible,.tab:focus-visible,.kind:focus-visible,
 .ct-b[hidden]{display:none}
 .ct-drop{border:1px solid var(--line);border-radius:12px;background:var(--paper2);padding:11px}
 .ct-drop .filebox{background:var(--paper);border-color:var(--line)}
+.ct-drop textarea#n-paste{min-height:112px}
 .ct-split{margin:-4px 0 12px}
 .ct-split b{color:var(--ink2);font-weight:700}
 .ct-msg{margin-top:9px;border-radius:10px;padding:9px 11px;font-size:11.5px;line-height:1.65;background:var(--paper);border:1px solid var(--line);color:var(--ink2)}
@@ -3155,7 +3156,7 @@ table.tbl thead th{border-bottom:1px solid var(--line);box-shadow:0 1px 0 var(--
       '<label class="f"><span>준공일</span><input type="date" id="cr-end" value="' + esc(p.end || '') + '"></label></div>' +
       '<button class="btn btn-solid btn-block" data-act="contract-apply">계약서 내용 반영</button>' +
       fileBox('cfile', p.cfile) +
-      '<p class="hint" style="margin:6px 0 0">외부 서버 연동 시 계약서 PDF 자동 읽기 지원 — 지금은 위 입력칸에 넣고 [계약서 내용 반영]을 누르면 바로 적용됩니다.</p></section>';
+      '<p class="hint" style="margin:6px 0 0">새 공사 등록에서 계약서 파일을 올리면 공사명·발주처·금액·날짜를 자동으로 읽습니다 — 여기서는 위 금액·기간을 고쳐 [계약서 내용 반영]을 누르면 바로 적용됩니다.</p></section>';
   }
   function feeFieldsHtml(obj) {
     return '<div class="ins-grid">' + FEE_ITEMS.map(function (it) {
