@@ -3755,19 +3755,64 @@ table.tbl thead th{border-bottom:1px solid var(--line);box-shadow:0 1px 0 var(--
       }
       return out;
     }
-    function inflateStr(str, fmt) {
-      if (typeof DecompressionStream === 'undefined' || typeof Response === 'undefined' || typeof Blob === 'undefined') {
-        return Promise.resolve(null);
-      }
+    /* 압축을 풀어 본다. {ok, text} — ok 면 압축은 풀렸다는 뜻(글자가 아닐 수 있음). */
+    function strToBytes(str) {
       var u8 = new Uint8Array(str.length);
       for (var i = 0; i < str.length; i++) u8[i] = str.charCodeAt(i) & 0xff;
-      try {
-        var ds = new DecompressionStream(fmt || 'deflate');
-        var stream = new Blob([u8]).stream().pipeThrough(ds);
-        return new Response(stream).arrayBuffer().then(function (ab) {
-          return bytesToStr(new Uint8Array(ab));
-        })['catch'](function () { return null; });
-      } catch (e) { return Promise.resolve(null); }
+      return u8;
+    }
+    function looksText(t) {
+      return !!t && /BT[\s\S]{0,200000}?ET|beginbfchar|beginbfrange/.test(t);
+    }
+    function inflateBytes(u8, fmt) {
+      return new Promise(function (resolve) {
+        if (typeof DecompressionStream === 'undefined' || typeof Response === 'undefined' || typeof Blob === 'undefined') {
+          resolve(null);
+          return;
+        }
+        try {
+          var ds = new DecompressionStream(fmt || 'deflate');
+          var stream = new Blob([u8]).stream().pipeThrough(ds);
+          new Response(stream).arrayBuffer().then(function (ab) {
+            resolve(bytesToStr(new Uint8Array(ab)));
+          })['catch'](function () { resolve(null); });
+        } catch (e) { resolve(null); }
+      });
+    }
+    /* 스트림 끝에 붙은 줄바꿈·여분 바이트 때문에 브라우저 압축 해제가 실패하는 일이 있어
+       끝을 한두 바이트씩 줄여 가며 시도한다. */
+    function streamCandidates(str) {
+      var out = [str];
+      var trimmed = str.replace(/[\r\n\t ]+$/, '');
+      if (trimmed && trimmed !== str) out.push(trimmed);
+      if (str.length < 400000) {
+        for (var c = 1; c <= 3; c++) {
+          if (str.length > c) out.push(str.slice(0, str.length - c));
+        }
+      }
+      return out;
+    }
+    function tryInflate(str, fmt) {
+      var cands = streamCandidates(str);
+      var i = 0;
+      function step() {
+        if (i >= cands.length) return Promise.resolve({ ok: false, text: null });
+        var cand = cands[i++];
+        return inflateBytes(strToBytes(cand), fmt).then(function (out) {
+          if (out === null) return step();
+          return { ok: true, text: out };
+        });
+      }
+      return step();
+    }
+    function streamText(s) {
+      return tryInflate(s, 'deflate').then(function (r) {
+        if (r.ok) return looksText(r.text) ? r.text : null;
+        return tryInflate(s, 'deflate-raw').then(function (r2) {
+          if (r2.ok && looksText(r2.text)) return r2.text;
+          return looksText(s) ? s : null;
+        });
+      });
     }
     function hexToUnicode(h) {
       var s = '';
@@ -3868,17 +3913,12 @@ table.tbl thead th{border-bottom:1px solid var(--line);box-shadow:0 1px 0 var(--
       var bin = bytesToStr(u8);
       var streams = pdfStreams(bin);
       if (!streams.length) return Promise.resolve('');
-      var jobs = streams.map(function (s) {
-        return inflateStr(s, 'deflate').then(function (t) {
-          if (t) return t;
-          return inflateStr(s, 'deflate-raw');
-        }).then(function (t) {
-          if (t) return t;
-          return /BT[\s\S]{0,20000}ET|beginbfchar|beginbfrange/.test(s) ? s : null;
-        });
-      });
+      var jobs = streams.map(function (s) { return streamText(s); });
       return Promise.all(jobs).then(function (parts) {
         var map = {}, keep = [];
+        streams.forEach(function (s) {
+          if (/beginbfchar|beginbfrange/.test(s)) cmapFrom(s, map);
+        });
         parts.forEach(function (t) {
           if (!t) return;
           if (/beginbfchar|beginbfrange/.test(t)) { cmapFrom(t, map); keep.push(t); return; }
