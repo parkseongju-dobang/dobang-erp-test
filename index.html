@@ -742,6 +742,32 @@ button:focus-visible,.chip:focus-visible,.tab:focus-visible,.kind:focus-visible,
 
 .pendck{display:flex;align-items:center;gap:6px;font-size:10.5px;color:var(--muted);margin:0 0 10px;cursor:pointer;letter-spacing:-.01em}
 .pendck input{width:15px;height:15px;accent-color:var(--amber);flex:0 0 auto}
+
+/* 새 공사 등록 — ① 계약서 유무 · 자동 읽기 */
+.ct-step{margin-bottom:18px}
+.ct-modes{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+@media (max-width:520px){.ct-modes{grid-template-columns:1fr}}
+.ct-mode{display:flex;flex-direction:column;gap:3px;text-align:left;background:var(--paper);border:1.5px solid var(--line);border-radius:12px;padding:12px 13px;cursor:pointer;transition:border-color .12s,background .12s}
+.ct-mode b{font-size:12.5px;font-weight:750;color:var(--ink)}
+.ct-mode span{font-size:10.5px;color:var(--muted);line-height:1.5}
+.ct-mode:hover{border-color:var(--blue);background:var(--blueS)}
+.ct-mode[aria-pressed="true"]{border-color:var(--blue);background:var(--blueS);box-shadow:0 0 0 3px rgba(31,106,168,.13)}
+.ct-mode[aria-pressed="true"] b{color:var(--blue-ink)}
+.ct-mode[aria-pressed="true"] span{color:var(--ink2)}
+.ct-b{display:inline-block;margin-left:5px;padding:1px 5px;border-radius:5px;background:var(--emeraldS);color:var(--emerald);font-size:9.5px;font-weight:750;letter-spacing:0;vertical-align:1px}
+.ct-b[hidden]{display:none}
+.ct-drop{border:1px solid var(--line);border-radius:12px;background:var(--paper2);padding:11px}
+.ct-drop .filebox{background:var(--paper);border-color:var(--line)}
+.ct-split{margin:-4px 0 12px}
+.ct-split b{color:var(--ink2);font-weight:700}
+.ct-msg{margin-top:9px;border-radius:10px;padding:9px 11px;font-size:11.5px;line-height:1.65;background:var(--paper);border:1px solid var(--line);color:var(--ink2)}
+.ct-msg[hidden]{display:none}
+.ct-msg b{font-weight:750}
+.ct-msg.ok{background:var(--emeraldS);border-color:var(--emerald);color:var(--ink2)}
+.ct-msg.ok b{color:var(--emerald)}
+.ct-msg.info{background:var(--blueS);border-color:var(--blue);color:var(--ink2)}
+.ct-msg.warn{background:var(--amberS);border-color:var(--amberL);color:var(--ink2)}
+.ct-msg.warn b{color:var(--amber)}
 .pendbadge{font-size:9.5px;font-weight:800;padding:2px 6px;border-radius:5px;background:var(--amberS);color:var(--amber);border:1px solid var(--amberL);white-space:nowrap}
 .crewcell{display:inline-flex;align-items:center;flex:0 0 auto}
 .crew-x{width:19px;height:34px;border:none;background:transparent;color:var(--faint);font-size:9.5px;padding:0 0 0 2px;line-height:1}
@@ -3443,49 +3469,702 @@ table.tbl thead th{border-bottom:1px solid var(--line);box-shadow:0 1px 0 var(--
       '<div class="bill-m">입금 ' + (b.paidDate ? md(b.paidDate) : '—') + ' · <span class="num">' + fmt(b.paid) + '</span>원' + (b.note ? ' · ' + esc(b.note) : '') + '</div></div>';
   }
 
-  function renderNew() {
-    var opts = GROUPS.map(function (g) { return '<option value="' + esc(g) + '">' + esc(g) + '</option>'; }).join('');
-    var sopts = STATUSES.map(function (s) { return '<option value="' + esc(s) + '"' + (s === '진행중' ? ' selected' : '') + '>' + esc(s) + '</option>'; }).join('');
-    var typopts = SUPPLY_TYPES.map(function (t) { return '<option value="' + t + '"' + (t === '관급' ? ' selected' : '') + '>' + t + '</option>'; }).join('');
-    $('sheet-body').innerHTML =
-      '<h2 class="d-name" id="sheet-title">새 공사 등록</h2>' +
-      '<p class="d-client">① 구분(관급·사급)부터 넣고, 계약서 → 원가계산서 → 변경 → 정산 순으로 이어집니다.</p>' +
-      '<label class="f"><span>공사명 *</span><input type="text" id="n-name" placeholder="예: 2027년 상반기 보도정비공사"></label>' +
-      '<label class="f"><span>발주처 *</span><input type="text" id="n-client" placeholder="예: A구청"></label>' +
-      '<div class="f2"><label class="f"><span>구분</span><select id="n-supply">' + typopts + '</select></label>' +
-      '<label class="f"><span>회사 구분</span><select id="n-group">' + opts + '</select></label></div>' +
-      '<div class="f2"><label class="f"><span>진행상태</span><select id="n-status">' + sopts + '</select></label>' +
-      '<label class="f"><span>하도급률 (%)</span><input type="text" inputmode="numeric" id="n-rate" value="95"></label></div>' +
-      '<label class="f"><span>계약금액 (원, 부가세 포함) *</span><input type="text" inputmode="numeric" id="n-amount" placeholder="0"></label>' +
-      '<div class="f2"><label class="f"><span>계약일</span><input type="date" id="n-cdate" value="' + todayISO() + '"></label>' +
-      '<label class="f"><span>착공일 *</span><input type="date" id="n-start" value="' + todayISO() + '"></label></div>' +
-      '<div class="f2"><label class="f"><span>준공일 *</span><input type="date" id="n-end" value="' + todayISO() + '"></label>' +
-      '<label class="f"><span>협력사 (직영외)</span><input type="text" id="n-partner" placeholder="예: 협력사A"></label></div>' +
-      '<label class="f"><span>메모</span><textarea id="n-memo" placeholder="계약 조건, 담당자 등"></textarea></label>' +
-      '<label class="pendck"><input type="checkbox" id="n-short"><span>단기·무계약 (계약서·원가계산서 생략) — 총액만 등록</span></label>' +
-      '<div class="form-actions"><button class="btn btn-line" data-act="new-cancel">취소</button><button class="btn btn-solid" data-act="new-save">등록</button></div>';
+  /* ================= 계약서 자동 읽기 (계약서 → 입력칸) =================
+     전자계약서(PDF) · TXT · JSON · 붙여넣은 텍스트에서
+     공사명 · 발주처 · 관급/사급 · 계약금액 · 계약일 · 착공일 · 준공일을 읽는다.
+     글자가 그림인 스캔본은 읽지 못하므로 안내 문구를 띄운다. */
+  var CT = (function () {
+    var LBL_NAME = ['공사명', '공사건명', '건명', '계약명', '계약건명', '사업명', '용역명', '공사제목'];
+    var LBL_CLIENT = ['수요기관', '발주처', '발주기관', '발주자', '계약기관', '계약담당기관', '도급인', '도급자', '발주청'];
+    var LBL_AMOUNT = ['계약금액', '도급금액', '계약총금액', '총계약금액', '계약총액', '총금액', '총액', '금액'];
+    var LBL_CDATE = ['계약일자', '계약일', '계약체결일', '체결일', '계약년월일'];
+    var LBL_PERIOD = ['공사기간', '계약기간', '수행기간', '용역기간'];
+    var LBL_START = ['착공일자', '공사착공일', '실착공일', '착공예정일', '착공일', '착수일', '공사착수일'];
+    var LBL_END = ['준공일자', '공사준공일', '준공예정일', '준공일', '공사완료일', '완료일'];
+    var ALL = [];
+    [LBL_NAME, LBL_CLIENT, LBL_AMOUNT, LBL_CDATE, LBL_PERIOD, LBL_START, LBL_END].forEach(function (a) {
+      a.forEach(function (k) { if (ALL.indexOf(k) < 0) ALL.push(k); });
+    });
+    /* 긴 이름부터 잘라야 '계약금액'이 '금액'보다 먼저 잡힌다 */
+    ALL.sort(function (a, b) { return b.length - a.length; });
+
+    function compact(line) {
+      var s = '', map = [];
+      for (var i = 0; i < line.length; i++) {
+        var c = line.charAt(i);
+        if (c === ' ' || c === '\t' || c === '\u00a0') continue;
+        s += c;
+        map.push(i);
+      }
+      return { s: s, map: map };
+    }
+    function tidy(s) {
+      return String(s == null ? '' : s)
+        .replace(/^[\s:：\-–—·•|_=,]+/, '')
+        .replace(/[\s:：\-–—·•|_=,]+$/, '')
+        .replace(/\s{2,}/g, ' ')
+        .trim();
+    }
+    function cutAtLabel(v) {
+      var best = v.length;
+      for (var i = 0; i < ALL.length; i++) {
+        var p = v.indexOf(ALL[i], 1);
+        if (p > 0 && p < best) best = p;
+      }
+      return tidy(v.slice(0, best)).replace(/[\s:：\-–—·,]+$/, '');
+    }
+    function labelHit(line) {
+      var c = compact(line);
+      for (var i = 0; i < ALL.length; i++) {
+        if (c.s.indexOf(ALL[i]) >= 0) return ALL[i];
+      }
+      return '';
+    }
+    /* 라벨이 나온 줄에서 값을 줍는다. 라벨만 있는 줄이면 다음 줄에서 찾는다. */
+    function valuesOf(lines, labels) {
+      var out = [];
+      for (var i = 0; i < lines.length; i++) {
+        var line = lines[i];
+        if (!line) continue;
+        var c = compact(line);
+        for (var j = 0; j < labels.length; j++) {
+          var at = c.s.indexOf(labels[j]);
+          if (at < 0) continue;
+          var endIdx = at + labels[j].length;
+          var orig = endIdx < c.map.length ? c.map[endIdx] : line.length;
+          var v = cutAtLabel(tidy(line.slice(orig)));
+          if (v) { out.push(v); continue; }
+          for (var k = i + 1; k < Math.min(lines.length, i + 4); k++) {
+            var nx = tidy(lines[k]);
+            if (!nx || /^[-=_·.]+$/.test(nx)) continue;
+            if (labelHit(nx) && !/\d/.test(nx)) break;
+            var v2 = cutAtLabel(nx);
+            if (v2) out.push(v2);
+            break;
+          }
+        }
+      }
+      return out;
+    }
+    function valueOf(lines, labels) { return valuesOf(lines, labels)[0] || ''; }
+
+    function isoDate(y, m, d) {
+      var yy = Number(y), mm = Number(m), dd = Number(d);
+      if (isNaN(yy) || isNaN(mm) || isNaN(dd)) return '';
+      if (yy < 100) yy += 2000;
+      if (yy < 1990 || yy > 2100 || mm < 1 || mm > 12 || dd < 1 || dd > 31) return '';
+      return yy + '-' + (mm < 10 ? '0' : '') + mm + '-' + (dd < 10 ? '0' : '') + dd;
+    }
+    function datesIn(s) {
+      var out = [], m;
+      var re = /(\d{4}|\d{2})\s*[.\-\/년]\s*(\d{1,2})\s*[.\-\/월]\s*(\d{1,2})\s*일?/g;
+      while ((m = re.exec(String(s)))) {
+        var v = isoDate(m[1], m[2], m[3]);
+        if (v) out.push(v);
+      }
+      if (!out.length) {
+        var re2 = /(20\d{2})(0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01])/g;
+        while ((m = re2.exec(String(s)))) {
+          var v2 = isoDate(m[1], m[2], m[3]);
+          if (v2) out.push(v2);
+        }
+      }
+      return out;
+    }
+    function firstDate(vals) {
+      for (var i = 0; i < vals.length; i++) {
+        var d = datesIn(vals[i]);
+        if (d.length) return d[0];
+      }
+      return '';
+    }
+    function korAmount(s) {
+      var D = { '영': 0, '일': 1, '이': 2, '삼': 3, '사': 4, '오': 5, '육': 6, '칠': 7, '팔': 8, '구': 9 };
+      var U = { '십': 10, '백': 100, '천': 1000 };
+      var B = { '만': 10000, '억': 100000000, '조': 1000000000000 };
+      var t = String(s || '').replace(/\s+/g, '');
+      var total = 0, cur = 0, num = 0, found = false;
+      for (var i = 0; i < t.length; i++) {
+        var ch = t.charAt(i);
+        if (D[ch] !== undefined) { num = D[ch]; found = true; }
+        else if (U[ch]) { cur += (num || 1) * U[ch]; num = 0; found = true; }
+        else if (B[ch]) { total += (cur + num) * B[ch]; cur = 0; num = 0; found = true; }
+      }
+      if (!found) return 0;
+      return Math.round(total + cur + num);
+    }
+    function amountIn(s) {
+      var t = String(s == null ? '' : s).replace(/\u00a0/g, ' ');
+      var best = 0, m;
+      var re = /(\d[\d,]{2,})(\s*(억|백만|천만|만)\s*)?(\s*(천\s*원|백만\s*원|원|₩))?/g;
+      while ((m = re.exec(t))) {
+        var n = Number(m[1].replace(/,/g, ''));
+        if (!n) continue;
+        if (m[3] && { '억': 1, '백만': 1, '천만': 1, '만': 1 }[m[3]]) {
+          n *= { '억': 100000000, '백만': 1000000, '천만': 10000000, '만': 10000 }[m[3]];
+        }
+        if (m[5] && /천\s*원/.test(m[5])) n *= 1000;
+        if (n > best) best = n;
+      }
+      if (!best) best = korAmount(t);
+      return best;
+    }
+    function supplyIn(text, client) {
+      var t = String(text || '');
+      var g = /관급/.test(t), s = /사급/.test(t);
+      if (g && !s) return '관급';
+      if (s && !g) return '사급';
+      if (g && s) return '관급';
+      if (/(구청|시청|군청|도청|교육청|광역시|특별시|공단|공사|재단|진흥원|본부|기관|발주)/.test(String(client || ''))) return '관급';
+      return '';
+    }
+
+    /* ---- 붙여넣기·텍스트 파일 ---- */
+    function parseText(text) {
+      var raw = String(text || '').replace(/\r\n?/g, '\n').replace(/\u00a0/g, ' ');
+      var lines = raw.split('\n').map(function (l) {
+        return l.replace(/\t/g, ' ').replace(/ {2,}/g, ' ').trim();
+      });
+      var out = { name: '', client: '', amount: 0, cdate: '', start: '', end: '', supply: '', hits: [] };
+
+      var nameVals = valuesOf(lines, LBL_NAME);
+      for (var i = 0; i < nameVals.length; i++) {
+        var nm = nameVals[i].replace(/^\d{1,2}[).]\s*/, '').trim();
+        if (!nm || nm.length < 3) continue;
+        if (ALL.indexOf(nm) >= 0) continue;
+        if (/^(없음|해당없음|-+)$/.test(nm)) continue;
+        out.name = nm;
+        break;
+      }
+      out.client = valueOf(lines, LBL_CLIENT);
+      if (ALL.indexOf(out.client) >= 0) out.client = '';
+
+      var amtVals = valuesOf(lines, LBL_AMOUNT);
+      for (var a = 0; a < amtVals.length; a++) {
+        var n = amountIn(amtVals[a]);
+        if (n >= 10000) { out.amount = n; break; }
+      }
+      out.cdate = firstDate(valuesOf(lines, LBL_CDATE));
+      out.start = firstDate(valuesOf(lines, LBL_START));
+      out.end = firstDate(valuesOf(lines, LBL_END));
+      if (!out.start || !out.end) {
+        var pv = valuesOf(lines, LBL_PERIOD);
+        for (var p = 0; p < pv.length; p++) {
+          var ds = datesIn(pv[p]);
+          if (ds.length >= 2) {
+            if (!out.start) out.start = ds[0];
+            if (!out.end) out.end = ds[ds.length - 1];
+            break;
+          }
+        }
+      }
+      out.supply = supplyIn(raw, out.client);
+      ['name', 'client', 'amount', 'cdate', 'start', 'end', 'supply'].forEach(function (k) {
+        if (out[k]) out.hits.push(k);
+      });
+      return out;
+    }
+
+    /* ---- JSON ---- */
+    function nkey(k) { return String(k).toLowerCase().replace(/[\s_\-.]/g, ''); }
+    var JK = {
+      name: ['공사명', '공사이름', '건명', '계약명', '사업명', 'name', 'projectname', 'title'],
+      client: ['발주처', '수요기관', '발주기관', '계약기관', 'client', 'owner', 'agency', 'orderingagency'],
+      amount: ['계약금액', '총액', '총금액', '금액', 'contract', 'contractamount', 'amount', 'total', 'price', 'base'],
+      cdate: ['계약일', '계약일자', '계약체결일', 'contractdate', 'cdate', 'signeddate'],
+      start: ['착공일', '착수일', '시작일', 'start', 'startdate', 'begindate'],
+      end: ['준공일', '완료일', '종료일', 'end', 'enddate', 'finishdate'],
+      supply: ['관급사급', '구분', 'supply', 'supplytype']
+    };
+    function flatPairs(obj, out, depth) {
+      if (!obj || depth > 4) return out;
+      if (Array.isArray(obj)) {
+        obj.slice(0, 50).forEach(function (v) { flatPairs(v, out, depth + 1); });
+        return out;
+      }
+      if (typeof obj !== 'object') return out;
+      Object.keys(obj).forEach(function (k) {
+        var v = obj[k];
+        if (v && typeof v === 'object') flatPairs(v, out, depth + 1);
+        else out.push([nkey(k), v]);
+      });
+      return out;
+    }
+    function fromJSON(text) {
+      var obj;
+      try { obj = JSON.parse(String(text)); } catch (e) { return null; }
+      if (!obj || typeof obj !== 'object') return null;
+      var pairs = flatPairs(obj, [], 0);
+      var out = { name: '', client: '', amount: 0, cdate: '', start: '', end: '', supply: '', hits: [] };
+      function find(keys) {
+        for (var i = 0; i < pairs.length; i++) {
+          if (keys.indexOf(pairs[i][0]) < 0) continue;
+          var v = pairs[i][1];
+          if (v === null || v === undefined || v === '') continue;
+          return v;
+        }
+        return '';
+      }
+      out.name = String(find(JK.name) || '').trim();
+      out.client = String(find(JK.client) || '').trim();
+      var av = find(JK.amount);
+      out.amount = typeof av === 'number' ? Math.round(av) : amountIn(String(av || ''));
+      if (out.amount && out.amount < 10000) out.amount = 0;
+      out.cdate = firstDate([String(find(JK.cdate) || '')]);
+      out.start = firstDate([String(find(JK.start) || '')]);
+      out.end = firstDate([String(find(JK.end) || '')]);
+      var sv = String(find(JK.supply) || '');
+      out.supply = /사급/.test(sv) ? '사급' : (/관급/.test(sv) ? '관급' : '');
+      if (!out.supply) out.supply = supplyIn('', out.client);
+      ['name', 'client', 'amount', 'cdate', 'start', 'end', 'supply'].forEach(function (k) {
+        if (out[k]) out.hits.push(k);
+      });
+      return out;
+    }
+
+    /* ---- 바이트 → 문자열 ---- */
+    function bytesToStr(u8) {
+      var out = '';
+      for (var i = 0; i < u8.length; i += 0x8000) {
+        out += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000));
+      }
+      return out;
+    }
+    function utf8ByEscape(bin) {
+      try { return decodeURIComponent(escape(bin)); } catch (e) { return bin; }
+    }
+    function decodeBytes(u8) {
+      var TD = (typeof TextDecoder !== 'undefined') ? TextDecoder : null;
+      if (TD) {
+        try { return new TD('utf-8', { fatal: true }).decode(u8); } catch (e) {}
+        try { return new TD('euc-kr').decode(u8); } catch (e) {}
+      }
+      return utf8ByEscape(bytesToStr(u8));
+    }
+
+    /* ---- PDF (글자 스트림이 살아 있는 전자계약서) ---- */
+    function pdfStreams(bin) {
+      var out = [], re = /stream\r?\n?/g, m;
+      while ((m = re.exec(bin))) {
+        var start = m.index + m[0].length;
+        var end = bin.indexOf('endstream', start);
+        if (end < 0) break;
+        out.push(bin.slice(start, end));
+        re.lastIndex = end + 9;
+        if (out.length >= 80) break;
+      }
+      return out;
+    }
+    function inflateStr(str, fmt) {
+      if (typeof DecompressionStream === 'undefined' || typeof Response === 'undefined' || typeof Blob === 'undefined') {
+        return Promise.resolve(null);
+      }
+      var u8 = new Uint8Array(str.length);
+      for (var i = 0; i < str.length; i++) u8[i] = str.charCodeAt(i) & 0xff;
+      try {
+        var ds = new DecompressionStream(fmt || 'deflate');
+        var stream = new Blob([u8]).stream().pipeThrough(ds);
+        return new Response(stream).arrayBuffer().then(function (ab) {
+          return bytesToStr(new Uint8Array(ab));
+        })['catch'](function () { return null; });
+      } catch (e) { return Promise.resolve(null); }
+    }
+    function hexToUnicode(h) {
+      var s = '';
+      for (var i = 0; i + 4 <= h.length; i += 4) s += String.fromCharCode(parseInt(h.substr(i, 4), 16));
+      return s;
+    }
+    function hexPad(n, len) {
+      var s = n.toString(16).toUpperCase();
+      while (s.length < len) s = '0' + s;
+      return s;
+    }
+    function cmapFrom(txt, map) {
+      var m, p, q;
+      var reCh = /beginbfchar([\s\S]*?)endbfchar/g;
+      while ((m = reCh.exec(txt))) {
+        var px = /<([0-9A-Fa-f]+)>\s*<([0-9A-Fa-f]+)>/g;
+        while ((p = px.exec(m[1]))) map[p[1].toUpperCase()] = hexToUnicode(p[2]);
+      }
+      var reRg = /beginbfrange([\s\S]*?)endbfrange/g;
+      while ((m = reRg.exec(txt))) {
+        var pr = /<([0-9A-Fa-f]+)>\s*<([0-9A-Fa-f]+)>\s*<([0-9A-Fa-f]+)>/g;
+        while ((q = pr.exec(m[1]))) {
+          var lo = parseInt(q[1], 16), hi = parseInt(q[2], 16), to = parseInt(q[3], 16);
+          for (var c = lo; c <= hi && c - lo < 512; c++) {
+            map[hexPad(c, q[1].length)] = String.fromCharCode(to + (c - lo));
+          }
+        }
+      }
+      return map;
+    }
+    function unescapePdf(s, map) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i++) {
+        var c = s.charAt(i);
+        if (c === '\\') {
+          var n = s.charAt(++i);
+          if (n === 'n') bytes.push(10);
+          else if (n === 'r') bytes.push(13);
+          else if (n === 't') bytes.push(9);
+          else if (n === 'b') bytes.push(8);
+          else if (n === 'f') bytes.push(12);
+          else if (n >= '0' && n <= '7') {
+            var oct = n;
+            while (oct.length < 3 && s.charAt(i + 1) >= '0' && s.charAt(i + 1) <= '7') oct += s.charAt(++i);
+            bytes.push(parseInt(oct, 8) & 0xff);
+          } else bytes.push(n.charCodeAt(0) || 0);
+        } else bytes.push(c.charCodeAt(0) & 0xff);
+      }
+      if (bytes.length > 1 && bytes[0] === 0xFE && bytes[1] === 0xFF) {
+        var u = '';
+        for (var j = 2; j + 1 < bytes.length; j += 2) u += String.fromCharCode((bytes[j] << 8) | bytes[j + 1]);
+        return u;
+      }
+      var s2 = '';
+      for (var k = 0; k < bytes.length; k++) s2 += String.fromCharCode(bytes[k]);
+      return s2;
+    }
+    function fromHexCodes(hex, map) {
+      if (!hex) return '';
+      /* 글꼴 코드는 보통 2바이트(4자리) — 안 맞으면 1바이트로 다시 본다 */
+      var widths = [4, 2];
+      for (var w = 0; w < widths.length; w++) {
+        var step = widths[w];
+        if (hex.length % step !== 0) continue;
+        var s = '', hit = 0, total = 0;
+        for (var i = 0; i + step <= hex.length; i += step) {
+          var code = hex.substr(i, step);
+          total++;
+          if (map[code] !== undefined) { s += map[code]; hit++; }
+          else if (step === 4) s += '\u0000';
+        }
+        if (total && hit / total > 0.6) return s.replace(/\u0000/g, '');
+      }
+      /* ToUnicode 가 없으면 2바이트 코드를 UTF-16BE 로 읽어 본다 */
+      var u = '';
+      for (var j = 0; j + 4 <= hex.length; j += 4) u += String.fromCharCode(parseInt(hex.substr(j, 4), 16));
+      if (/[가-힣A-Za-z0-9]/.test(u) && !/[\u0000-\u0008\u000e-\u001f]/.test(u)) return u;
+      return '';
+    }
+    function textFromContent(txt, map) {
+      var out = [];
+      var blocks = txt.match(/BT[\s\S]{0,200000}?ET/g);
+      if (!blocks) return '';
+      blocks.forEach(function (blk) {
+        var re = /\((?:\\.|[^\\()])*\)|<([0-9A-Fa-f\s]+)>/g, m;
+        var line = '';
+        while ((m = re.exec(blk))) {
+          var tok = m[0], s = '';
+          if (tok.charAt(0) === '(') s = unescapePdf(tok.slice(1, -1), map);
+          else s = fromHexCodes(m[1].replace(/\s+/g, '').toUpperCase(), map);
+          if (s) line += s;
+        }
+        if (line.trim()) out.push(line.trim());
+      });
+      return out.join('\n');
+    }
+    function pdfText(u8) {
+      var bin = bytesToStr(u8);
+      var streams = pdfStreams(bin);
+      if (!streams.length) return Promise.resolve('');
+      var jobs = streams.map(function (s) {
+        return inflateStr(s, 'deflate').then(function (t) {
+          if (t) return t;
+          return inflateStr(s, 'deflate-raw');
+        }).then(function (t) {
+          if (t) return t;
+          return /BT[\s\S]{0,20000}ET|beginbfchar|beginbfrange/.test(s) ? s : null;
+        });
+      });
+      return Promise.all(jobs).then(function (parts) {
+        var map = {}, keep = [];
+        parts.forEach(function (t) {
+          if (!t) return;
+          if (/beginbfchar|beginbfrange/.test(t)) { cmapFrom(t, map); keep.push(t); return; }
+          if (/BT[\s\S]{0,200000}?ET/.test(t)) keep.push(t);
+        });
+        return textFromContent(keep.join('\n'), map);
+      })['catch'](function () { return ''; });
+    }
+
+    /* ---- 파일 읽기 ---- */
+    function read(file) {
+      return new Promise(function (resolve) {
+        var name = String((file && file.name) || '').toLowerCase();
+        var type = String((file && file.type) || '');
+        if (/^image\//.test(type) || /\.(png|jpe?g|gif|webp|bmp|tiff?)$/.test(name)) {
+          resolve({ ok: false, kind: 'scan' });
+          return;
+        }
+        if (typeof FileReader === 'undefined') { resolve({ ok: false, kind: 'error' }); return; }
+        var fr = new FileReader();
+        fr.onerror = function () { resolve({ ok: false, kind: 'error' }); };
+        fr.onload = function () {
+          try {
+            var u8 = new Uint8Array(fr.result);
+            if (/\.pdf$/.test(name) || (u8[0] === 0x25 && u8[1] === 0x50)) {
+              pdfText(u8).then(function (txt) {
+                if (txt && txt.replace(/\s/g, '').length > 8) resolve({ ok: true, text: txt });
+                else resolve({ ok: false, kind: 'scan' });
+              })['catch'](function () { resolve({ ok: false, kind: 'error' }); });
+              return;
+            }
+            var txt = decodeBytes(u8);
+            if (/\.json$/.test(name) || /^\s*[{[]/.test(txt)) {
+              var j = fromJSON(txt);
+              if (j && j.hits.length) { resolve({ ok: true, text: txt, json: j }); return; }
+            }
+            if (txt.replace(/\s/g, '').length > 4) resolve({ ok: true, text: txt });
+            else resolve({ ok: false, kind: 'scan' });
+          } catch (e) { resolve({ ok: false, kind: 'error' }); }
+        };
+        fr.readAsArrayBuffer(file);
+      });
+    }
+
+    return {
+      parseText: parseText, fromJSON: fromJSON, datesIn: datesIn,
+      amountIn: amountIn, decodeBytes: decodeBytes, pdfText: pdfText, read: read,
+      labels: { name: LBL_NAME, client: LBL_CLIENT, amount: LBL_AMOUNT, cdate: LBL_CDATE, start: LBL_START, end: LBL_END }
+    };
+  })();
+
+  var CT_LABELS = { name: '공사명', client: '발주처', amount: '계약금액', cdate: '계약일', start: '착공일', end: '준공일', supply: '관급/사급' };
+  var CT_INPUTS = { name: 'n-name', client: 'n-client', amount: 'n-amount', cdate: 'n-cdate', start: 'n-start', end: 'n-end', supply: 'n-supply' };
+  var ctTimer = null;
+
+  function ctBadge(k) { return '<span class="ct-b" id="nb-' + k + '" hidden>자동</span>'; }
+
+  function newReset() {
+    state.newMode = '';
+    state.newDraft = {};
+    state.newFile = null;
+    state.newText = '';
+    state.newMsg = '';
+    state.newMsgKind = '';
+    clearTimeout(ctTimer);
   }
+
+  function captureNewDraft() {
+    var d = state.newDraft || {};
+    ['n-name', 'n-client', 'n-supply', 'n-group', 'n-status', 'n-rate', 'n-amount', 'n-cdate', 'n-start', 'n-end', 'n-partner', 'n-memo'].forEach(function (id) {
+      var el = $(id);
+      if (el) d[id] = el.value;
+    });
+    state.newDraft = d;
+    return d;
+  }
+
+  function updateSplit() {
+    var el = $('n-amt-split');
+    if (!el) return;
+    var amtEl = $('n-amount');
+    var total = amtEl ? (Number(digits(amtEl.value)) || 0) : 0;
+    if (!total) {
+      el.innerHTML = '총액을 넣으면 공급가·부가세를 나눠 보여줍니다.';
+      return;
+    }
+    var supply = Math.round(total / 1.1);
+    el.innerHTML = '공급가 <b class="num">' + fmt(supply) + '</b>원 · 부가세 <b class="num">' + fmt(total - supply) + '</b>원';
+  }
+
+  function ctSetMsg(kind, html) {
+    state.newMsg = html || '';
+    state.newMsgKind = kind || '';
+    var box = $('n-msg');
+    if (!box) return;
+    box.hidden = !html;
+    box.className = 'ct-msg' + (kind ? ' ' + kind : '');
+    box.innerHTML = html || '';
+  }
+
+  function applyParsed(p) {
+    if (!p) return;
+    var filled = [], empty = [];
+    Object.keys(CT_INPUTS).forEach(function (k) {
+      var b = $('nb-' + k);
+      if (b) b.hidden = true;
+      var v = p[k];
+      var el = $(CT_INPUTS[k]);
+      if (!v) { empty.push(k); return; }
+      var txt = k === 'amount' ? fmt(v) : String(v);
+      if (el) el.value = txt;
+      if (b) b.hidden = false;
+      if (state.newDraft) state.newDraft[CT_INPUTS[k]] = txt;
+      filled.push(k);
+    });
+    updateSplit();
+    if (!filled.length) {
+      ctSetMsg('warn', '계약서에서 항목을 찾지 못했습니다. 아래 칸에 직접 입력하거나 계약서 내용을 복사해 붙여넣어 주세요.');
+      return;
+    }
+    var msg = '<b>' + filled.length + '개 항목을 자동으로 채웠습니다</b> — ' +
+      esc(filled.map(function (k) { return CT_LABELS[k]; }).join(' · ')) +
+      '. 눈으로 확인하고 다른 부분만 고쳐 주세요.';
+    if (empty.length) {
+      msg += '<br>못 읽은 항목(' + esc(empty.map(function (k) { return CT_LABELS[k]; }).join(' · ')) + ')은 직접 넣어 주세요.';
+    }
+    ctSetMsg(empty.length ? 'info' : 'ok', msg);
+  }
+
+  function ctParse(text, fromFile) {
+    var t = String(text || '');
+    if (t.replace(/\s/g, '').length < 4) {
+      if (fromFile) {
+        ctSetMsg('warn', '파일에서 글자를 읽지 못했습니다. 스캔 이미지라면 아래 칸에 직접 입력하거나 계약서 내용을 복사해 붙여넣어 주세요.');
+      } else {
+        ctSetMsg('info', '계약서 내용을 붙여넣거나 파일을 먼저 올려 주세요.');
+      }
+      return;
+    }
+    var p = null;
+    if (/^\s*[{[]/.test(t)) p = CT.fromJSON(t);
+    if (!p || !p.hits.length) p = CT.parseText(t);
+    if (fromFile && (!p || !p.hits.length)) {
+      ctSetMsg('warn', '스캔 이미지 파일이라 텍스트를 못 읽었습니다. 아래 칸에 직접 입력하거나 계약서 내용을 복사해 붙여넣어 주세요.');
+      return;
+    }
+    applyParsed(p);
+  }
+
+  function ctFileChosen(file) {
+    if (!file) return;
+    clearTimeout(ctTimer);
+    state.newFile = { name: file.name || '계약서', size: file.size || 0 };
+    var nameEl = $('n-file-name');
+    if (nameEl) nameEl.textContent = '📄 ' + state.newFile.name;
+    var delEl = $('n-file-del');
+    if (delEl) delEl.hidden = false;
+    ctSetMsg('info', '계약서에서 글자를 읽는 중입니다…');
+    CT.read(file).then(function (res) {
+      if (!res || !res.ok) {
+        ctSetMsg('warn', '스캔 이미지 파일이라 텍스트를 못 읽었습니다. 아래 칸에 직접 입력하거나 계약서 내용을 복사해 붙여넣어 주세요.');
+        return;
+      }
+      if (res.json) { applyParsed(res.json); return; }
+      ctParse(res.text, true);
+    })['catch'](function () {
+      ctSetMsg('warn', '계약서 파일을 읽지 못했습니다. 내용을 복사해 아래 칸에 붙여넣어 주세요.');
+    });
+  }
+
+  function ctPasteChanged(val) {
+    state.newText = val;
+    clearTimeout(ctTimer);
+    ctTimer = setTimeout(function () { ctParse(state.newText, false); }, 600);
+  }
+
+  function renderNew() {
+    var d = state.newDraft || {};
+    var mode = state.newMode || '';
+    var dv = function (id, def) { return d[id] !== undefined && d[id] !== '' ? d[id] : (def === undefined ? '' : def); };
+    var dateDef = function (id) { return dv(id, todayISO()); };
+    var opts = GROUPS.map(function (g) {
+      return '<option value="' + esc(g) + '"' + (g === dv('n-group', GROUPS[0]) ? ' selected' : '') + '>' + esc(g) + '</option>';
+    }).join('');
+    var sopts = STATUSES.map(function (s) {
+      return '<option value="' + esc(s) + '"' + (s === dv('n-status', '진행중') ? ' selected' : '') + '>' + esc(s) + '</option>';
+    }).join('');
+    var typopts = SUPPLY_TYPES.map(function (t) {
+      return '<option value="' + t + '"' + (t === dv('n-supply', '관급') ? ' selected' : '') + '>' + t + '</option>';
+    }).join('');
+
+    var html = '<h2 class="d-name" id="sheet-title">새 공사 등록</h2>' +
+      '<p class="d-client">① 계약서가 있는 공사인지 먼저 고르면, ② 계약서에서 공사명·발주처·금액·날짜를 자동으로 읽어 채웁니다.</p>' +
+      '<section class="sec ct-step"><div class="sec-head"><h3>① 계약서 유무 확인</h3>' +
+      '<span class="sum">' + (mode === 'yes' ? '계약서 있음' : (mode === 'no' ? '계약서 없음 · 단기·무계약' : '하나만 고르세요')) + '</span></div>' +
+      '<div class="ct-modes">' +
+      '<button class="ct-mode" data-act="new-mode" data-v="yes" aria-pressed="' + (mode === 'yes' ? 'true' : 'false') + '">' +
+      '<b>계약서 있음</b><span>계약서를 올리면 공사명·발주처·계약금액·날짜를 자동으로 채웁니다</span></button>' +
+      '<button class="ct-mode" data-act="new-mode" data-v="no" aria-pressed="' + (mode === 'no' ? 'true' : 'false') + '">' +
+      '<b>계약서 없음</b><span>단기·무계약 — 공사명·총액만 간단히 직접 입력합니다</span></button>' +
+      '</div></section>';
+
+    if (mode === 'yes') {
+      var hasFile = !!state.newFile;
+      html += '<section class="sec ct-step"><div class="sec-head"><h3>② 계약서 올리고 자동 읽기</h3>' +
+        '<span class="sum">PDF · TXT · JSON · 이미지</span></div>' +
+        '<div class="ct-drop">' +
+        '<div class="filebox" style="margin-top:0">' +
+        '<span id="n-file-name">' + (hasFile ? '📄 ' + esc(state.newFile.name) : '계약서 파일을 고르면 글자를 읽어 아래 칸을 채웁니다.') + '</span>' +
+        '<button class="bill-x" id="n-file-del" data-act="new-file-del"' + (hasFile ? '' : ' hidden') + '>지우기</button>' +
+        '<label class="filebtn" for="n-file">' + (hasFile ? '다른 파일' : '계약서 파일 선택') + '</label>' +
+        '<input type="file" id="n-file" accept=".pdf,.txt,.json,.csv,application/pdf,text/plain,application/json,image/*" class="filenative">' +
+        '</div>' +
+        '<label class="f" style="margin:11px 0 0"><span>계약서 내용 붙여넣기 (파일이 안 읽히면 여기에 복사해 붙여넣으세요)</span>' +
+        '<textarea id="n-paste" placeholder="공사명: 2027년 상반기 보도정비공사&#10;발주처: ○○광역시 ○○구청&#10;계약금액: 121,000,000원&#10;계약일: 2027.01.05&#10;착공일: 2027.01.10&#10;준공일: 2027.06.30">' + esc(state.newText || '') + '</textarea></label>' +
+        '<button class="btn btn-line btn-block" data-act="new-parse">계약서에서 자동 읽기</button>' +
+        '<div class="ct-msg' + (state.newMsgKind ? ' ' + state.newMsgKind : '') + '" id="n-msg"' + (state.newMsg ? '' : ' hidden') + '>' + (state.newMsg || '') + '</div>' +
+        '</div></section>';
+    }
+
+    if (mode === 'yes') {
+      html += '<section class="sec ct-step"><div class="sec-head"><h3>③ 확인하고 등록</h3>' +
+        '<span class="sum">자동으로 채운 값도 고칠 수 있습니다</span></div>' +
+        '<div class="f2"><label class="f"><span>관급 / 사급' + ctBadge('supply') + '</span><select id="n-supply">' + typopts + '</select></label>' +
+        '<label class="f"><span>회사 구분</span><select id="n-group">' + opts + '</select></label></div>' +
+        '<label class="f"><span>공사명 *' + ctBadge('name') + '</span><input type="text" id="n-name" value="' + esc(dv('n-name')) + '" placeholder="예: 2027년 상반기 보도정비공사"></label>' +
+        '<label class="f"><span>발주처 *' + ctBadge('client') + '</span><input type="text" id="n-client" value="' + esc(dv('n-client')) + '" placeholder="예: A구청"></label>' +
+        '<label class="f"><span>계약금액 (원, 부가세 포함) *' + ctBadge('amount') + '</span><input type="text" inputmode="numeric" id="n-amount" value="' + esc(dv('n-amount')) + '" placeholder="0"></label>' +
+        '<p class="hint ct-split" id="n-amt-split"></p>' +
+        '<div class="f2"><label class="f"><span>계약일' + ctBadge('cdate') + '</span><input type="date" id="n-cdate" value="' + esc(dateDef('n-cdate')) + '"></label>' +
+        '<label class="f"><span>착공일 *' + ctBadge('start') + '</span><input type="date" id="n-start" value="' + esc(dateDef('n-start')) + '"></label></div>' +
+        '<div class="f2"><label class="f"><span>준공일 *' + ctBadge('end') + '</span><input type="date" id="n-end" value="' + esc(dateDef('n-end')) + '"></label>' +
+        '<label class="f"><span>진행상태</span><select id="n-status">' + sopts + '</select></label></div>' +
+        '<div class="f2"><label class="f"><span>하도급률 (%)</span><input type="text" inputmode="numeric" id="n-rate" value="' + esc(dv('n-rate', '95')) + '"></label>' +
+        '<label class="f"><span>협력사 (직영외)</span><input type="text" id="n-partner" value="' + esc(dv('n-partner')) + '" placeholder="예: 협력사A"></label></div>' +
+        '<label class="f"><span>메모</span><textarea id="n-memo" placeholder="계약 조건, 담당자 등">' + esc(dv('n-memo')) + '</textarea></label>' +
+        '</section>';
+    } else if (mode === 'no') {
+      html += '<section class="sec ct-step"><div class="sec-head"><h3>② 직접 입력</h3>' +
+        '<span class="sum">단기·무계약 · 총액만</span></div>' +
+        '<label class="f"><span>공사명 *</span><input type="text" id="n-name" value="' + esc(dv('n-name')) + '" placeholder="예: 긴급 보도 보수"></label>' +
+        '<label class="f"><span>발주처 *</span><input type="text" id="n-client" value="' + esc(dv('n-client')) + '" placeholder="예: A구청"></label>' +
+        '<label class="f"><span>계약금액 (원, 부가세 포함) *</span><input type="text" inputmode="numeric" id="n-amount" value="' + esc(dv('n-amount')) + '" placeholder="0"></label>' +
+        '<p class="hint ct-split" id="n-amt-split"></p>' +
+        '<div class="f2"><label class="f"><span>착공일 *</span><input type="date" id="n-start" value="' + esc(dateDef('n-start')) + '"></label>' +
+        '<label class="f"><span>준공일 *</span><input type="date" id="n-end" value="' + esc(dateDef('n-end')) + '"></label></div>' +
+        '<div class="f2"><label class="f"><span>회사 구분</span><select id="n-group">' + opts + '</select></label>' +
+        '<label class="f"><span>진행상태</span><select id="n-status">' + sopts + '</select></label></div>' +
+        '<p class="hint" style="margin-top:-2px">단기·무계약으로 등록되어 계약서·원가계산서 단계는 생략됩니다.</p>' +
+        '</section>';
+    } else {
+      html += '<p class="hint" style="margin:2px 0 14px">계약서 있음 / 없음을 고르면 아래에 입력칸이 열립니다.</p>';
+    }
+
+    html += '<div class="form-actions"><button class="btn btn-line" data-act="new-cancel">취소</button>' +
+      (mode ? '<button class="btn btn-solid" data-act="new-save">등록</button>' : '') +
+      '</div>';
+    $('sheet-body').innerHTML = html;
+    updateSplit();
+  }
+
   function saveNew() {
-    var name = $('n-name').value.trim();
-    var client = $('n-client').value.trim();
-    var amount = Number(digits($('n-amount').value)) || 0;
-    var start = $('n-start').value, end = $('n-end').value;
-    if (!name) { toast('공사명을 입력해 주세요'); $('n-name').focus(); return; }
-    if (!client) { toast('발주처를 입력해 주세요'); $('n-client').focus(); return; }
-    if (!amount) { toast('계약금액을 입력해 주세요'); $('n-amount').focus(); return; }
+    var name = ($('n-name') ? $('n-name').value : '').trim();
+    var client = ($('n-client') ? $('n-client').value : '').trim();
+    var amount = Number(digits($('n-amount') ? $('n-amount').value : '')) || 0;
+    var start = $('n-start') ? $('n-start').value : '';
+    var end = $('n-end') ? $('n-end').value : '';
+    if (!name) { toast('공사명을 입력해 주세요'); if ($('n-name')) $('n-name').focus(); return; }
+    if (!client) { toast('발주처를 입력해 주세요'); if ($('n-client')) $('n-client').focus(); return; }
+    if (!amount) { toast('계약금액을 입력해 주세요'); if ($('n-amount')) $('n-amount').focus(); return; }
     if (!start || !end) { toast('착공일과 준공일을 넣어 주세요'); return; }
     if (end < start) { toast('준공일이 착공일보다 빠릅니다'); return; }
     var id = 'NEW-' + String(Date.now()).slice(-6);
-    var group = $('n-group').value;
+    var group = $('n-group') ? $('n-group').value : GROUPS[0];
     var supply = $('n-supply') && $('n-supply').value === '사급' ? '사급' : '관급';
     var partner = ($('n-partner') && $('n-partner').value.trim()) || group;
     var cDate = ($('n-cdate') && $('n-cdate').value) || start;
+    var memo = ($('n-memo') && $('n-memo').value.trim()) || '';
+    var shortJob = state.newMode === 'no';
     var p = normalizeProject({
       id: id, group: group, seq: 0, name: name, client: client, partner: partner, manager: '',
       base: amount, change: 0, contract: amount, contractDate: cDate, start: start, end: end,
-      status: $('n-status').value, bills: [], docs: '', supply: supply,
-      shortJob: !!($('n-short') && $('n-short').checked),
-      memo: [{ d: todayISO(), t: $('n-memo').value.trim() }].filter(function (m) { return m.t; }),
+      status: $('n-status') ? $('n-status').value : '진행중', bills: [], docs: '', supply: supply,
+      shortJob: shortJob,
+      cfile: state.newFile ? { name: state.newFile.name, date: todayISO(), size: state.newFile.size || 0 } : null,
+      memo: [{ d: todayISO(), t: memo }].filter(function (m) { return m.t; }),
       custom: true
     });
     P.list.unshift(p);
@@ -3494,12 +4173,17 @@ table.tbl thead th{border-bottom:1px solid var(--line);box-shadow:0 1px 0 var(--
     if (!Array.isArray(idx)) idx = [];
     if (idx.indexOf(id) < 0) idx.push(id);
     writeJSON(IDX, idx);
-    var r = Number(digits($('n-rate').value));
-    if (!isNaN(r)) { PRATE[id] = r / 100; put('sub:' + id, { id: id, rate: r / 100 }); }
+    var rateEl = $('n-rate');
+    if (rateEl) {
+      var r = Number(digits(rateEl.value));
+      if (!isNaN(r)) { PRATE[id] = r / 100; put('sub:' + id, { id: id, rate: r / 100 }); }
+    }
+    var msg = shortJob ? '단기·무계약 공사로 등록했어요' : '공사를 등록했어요';
+    newReset();
     rebuild();
     back();
     render();
-    toast('공사를 등록했어요');
+    toast(msg);
   }
 
   function renderWLEdit(id) {
@@ -3626,7 +4310,7 @@ table.tbl thead th{border-bottom:1px solid var(--line);box-shadow:0 1px 0 var(--
         });
         break;
       }
-      case 'new-project': openSheet('new'); break;
+      case 'new-project': newReset(); openSheet('new'); break;
       case 'dday-all': state.ddayAll = !state.ddayAll; viewDash(); break;
       case 'group': state.group = el.getAttribute('data-g'); state.status = '전체'; state.q = ''; go('projects'); break;
       case 'w-kind': pickKind(el.getAttribute('data-k')); break;
@@ -3997,7 +4681,27 @@ table.tbl thead th{border-bottom:1px solid var(--line);box-shadow:0 1px 0 var(--
       }
       case 'dl-docs': state.docPid = state.sheet.id; go('docs'); break;
       case 'new-save': saveNew(); break;
-      case 'new-cancel': back(); break;
+      case 'new-cancel': newReset(); back(); break;
+      case 'new-mode': {
+        captureNewDraft();
+        var nm2 = el.getAttribute('data-v') === 'no' ? 'no' : 'yes';
+        if (state.newMode !== nm2) { state.newMsg = ''; state.newMsgKind = ''; }
+        state.newMode = nm2;
+        renderSheet();
+        var nameEl2 = $('n-name');
+        if (nameEl2 && nm2 === 'yes' && !state.newDraft['n-name']) nameEl2.focus();
+        break;
+      }
+      case 'new-parse': ctParse($('n-paste') ? $('n-paste').value : state.newText, false); break;
+      case 'new-file-del': {
+        state.newFile = null;
+        var fn2 = $('n-file-name');
+        if (fn2) fn2.textContent = '계약서 파일을 고르면 글자를 읽어 아래 칸을 채웁니다.';
+        var fd2 = $('n-file-del');
+        if (fd2) fd2.hidden = true;
+        ctSetMsg('', '');
+        break;
+      }
       case 'back': back(); break;
       case 'nav-back': back(); break;
     }
@@ -4110,7 +4814,20 @@ table.tbl thead th{border-bottom:1px solid var(--line);box-shadow:0 1px 0 var(--
         e.target.value = '';
       }
     });
+    // 새 공사 등록 — 계약서 파일 · 붙여넣기 · 금액 자동 표시
+    $('sheet-body').addEventListener('change', function (e) {
+      if (!state.sheet || state.sheet.kind !== 'new' || e.target.id !== 'n-file') return;
+      var f = e.target.files && e.target.files[0];
+      if (f) ctFileChosen(f);
+      e.target.value = '';
+    });
     $('sheet-body').addEventListener('input', function (e) {
+      if (state.sheet && state.sheet.kind === 'new') {
+        if (e.target.id === 'n-paste') { ctPasteChanged(e.target.value); return; }
+        if (e.target.id === 'n-amount') { updateSplit(); if (state.newDraft) state.newDraft['n-amount'] = e.target.value; return; }
+        if (state.newDraft && e.target.id) state.newDraft[e.target.id] = e.target.value;
+        return;
+      }
       var p = state.sheet && state.sheet.kind === 'detail' ? P.byId[state.sheet.id] : null;
       if (!p) return;
       if (e.target.id === 'd-contract') {
