@@ -769,6 +769,9 @@ button:focus-visible,.chip:focus-visible,.tab:focus-visible,.kind:focus-visible,
 .ct-msg.info{background:var(--blueS);border-color:var(--blue);color:var(--ink2)}
 .ct-msg.warn{background:var(--amberS);border-color:var(--amberL);color:var(--ink2)}
 .ct-msg.warn b{color:var(--amber)}
+.ct-msg.loading{background:var(--blueS);border-color:var(--blue);color:var(--ink2)}
+.ct-msg .sp{display:inline-block;width:11px;height:11px;margin-right:6px;border:2px solid var(--blue);border-top-color:transparent;border-radius:50%;vertical-align:-2px;animation:ctspin .8s linear infinite}
+@keyframes ctspin{to{transform:rotate(360deg)}}
 .pendbadge{font-size:9.5px;font-weight:800;padding:2px 6px;border-radius:5px;background:var(--amberS);color:var(--amber);border:1px solid var(--amberL);white-space:nowrap}
 .crewcell{display:inline-flex;align-items:center;flex:0 0 auto}
 .crew-x{width:19px;height:34px;border:none;background:transparent;color:var(--faint);font-size:9.5px;padding:0 0 0 2px;line-height:1}
@@ -3964,9 +3967,125 @@ table.tbl thead th{border-bottom:1px solid var(--line);box-shadow:0 1px 0 var(--
       });
     }
 
+    /* ---- AI OCR (스캔 계약서 → Supabase Edge Function → Gemini) ----
+       브라우저가 글자를 못 읽는 사진·스캔 PDF를 서버에 보내 7개 필드를 받아 온다.
+       사내망·미니앱처럼 바깥 네트워크가 막히면 fetch 가 실패하고, 그때는 예전 안내로 돌아간다. */
+    var OCR_URL = 'https://bootynkreubgttkahely.supabase.co/functions/v1/ocr-contract';
+    var OCR_MAX_B64 = 9.5 * 1024 * 1024;   // 원본 약 7MB (base64 는 4/3 로 늘어난다)
+
+    function readB64(file) {
+      return new Promise(function (resolve, reject) {
+        var fr = new FileReader();
+        fr.onerror = function () { reject(new Error('read')); };
+        fr.onload = function () {
+          var u = String(fr.result || '');
+          var i = u.indexOf(',');
+          resolve({ mime: String(file.type || '') || 'image/jpeg', b64: i >= 0 ? u.slice(i + 1) : '' });
+        };
+        fr.readAsDataURL(file);
+      });
+    }
+    /* 사진은 긴 변 2000px JPEG 로 줄여 보낸다 — 전송량과 대기시간을 줄인다 */
+    function shrinkImage(file) {
+      return new Promise(function (resolve) {
+        if (typeof document === 'undefined' || typeof URL === 'undefined' || typeof Image === 'undefined') { resolve(null); return; }
+        var url = null, img = null;
+        function done(v) {
+          try { if (url) URL.revokeObjectURL(url); } catch (e) {}
+          resolve(v);
+        }
+        try {
+          url = URL.createObjectURL(file);
+          img = new Image();
+          img.onload = function () {
+            try {
+              var w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+              if (!w || !h) { done(null); return; }
+              var sc = Math.min(1, 2000 / Math.max(w, h));
+              if (sc >= 1 && file.size < 1200000) { done(null); return; }
+              var cv = document.createElement('canvas');
+              cv.width = Math.max(1, Math.round(w * sc));
+              cv.height = Math.max(1, Math.round(h * sc));
+              var ctx = cv.getContext('2d');
+              ctx.fillStyle = '#fff';
+              ctx.fillRect(0, 0, cv.width, cv.height);
+              ctx.drawImage(img, 0, 0, cv.width, cv.height);
+              var out = cv.toDataURL('image/jpeg', 0.86);
+              var i = out.indexOf(',');
+              done({ mime: 'image/jpeg', b64: out.slice(i + 1) });
+            } catch (e) { done(null); }
+          };
+          img.onerror = function () { done(null); };
+          img.src = url;
+        } catch (e) { done(null); }
+      });
+    }
+    function fromOcr(f) {
+      f = f || {};
+      var out = { name: '', client: '', amount: 0, cdate: '', start: '', end: '', supply: '', hits: [] };
+      out.name = String(f.name || '').trim();
+      out.client = String(f.client || '').trim();
+      out.amount = Math.round(Number(f.contract) || 0);
+      if (out.amount < 10000) out.amount = 0;
+      out.cdate = firstDate([String(f.contractDate || '')]);
+      out.start = firstDate([String(f.start || '')]);
+      out.end = firstDate([String(f.end || '')]);
+      var t = String(f.type || '');
+      out.supply = /사급/.test(t) ? '사급' : (/관급/.test(t) ? '관급' : '');
+      if (!out.supply) out.supply = supplyIn('', out.client);
+      ['name', 'client', 'amount', 'cdate', 'start', 'end', 'supply'].forEach(function (k) {
+        if (out[k]) out.hits.push(k);
+      });
+      return out;
+    }
+    /* 스캔 파일을 서버 OCR 로 읽는다.
+       resolve({ ok:true, fields, meta }) 또는 { ok:false, kind:'network'|'too_large'|'failed'|'error' } */
+    function ocr(file) {
+      if (!file || typeof fetch === 'undefined' || typeof FileReader === 'undefined') {
+        return Promise.resolve({ ok: false, kind: 'error' });
+      }
+      var name = String(file.name || '').toLowerCase();
+      var type = String(file.type || '');
+      var isImg = /^image\//.test(type) || /\.(png|jpe?g|gif|webp|bmp|tiff?)$/.test(name);
+      var isPdf = /pdf/.test(type) || /\.pdf$/.test(name);
+      if (!isImg && !isPdf) return Promise.resolve({ ok: false, kind: 'error' });
+      var prep = isImg ? shrinkImage(file) : Promise.resolve(null);
+      return prep.then(function (small) {
+        if (small && small.b64) return small;
+        return readB64(file).then(function (pack) {
+          if (isPdf) pack.mime = 'application/pdf';
+          return pack;
+        });
+      }).then(function (pack) {
+        if (!pack || !pack.b64) return { ok: false, kind: 'error' };
+        if (pack.b64.length > OCR_MAX_B64) return { ok: false, kind: 'too_large' };
+        var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+        var timer = setTimeout(function () { if (ctrl) { try { ctrl.abort(); } catch (e) {} } }, 90000);
+        var opts = {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ mimeType: pack.mime, base64: pack.b64, filename: file.name || '' })
+        };
+        if (ctrl) opts.signal = ctrl.signal;
+        return fetch(OCR_URL, opts).then(function (res) {
+          return res.text().then(function (t) {
+            clearTimeout(timer);
+            var j = null;
+            try { j = JSON.parse(t); } catch (e) {}
+            if (res.ok && j && j.ok && j.fields) return { ok: true, fields: j.fields, meta: j.meta || null };
+            return { ok: false, kind: 'failed', status: res.status };
+          });
+        })['catch'](function () {
+          clearTimeout(timer);
+          return { ok: false, kind: 'network' };
+        });
+      });
+    }
+
     return {
       parseText: parseText, fromJSON: fromJSON, datesIn: datesIn,
       amountIn: amountIn, decodeBytes: decodeBytes, pdfText: pdfText, read: read,
+      ocr: ocr, fromOcr: fromOcr,
       labels: { name: LBL_NAME, client: LBL_CLIENT, amount: LBL_AMOUNT, cdate: LBL_CDATE, start: LBL_START, end: LBL_END }
     };
   })();
@@ -3974,6 +4093,7 @@ table.tbl thead th{border-bottom:1px solid var(--line);box-shadow:0 1px 0 var(--
   var CT_LABELS = { name: '공사명', client: '발주처', amount: '계약금액', cdate: '계약일', start: '착공일', end: '준공일', supply: '관급/사급' };
   var CT_INPUTS = { name: 'n-name', client: 'n-client', amount: 'n-amount', cdate: 'n-cdate', start: 'n-start', end: 'n-end', supply: 'n-supply' };
   var ctTimer = null;
+  var ctSeq = 0;   // 파일을 바꾸거나 화면을 닫으면 늦게 온 AI 응답을 버린다
 
   function ctBadge(k) { return '<span class="ct-b" id="nb-' + k + '" hidden>자동</span>'; }
 
@@ -3984,6 +4104,7 @@ table.tbl thead th{border-bottom:1px solid var(--line);box-shadow:0 1px 0 var(--
     state.newText = '';
     state.newMsg = '';
     state.newMsgKind = '';
+    ctSeq++;
     clearTimeout(ctTimer);
   }
 
@@ -4020,8 +4141,9 @@ table.tbl thead th{border-bottom:1px solid var(--line);box-shadow:0 1px 0 var(--
     box.innerHTML = html || '';
   }
 
-  function applyParsed(p) {
+  function applyParsed(p, src) {
     if (!p) return;
+    var ai = src === 'ai';
     var filled = [], empty = [];
     Object.keys(CT_INPUTS).forEach(function (k) {
       var b = $('nb-' + k);
@@ -4040,7 +4162,7 @@ table.tbl thead th{border-bottom:1px solid var(--line);box-shadow:0 1px 0 var(--
       ctSetMsg('warn', '계약서에서 항목을 찾지 못했습니다. 아래 칸에 직접 입력하거나 계약서 내용을 복사해 붙여넣어 주세요.');
       return;
     }
-    var msg = '<b>' + filled.length + '개 항목을 자동으로 채웠습니다</b> — ' +
+    var msg = '<b>' + (ai ? '🤖 AI가 스캔 계약서에서 ' : '') + filled.length + '개 항목을 ' + (ai ? '' : '자동으로 ') + '채웠습니다</b> — ' +
       esc(filled.map(function (k) { return CT_LABELS[k]; }).join(' · ')) +
       '. 눈으로 확인하고 다른 부분만 고쳐 주세요.';
     if (empty.length) {
@@ -4057,21 +4179,50 @@ table.tbl thead th{border-bottom:1px solid var(--line);box-shadow:0 1px 0 var(--
       } else {
         ctSetMsg('info', '계약서 내용을 붙여넣거나 파일을 먼저 올려 주세요.');
       }
-      return;
+      return null;
     }
     var p = null;
     if (/^\s*[{[]/.test(t)) p = CT.fromJSON(t);
     if (!p || !p.hits.length) p = CT.parseText(t);
     if (fromFile && (!p || !p.hits.length)) {
       ctSetMsg('warn', '스캔 이미지 파일이라 텍스트를 못 읽었습니다. 아래 칸에 직접 입력하거나 계약서 내용을 복사해 붙여넣어 주세요.');
-      return;
+      return null;
     }
     applyParsed(p);
+    return p;
+  }
+
+  /* 사진·스캔 PDF → 서버 AI OCR. 실패해도 기존 직접 입력 안내가 그대로 남는다. */
+  function ctAiRead(file, seq) {
+    ctSetMsg('loading', '<span class="sp"></span><b>🤖 AI가 스캔 계약서를 읽는 중...</b><br>사진·스캔 PDF는 10~20초 걸립니다. 창을 닫지 말아 주세요.');
+    CT.ocr(file).then(function (r) {
+      if (seq !== ctSeq) return;
+      if (r && r.ok) {
+        var p = CT.fromOcr(r.fields);
+        if (p && p.hits.length) { applyParsed(p, 'ai'); return; }
+        ctSetMsg('warn', 'AI가 계약서에서 항목을 찾지 못했습니다. 아래 칸에 직접 입력하거나 계약서 내용을 복사해 붙여넣어 주세요.');
+        return;
+      }
+      var kind = (r && r.kind) || 'error';
+      if (kind === 'network') {
+        ctSetMsg('warn', 'AI 서버에 연결하지 못했습니다. 스캔 파일은 PC 웹 버전에서 AI로 읽을 수 있습니다.<br>아래 칸에 직접 입력하거나 계약서 내용을 복사해 붙여넣어 주세요.');
+      } else if (kind === 'too_large') {
+        ctSetMsg('warn', '파일이 너무 큽니다(AI 읽기는 약 7MB까지). 스캔 파일은 PC 웹 버전에서 AI로 읽을 수 있습니다.<br>사진을 줄여 다시 올리거나 아래 칸에 직접 입력해 주세요.');
+      } else if (kind === 'failed') {
+        ctSetMsg('warn', 'AI가 계약서를 읽지 못했습니다. 잠시 뒤 다시 올려 보시고, 안 되면 아래 칸에 직접 입력해 주세요.');
+      } else {
+        ctSetMsg('warn', '이 파일은 AI로 읽을 수 없습니다. 스캔 파일은 PC 웹 버전에서 AI로 읽을 수 있습니다.<br>계약서 내용을 복사해 아래 칸에 붙여넣어 주세요.');
+      }
+    })['catch'](function () {
+      if (seq !== ctSeq) return;
+      ctSetMsg('warn', 'AI 서버에 연결하지 못했습니다. 스캔 파일은 PC 웹 버전에서 AI로 읽을 수 있습니다.<br>아래 칸에 직접 입력하거나 계약서 내용을 복사해 붙여넣어 주세요.');
+    });
   }
 
   function ctFileChosen(file) {
     if (!file) return;
     clearTimeout(ctTimer);
+    var seq = ++ctSeq;
     state.newFile = { name: file.name || '계약서', size: file.size || 0 };
     var nameEl = $('n-file-name');
     if (nameEl) nameEl.textContent = '📄 ' + state.newFile.name;
@@ -4079,13 +4230,23 @@ table.tbl thead th{border-bottom:1px solid var(--line);box-shadow:0 1px 0 var(--
     if (delEl) delEl.hidden = false;
     ctSetMsg('info', '계약서에서 글자를 읽는 중입니다…');
     CT.read(file).then(function (res) {
-      if (!res || !res.ok) {
-        ctSetMsg('warn', '스캔 이미지 파일이라 텍스트를 못 읽었습니다. 아래 칸에 직접 입력하거나 계약서 내용을 복사해 붙여넣어 주세요.');
+      if (seq !== ctSeq) return;
+      if (res && res.ok) {
+        if (res.json) { applyParsed(res.json); return; }
+        var p = ctParse(res.text, true);
+        if (p && p.hits.length) return;
+        /* 글자는 있지만 항목을 못 찾았거나(깨진 텍스트 PDF) 글자가 없는 스캔본 → AI */
+        ctAiRead(file, seq);
         return;
       }
-      if (res.json) { applyParsed(res.json); return; }
-      ctParse(res.text, true);
+      var name = String(file.name || '').toLowerCase();
+      var type = String(file.type || '');
+      var canAi = /^image\//.test(type) || /\.(png|jpe?g|gif|webp|bmp|tiff?)$/.test(name) ||
+        /pdf/.test(type) || /\.pdf$/.test(name);
+      if (canAi) { ctAiRead(file, seq); return; }
+      ctSetMsg('warn', '스캔 이미지 파일이라 텍스트를 못 읽었습니다. 아래 칸에 직접 입력하거나 계약서 내용을 복사해 붙여넣어 주세요.');
     })['catch'](function () {
+      if (seq !== ctSeq) return;
       ctSetMsg('warn', '계약서 파일을 읽지 못했습니다. 내용을 복사해 아래 칸에 붙여넣어 주세요.');
     });
   }
