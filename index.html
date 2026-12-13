@@ -2885,11 +2885,11 @@ table.tbl thead th{border-bottom:1px solid var(--line);box-shadow:0 1px 0 var(--
     var applied = p.settle && p.settle.applied;
     return '<section class="sec"><div class="sec-head"><h3>⑤ 준공서류 · 보험료 정산 · 대금청구</h3><span class="sum">준공서류 ' + n + '/' + DOC_END.length + ' · 청구 ' + compact(b) + '</span></div>' +
       '<div class="doc-group"><div class="doc-h"><b>준공서류</b><span>' + n + '/' + DOC_END.length + '</span></div>' + docCheckHtml(p.id, DOC_END) + '</div>' +
-      '<div class="sec-sub">최종 보험료 정산</div>' +
-      '<p class="hint" style="margin:0 0 8px">실제 납부한 보험료를 넣으면 당초 공제액과의 차액이 최종 대금청구액에 반영됩니다.</p>' +
+      '<div class="sec-sub">보험료 · 법정관리비 정산</div>' +
+      '<p class="hint" style="margin:0 0 8px">보험료·법정관리비의 실사용·정산액을 넣으면 당초 공제액과의 차액이 최종 대금청구액에 반영됩니다.</p>' +
       settleBodyHtml(p) +
       (applied ? '<p class="hint" style="margin:6px 0 0">' + esc(applied.date) + '에 ' + fmt(applied.amount) + '원을 최종 청구로 넣었습니다. 아래 청구 이력에서 고칠 수 있어요.</p>'
-        : '<p class="hint" style="margin:6px 0 0">최종 청구액 = 적용 기준금액 + 보험료 정산 차액.</p>') +
+        : '<p class="hint" style="margin:6px 0 0">최종 청구액(총액) = 적용 기준금액 × 1.1 + 보험료·법정관리비 정산 차액.</p>') +
       '<div class="sec-sub">대금청구 · 수금 이력</div>' +
       '<div class="bills">' + bills + '</div>' +
       (state.billForm ? form : '<button class="addbtn" data-act="bill-new">+ 청구 · 수금 행 추가</button>') +
