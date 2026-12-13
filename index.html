@@ -742,6 +742,15 @@ button:focus-visible,.chip:focus-visible,.tab:focus-visible,.kind:focus-visible,
 .vchip[aria-pressed="true"]{background:var(--navy);color:#fff}
 .fld-lab.sub{margin:0 0 5px;font-size:9.5px}
 
+.doc-group{border:1px solid var(--line2);border-radius:12px;padding:2px 12px 4px;margin:0 0 10px;background:var(--paper2)}
+.doc-h{display:flex;align-items:baseline;justify-content:space-between;padding:9px 0 6px;border-bottom:1px solid var(--line2)}
+.doc-h b{font-size:11px;font-weight:800;letter-spacing:.02em;color:var(--ink2)}
+.doc-h span{font-family:var(--mono);font-size:10px;color:var(--muted)}
+.doc-group .chk{padding:9px 0}
+.doc-group .chk span{font-size:12px}
+.sec-sub{font-size:10.5px;font-weight:800;color:var(--muted);letter-spacing:.03em;text-transform:uppercase;margin:14px 0 6px;display:flex;align-items:center;gap:7px}
+.sec-sub::after{content:'';flex:1;height:1px;background:var(--line2)}
+
 /* ================= responsive ================= */
 @media (min-width:760px){
   :root{--pad:24px}
@@ -894,7 +903,9 @@ button:focus-visible,.chip:focus-visible,.tab:focus-visible,.kind:focus-visible,
   var SC = { '진행중': 'live', '대금청구예정': 'bill', '청구완료': 'collect', '준공완료': 'done', '중지': 'stop' };
   var KINDS = ['인건비', '장비비', '자재비', '외주비', '경비'];
   var KC = { '인건비': 'k-labor', '장비비': 'k-equip', '자재비': 'k-mat', '외주비': 'k-out', '경비': 'k-exp' };
-  var DOC_ITEMS = ['계약서류', '착공계', '준공계', '대금청구', '노무비청구', '안전·보험'];
+  var DOC_START = ['계약서류', '착공계', '안전·보험'];
+  var DOC_END = ['준공계', '대금청구', '노무비청구'];
+  var DOC_ITEMS = DOC_START.concat(DOC_END);
   var SUPPLY_TYPES = ['관급', '사급'];
   var INS_ITEMS = [['jae', '산재보험'], ['goyong', '고용보험'], ['health', '건강보험'], ['pension', '국민연금'], ['retire', '퇴직공제'], ['etc', '기타']];
   var CHG_KINDS = ['금액변경', '공기연장', '둘다'];
@@ -1476,7 +1487,7 @@ button:focus-visible,.chip:focus-visible,.tab:focus-visible,.kind:focus-visible,
     sites: ['현장별 투입현황', '계약 · 적용액 · 투입 · 원가율 비교'],
     vendors: ['거래처 지급·미지급', '발생액 자동집계 · 원터치 지급 · 단가표'],
     hq: ['본사 관리지출·월간 리포트', '임대료 · 차량 · 식대 · 월별 요약'],
-    docs: ['서류·공정사진', '공정사진과 착공·준공·청구 체크']
+    docs: ['서류·공정사진', '착공서류 · 준공서류 · 공정사진']
   };
   function renderNav() {
     var sh = '', th = '';
@@ -2396,10 +2407,7 @@ button:focus-visible,.chip:focus-visible,.tab:focus-visible,.kind:focus-visible,
       html += '<section class="card"><div class="card-h"><h2>서류 체크리스트</h2><span class="r">' + done + '/' + n + ' 완료</span></div><div class="card-b" style="padding-bottom:4px">' +
         '<div class="prog"><i style="width:' + Math.round(done / n * 100) + '%"></i></div>' +
         '<p class="hint" style="margin:4px 0 6px">' + esc(p.name) + '</p>';
-      DOC_ITEMS.forEach(function (k) {
-        var on = (DOC[p.id] || {})[k];
-        html += '<button class="chk" data-act="doc-toggle" data-k="' + esc(k) + '"><span class="box' + (on ? ' on' : '') + '">' + (on ? '✓' : '') + '</span><span>' + esc(k) + '</span><em>' + (on ? '완료' : '확인 필요') + '</em></button>';
-      });
+      html += docGroupsHtml(p.id);
       if (p.docs) html += '<p class="hint" style="margin-top:8px;border-top:1px dashed var(--line2);padding-top:8px">장부 메모 · ' + esc(p.docs) + '</p>';
       html += '<label class="f" style="margin-top:10px"><span>서류 메모</span><textarea id="dv-docs" placeholder="예: 하자보증서 미발급 · 안전관리비 발행일 공란">' + esc(p.docs || '') + '</textarea></label>';
       html += '</div></section>';
@@ -2533,8 +2541,27 @@ button:focus-visible,.chip:focus-visible,.tab:focus-visible,.kind:focus-visible,
       '<label class="filebtn" for="' + fname + '">' + pick + '</label>' +
       '<input type="file" id="' + fname + '" accept="application/pdf,image/*,.xlsx,.xls,.hwp,.hwpx" class="filenative"></div>';
   }
-  function stepContractHtml(p) {
-    return '<section class="sec"><div class="sec-head"><h3>② 계약서 등록</h3><span class="sum">금액 · 계약일 · 착공일 · 준공일</span></div>' +
+  function docCheckHtml(pid, items) {
+    return items.map(function (k) {
+      var on = (DOC[pid] || {})[k];
+      return '<button class="chk" data-act="doc-toggle" data-k="' + esc(k) + '"><span class="box' + (on ? ' on' : '') + '">' + (on ? '✓' : '') + '</span><span>' + esc(k) + '</span><em>' + (on ? '완료' : '확인 필요') + '</em></button>';
+    }).join('');
+  }
+  function docCount(pid, items) {
+    var n = 0;
+    items.forEach(function (k) { if ((DOC[pid] || {})[k]) n++; });
+    return n;
+  }
+  function docGroupsHtml(pid) {
+    return '<div class="doc-group"><div class="doc-h"><b>착공서류</b><span>' + docCount(pid, DOC_START) + '/' + DOC_START.length + '</span></div>' + docCheckHtml(pid, DOC_START) + '</div>' +
+      '<div class="doc-group"><div class="doc-h"><b>준공서류</b><span>' + docCount(pid, DOC_END) + '/' + DOC_END.length + '</span></div>' + docCheckHtml(pid, DOC_END) + '</div>';
+  }
+  /* ① 공사등록(사급/관급) + 계약서 등록 */
+  function contractSecHtml(p) {
+    return '<section class="sec"><div class="sec-head"><h3>① 공사등록 · 계약서 등록</h3><span class="sum">' + esc(p.supply) + ' · 금액·기간</span></div>' +
+      '<div class="supply-row" role="group" aria-label="공사 구분"><span class="seglab">구분</span>' + SUPPLY_TYPES.map(function (t) {
+        return '<button class="status-btn" data-act="supply" data-v="' + t + '" aria-pressed="' + (p.supply === t) + '">' + t + '</button>';
+      }).join('') + '<span class="supply-hint">' + (p.supply === '관급' ? '발주처 관급 계약' : '사급 계약') + '</span></div>' +
       '<div class="f2"><label class="f"><span>계약 금액 (원)</span><input id="cr-amount" inputmode="numeric" value="' + fmt(p.contract) + '"></label>' +
       '<label class="f"><span>계약일</span><input type="date" id="cr-date" value="' + esc(p.contractDate || '') + '"></label>' +
       '<label class="f"><span>착공일</span><input type="date" id="cr-start" value="' + esc(p.start || '') + '"></label>' +
@@ -2543,19 +2570,11 @@ button:focus-visible,.chip:focus-visible,.tab:focus-visible,.kind:focus-visible,
       fileBox('cfile', p.cfile) +
       '<p class="hint" style="margin:6px 0 0">외부 서버 연동 시 계약서 PDF 자동 읽기 지원 — 지금은 위 입력칸에 넣고 [계약서 내용 반영]을 누르면 바로 적용됩니다.</p></section>';
   }
-  function stepEstimateHtml(p) {
-    var ef = p.efile;
-    return '<section class="sec"><div class="sec-head"><h3>③ 원가계산서(내역서) 등록</h3><span class="sum">' + (ef ? esc(ef.name) : '미등록') + '</span></div>' +
-      fileBox('efile', ef) +
-      '<label class="f" style="margin-top:8px"><span>내역서 메모</span><input id="r-enote" value="' + esc(ef && ef.note ? ef.note : '') + '" placeholder="예: 보험료 포함 총액 · 관급자재 별도"></label>' +
-      '<p class="hint" style="margin:0">외부 서버 연동 시 PDF·엑셀 자동 읽기 지원. 지금은 아래 계산 칸에 금액을 직접 넣으면 바로 적용됩니다.</p></section>';
-  }
-  function stepCostHtml(p, c) {
+  /* ③ 계산 칸(총공사비 → 보험료 → 공급가 → 낙찰률) */
+  function costBodyHtml(p, c) {
     var p0 = p0Of(p), base = supplyOf(p), br = bidRateOf(p), std = stdOf(p);
     var rate = std ? c / std : 0, bal = std - c;
-    return '<section class="sec" id="step-cost"><div class="sec-head"><h3>④ 보험료 공제 · 공급가 · 낙찰률</h3><span class="sum">투입률 = 확정투입 ÷ 적용 기준액</span></div>' +
-      '<p class="hint" style="margin:0 0 8px">총공사비에서 보험료를 뺀 <b>공급가 기준</b>에 낙찰(하도급)률을 곱해 <b>적용 기준액</b>을 잡습니다.</p>' +
-      '<div class="calc">' +
+    return '<div class="calc">' +
       '<div class="cl"><span>총공사비 (부가세 포함)</span><b id="cv-total">' + fmt(p.contract) + '</b></div>' +
       insFieldsHtml('is', p.ins) +
       '<div class="cl"><span>공제 보험료 합계</span><b id="cv-ins">' + fmt(p0) + '</b></div>' +
@@ -2563,14 +2582,44 @@ button:focus-visible,.chip:focus-visible,.tab:focus-visible,.kind:focus-visible,
       '<div class="cl"><span>공급가 기준 (총공사비 − 보험료)</span><b id="cv-base">' + fmt(base) + '</b></div>' +
       '<div class="cl"><span>낙찰률 / 하도급 적용률 (%)</span><input id="bid-rate" inputmode="numeric" value="' + (p.bidRate === null ? fmt(Math.round(subRate(p) * 1000) / 10) : fmt(Math.round(p.bidRate * 10) / 10)) + '"></div>' +
       '<div class="cl strong"><span>적용 기준금액</span><b id="cv-std">' + fmt(std) + '</b></div>' +
-      '<div class="cl"><span>확정 투입</span><b id="cv-conf">' + fmt(c) + '</b></div>' +
-      '<div class="cl"><span>잔액 (적용 기준 − 확정 투입)</span><b id="cv-bal">' + fmt(bal) + '</b></div>' +
-      '<div class="cl"><span>투입률</span><b id="cv-rate">' + rateTxt(rate) + '</b></div>' +
       '</div>' +
-      '<div class="prog" style="margin:10px 0 0"><i id="cv-prog" style="width:' + Math.min(100, Math.round(rate * 100)) + '%"></i></div>' +
-      '<p class="hint" style="margin:8px 0 0">보험료·낙찰률을 넣으면 여기서 잡은 적용 기준액이 현장 집계·투입률에 그대로 쓰입니다. 비워 두면 예전처럼 계약금액 × 하도급률로 계산합니다.' +
-      (p.insDirect ? ' · 지금은 합계 직접 입력값(' + fmt(p.insDirect) + '원)을 씁니다.' : '') + '</p></section>';
+      '<p class="hint" style="margin:6px 0 0">보험료·낙찰률을 넣으면 이 금액이 ③ 투입률·잔액과 현장 집계에 그대로 쓰입니다. 비워 두면 계약금액 × 하도급률로 계산합니다.</p>';
   }
+  /* ② 착공서류 + 원가계산서(내역서) → 기준액 산정 */
+  function estimateSecHtml(p, c) {
+    var ef = p.efile, n = docCount(p.id, DOC_START);
+    return '<section class="sec"><div class="sec-head"><h3>② 착공서류 · 원가계산서</h3><span class="sum">착공서류 ' + n + '/' + DOC_START.length + ' · ' + (ef ? esc(ef.name) : '내역서 미등록') + '</span></div>' +
+      '<div class="doc-group"><div class="doc-h"><b>착공서류</b><span>' + n + '/' + DOC_START.length + '</span></div>' + docCheckHtml(p.id, DOC_START) + '</div>' +
+      '<div class="sec-sub">원가계산서(내역서) 등록</div>' +
+      fileBox('efile', ef) +
+      '<label class="f" style="margin-top:8px"><span>내역서 메모</span><input id="r-enote" value="' + esc(ef && ef.note ? ef.note : '') + '" placeholder="예: 보험료 포함 총액 · 관급자재 별도"></label>' +
+      '<p class="hint" style="margin:0 0 8px">외부 서버 연동 시 PDF·엑셀 자동 읽기 지원. 지금은 아래 칸에 금액을 직접 넣으면 바로 적용됩니다.</p>' +
+      costBodyHtml(p, c) +
+      '</section>';
+  }
+  /* ③ 투입일보 & 현장 집계 */
+  function investSecHtml(p, c, wl) {
+    var std = stdOf(p), rate = std ? c / std : 0, bal = std - c;
+    var recent = wl.slice(0, 5);
+    var wlHtml = recent.length ? recent.map(function (w) {
+      return '<div class="wl-row" style="padding-left:0;padding-right:0"><div class="wl-l"><div class="wl-t"><span class="kbadge ' + KC[w.kind] + '">' + esc(w.kind) + '</span><b>' + esc(w.item) + '</b>' +
+        (w.pend || !w.amt ? '<span class="pendbadge">금액 미확인</span>' : '') +
+        (w.conf === '확정' ? '' : '<span class="ubadge">미확정</span>') + '</div><div class="wl-m">' + md(w.date) + (w.vendor ? ' · ' + esc(w.vendor) : '') + '</div></div>' +
+        '<div class="wl-r"><div class="wl-amt">' + (w.pend || !w.amt ? '미정' : fmt(w.amt)) + '</div></div></div>';
+    }).join('') : '<p class="bills-empty">이 현장 일보가 아직 없습니다.</p>';
+    return '<section class="sec"><div class="sec-head"><h3>③ 투입일보 · 현장 집계</h3><span class="sum">' + wl.length + '건 · 확정 ' + compact(c) + '</span></div>' +
+      '<div class="calc">' +
+      '<div class="cl"><span>적용 기준금액</span><b id="iv-std">' + fmt(std) + '</b></div>' +
+      '<div class="cl"><span>확정 투입</span><b id="iv-conf">' + fmt(c) + '</b></div>' +
+      '<div class="cl strong"><span>잔액 (적용 기준 − 확정 투입)</span><b id="iv-bal">' + fmt(bal) + '</b></div>' +
+      '<div class="cl"><span>투입률</span><b id="iv-rate">' + rateTxt(rate) + '</b></div>' +
+      '</div>' +
+      '<div class="prog" style="margin:8px 0 10px"><i id="iv-prog" style="width:' + Math.min(100, Math.round(rate * 100)) + '%"></i></div>' +
+      '<div>' + wlHtml + '</div>' +
+      '<div class="form-actions" style="margin-top:8px"><button class="btn btn-line" data-act="dl-wl">일보 전체 보기</button>' +
+      '<button class="btn btn-amber" data-act="go-wl-here">+ 이 현장 일보 입력</button></div></section>';
+  }
+  /* ④ 변경계약 이력 */
   function stepChangesHtml(p) {
     var rows = p.changes.length ? p.changes.map(function (c, i) {
       return '<div class="chg"><div class="chg-l"><b>' + esc(c.d || '—') + '</b><span class="chg-k">' + esc(c.kind) + '</span>' +
@@ -2578,7 +2627,7 @@ button:focus-visible,.chip:focus-visible,.tab:focus-visible,.kind:focus-visible,
         (c.end ? (c.amt ? ' · ' : '') + '준공 ' + esc(c.end) : '') + (c.why ? ' · ' + esc(c.why) : '') + '</span></div>' +
         '<button class="bill-x" data-act="chg-del" data-i="' + i + '">삭제</button></div>';
     }).join('') : '<p class="bills-empty">변경계약 이력이 없습니다.</p>';
-    return '<section class="sec"><div class="sec-head"><h3>⑤ 변경계약 이력</h3><span class="sum">공기 연장 · 금액 변경</span></div>' +
+    return '<section class="sec"><div class="sec-head"><h3>④ 변경계약 이력</h3><span class="sum">공기 연장 · 금액 변경</span></div>' +
       '<div class="chgs">' + rows + '</div>' +
       '<div class="billform" style="margin-top:8px">' +
       '<div class="f2"><label class="f"><span>변경일</span><input type="date" id="ch-date" value="' + todayISO() + '"></label>' +
@@ -2589,16 +2638,14 @@ button:focus-visible,.chip:focus-visible,.tab:focus-visible,.kind:focus-visible,
       '<button class="btn btn-solid btn-block" data-act="chg-add">변경계약 추가</button></div>' +
       '<p class="hint" style="margin:8px 0 0">추가하면 이 공사의 총공사비·준공일·적용 기준액·투입률이 바로 갱신됩니다.</p></section>';
   }
-  function stepSettleHtml(p) {
+  /* ⑤ 보험료 정산 칸 */
+  function settleBodyHtml(p) {
     var p0 = p0Of(p), std = stdOf(p), bills = billed(p);
     var st = p.settle, p1 = settleInsOf(p);
     var diff = (p1 === null ? 0 : p1 - p0);
     var fin = std + diff;
     var left = fin - bills;
-    var applied = st && st.applied;
-    return '<section class="sec" id="step-settle"><div class="sec-head"><h3>⑥ 최종 보험료 정산 · 대금청구</h3><span class="sum">' + (st ? '정산 입력됨' : '정산 전') + '</span></div>' +
-      '<p class="hint" style="margin:0 0 8px">실제 납부한 보험료를 넣으면 당초 공제액과의 차액이 최종 대금청구액에 반영됩니다.</p>' +
-      '<div class="calc">' +
+    return '<div class="calc">' +
       '<div class="cl"><span>당초 보험료 (계약 시 공제)</span><b>' + fmt(p0) + '</b></div>' +
       insFieldsHtml('sf', st ? st.ins : null) +
       '<div class="cl"><span>실제 정산 보험료 합계 <em class="mini">직접 입력 시 우선</em></span><input id="sf-direct" inputmode="numeric" value="' + (st && st.direct ? fmt(st.direct) : '') + '" placeholder="0"></div>' +
@@ -2609,9 +2656,34 @@ button:focus-visible,.chip:focus-visible,.tab:focus-visible,.kind:focus-visible,
       '<div class="cl"><span>이미 청구한 금액</span><b id="sv-billed">' + fmt(bills) + '</b></div>' +
       '<div class="cl"><span>청구에 적용할 잔액</span><b id="sv-left">' + (left > 0 ? fmt(left) : '—') + '</b></div>' +
       '</div>' +
-      '<button class="btn btn-amber btn-block" id="claim-btn" data-act="claim-apply">청구 이력에 적용' + (left > 0 ? ' · ' + fmt(left) + '원' : '') + '</button>' +
-      (applied ? '<p class="hint" style="margin:6px 0 0">' + esc(applied.date) + '에 ' + fmt(applied.amount) + '원을 최종 청구로 넣었습니다. 청구 이력에서 고칠 수 있어요.</p>'
-        : '<p class="hint" style="margin:6px 0 0">최종 청구액 = 적용 기준금액 + 보험료 정산 차액. 위에서 실제 보험료를 넣으면 금액이 확정됩니다.</p>') +
+      '<button class="btn btn-amber btn-block" id="claim-btn" data-act="claim-apply">청구 이력에 적용' + (left > 0 ? ' · ' + fmt(left) + '원' : '') + '</button>';
+  }
+  /* ⑤ 준공서류 · 정산 · 대금청구/수금 */
+  function finalSecHtml(p) {
+    var b = billed(p), q = paidAmt(p), a = b - q;
+    var n = docCount(p.id, DOC_END);
+    var bills = p.bills.length ? p.bills.map(billRow).join('') : '<p class="bills-empty">청구·수금 기록이 없습니다.</p>';
+    var form = '';
+    if (state.billForm) {
+      form = '<div class="billform"><div class="f2">' +
+        '<label class="f"><span>청구일</span><input type="date" id="b-date" value="' + todayISO() + '"></label>' +
+        '<label class="f"><span>청구금액</span><input type="text" inputmode="numeric" id="b-amount" placeholder="0"></label>' +
+        '<label class="f"><span>입금일</span><input type="date" id="b-pdate"></label>' +
+        '<label class="f"><span>입금액</span><input type="text" inputmode="numeric" id="b-paid" placeholder="0"></label></div>' +
+        '<label class="f"><span>비고</span><input type="text" id="b-note" placeholder="예: 대금청구서 제출"></label>' +
+        '<div class="form-actions"><button class="btn btn-line" data-act="bill-cancel">취소</button><button class="btn btn-solid" data-act="bill-save">저장</button></div></div>';
+    }
+    var applied = p.settle && p.settle.applied;
+    return '<section class="sec"><div class="sec-head"><h3>⑤ 준공서류 · 보험료 정산 · 대금청구</h3><span class="sum">준공서류 ' + n + '/' + DOC_END.length + ' · 청구 ' + compact(b) + '</span></div>' +
+      '<div class="doc-group"><div class="doc-h"><b>준공서류</b><span>' + n + '/' + DOC_END.length + '</span></div>' + docCheckHtml(p.id, DOC_END) + '</div>' +
+      '<div class="sec-sub">최종 보험료 정산</div>' +
+      '<p class="hint" style="margin:0 0 8px">실제 납부한 보험료를 넣으면 당초 공제액과의 차액이 최종 대금청구액에 반영됩니다.</p>' +
+      settleBodyHtml(p) +
+      (applied ? '<p class="hint" style="margin:6px 0 0">' + esc(applied.date) + '에 ' + fmt(applied.amount) + '원을 최종 청구로 넣었습니다. 아래 청구 이력에서 고칠 수 있어요.</p>'
+        : '<p class="hint" style="margin:6px 0 0">최종 청구액 = 적용 기준금액 + 보험료 정산 차액.</p>') +
+      '<div class="sec-sub">대금청구 · 수금 이력</div>' +
+      '<div class="bills">' + bills + '</div>' +
+      (state.billForm ? form : '<button class="addbtn" data-act="bill-new">+ 청구 · 수금 행 추가</button>') +
       '</section>';
   }
   function updateCostView(p) {
@@ -2622,14 +2694,15 @@ button:focus-visible,.chip:focus-visible,.tab:focus-visible,.kind:focus-visible,
     set('cv-ins', fmt(p0));
     set('cv-base', fmt(base));
     set('cv-std', fmt(std));
-    set('cv-conf', fmt(c));
-    set('cv-bal', fmt(std - c));
-    set('cv-rate', rateTxt(rate));
-    var bar = $('cv-prog'); if (bar) bar.style.width = Math.min(100, Math.round(rate * 100)) + '%';
     set('m-std', fmt(std));
     set('m-conf', fmt(c));
     set('m-rate', c ? rateTxt(rate) : '—');
     set('m-bal', c ? fmt(std - c) : '—');
+    set('iv-std', fmt(std));
+    set('iv-conf', fmt(c));
+    set('iv-bal', fmt(std - c));
+    set('iv-rate', rateTxt(rate));
+    var iv = $('iv-prog'); if (iv) iv.style.width = Math.min(100, Math.round(rate * 100)) + '%';
     var st = p.settle, p1 = settleInsOf(p);
     var diff = (p1 === null ? 0 : p1 - p0), fin = std + diff, bills = billed(p), left = fin - bills;
     set('sv-ins', p1 === null ? '—' : fmt(p1));
@@ -2643,6 +2716,68 @@ button:focus-visible,.chip:focus-visible,.tab:focus-visible,.kind:focus-visible,
     if (btn) btn.textContent = '청구 이력에 적용' + (left > 0 ? ' · ' + fmt(left) + '원' : '');
   }
 
+  function renderDetail(id) {
+    var p = P.byId[id]; if (!p) return;
+    var b = billed(p), q = paidAmt(p), a = b - q;
+    var c = confOf(p.id), std = stdOf(p), diff = std - c, u = unconfOf(p.id);
+    var rate = std ? c / std : 0;
+    var d = daysLeft(p.end);
+    var dTxt = d === null ? '' : (d < 0 ? '지연 ' + (-d) + '일' : dLabel(d));
+    var wl = WL.byPid[p.id] || [];
+    var phs = phOf(p.id), dn = docDone(p.id);
+    var memos = p.memo.length ? '<ul class="memos">' + p.memo.map(function (m) {
+      return '<li class="memo"><time>' + esc(m.d || '메모') + '</time><p>' + esc(m.t) + '</p></li>';
+    }).join('') + '</ul>' : '<p class="bills-empty">메모가 없습니다.</p>';
+
+    $('sheet-body').innerHTML =
+      '<div class="d-tags"><span class="tag">' + esc(GL[p.group]) + '</span>' +
+      '<span class="tagtype' + (p.supply === '사급' ? ' sagup' : '') + '">' + esc(p.supply) + '</span>' +
+      '<span class="tag mono">' + esc(p.id) + '</span>' +
+      (p.group === '직영외' && p.partner ? '<span class="tag">' + esc(p.partner) + '</span>' : '') +
+      (hasCost(p) ? '<span class="tag">낙찰 ' + rateTxt(bidRateOf(p)) + '</span>' : (subRate(p) !== 1 ? '<span class="tag">하도급 ' + rateTxt(subRate(p)) + '</span>' : '<span class="tag">직영</span>')) + '</div>' +
+      '<h2 class="d-name" id="sheet-title">' + esc(p.name) + '</h2>' +
+      '<p class="d-client">' + esc(p.client) + (p.contractDate ? ' · 계약 ' + esc(p.contractDate) : '') + '</p>' +
+      '<div class="status-row" role="group" aria-label="진행상태">' + STATUSES.map(function (s) {
+        return '<button class="status-btn" data-act="status" data-s="' + esc(s) + '" aria-pressed="' + (p.status === s) + '">' + esc(s) + '</button>';
+      }).join('') + '</div>' +
+      '<div class="metrics">' +
+      '<div class="metric"><span>계약금액</span><b>' + fmt(p.contract) + '</b></div>' +
+      '<div class="metric"><span>청구</span><b>' + fmt(b) + '</b></div>' +
+      '<div class="metric"><span>수금</span><b>' + fmt(q) + '</b></div>' +
+      '<div class="metric ar"><span>미수금</span><b>' + fmt(a) + '</b></div>' +
+      '</div>' +
+      '<div class="metrics">' +
+      '<div class="metric"><span>적용 기준액</span><b id="m-std">' + fmt(std) + '</b></div>' +
+      '<div class="metric"><span>확정 투입</span><b id="m-conf">' + fmt(c) + '</b></div>' +
+      '<div class="metric"><span>투입률</span><b id="m-rate">' + (c ? rateTxt(rate) : '—') + '</b></div>' +
+      '<div class="metric ' + (diff < 0 ? 'neg' : 'pos') + '"><span>잔액</span><b id="m-bal">' + (c ? fmt(diff) : '—') + '</b></div>' +
+      '</div>' +
+      '<div class="prog" style="margin:4px 0 10px"><i style="width:' + Math.min(100, Math.round(rate * 100)) + '%"></i></div>' +
+      (c ? '' : '<p class="hint" style="margin:-4px 0 10px">투입일보가 없어 투입률·잔액은 비워 있습니다.</p>') +
+      (u ? '<p class="hint" style="margin:-4px 0 10px">미확정 일보 ' + fmt(u) + '원은 투입·잔액에서 제외했습니다.</p>' : '') +
+      '<div class="period"><span>착공 <b>' + esc(p.start) + '</b> → 준공 <b>' + esc(p.end) + '</b></span><b>' + esc(dTxt) + '</b></div>' +
+
+      contractSecHtml(p) +
+      estimateSecHtml(p, c) +
+      investSecHtml(p, c, wl) +
+      stepChangesHtml(p) +
+      finalSecHtml(p) +
+
+      '<section class="sec"><div class="sec-head"><h3>서류 · 공정사진</h3><span class="sum">서류 ' + dn + '/' + DOC_ITEMS.length + ' · 사진 ' + phs.length + '장</span></div>' +
+      '<div class="prog"><i style="width:' + Math.round(dn / DOC_ITEMS.length * 100) + '%"></i></div>' +
+      '<div class="form-actions" style="margin-top:8px"><button class="btn btn-line" data-act="dl-docs">서류·사진 열기</button></div></section>' +
+
+      '<section class="sec"><div class="sec-head"><h3>계약 · 하도급 설정</h3></div>' +
+      '<div class="f2"><label class="f"><span>계약금액 (원)</span><input type="text" inputmode="numeric" id="d-contract" value="' + fmt(p.contract) + '"></label>' +
+      '<label class="f"><span>하도급률 (%)</span><input type="text" inputmode="numeric" id="d-rate" value="' + fmt(subRate(p) * 100) + '"></label></div>' +
+      '<p class="hint" style="margin-top:-4px">변경 전 금액 ' + fmt(p.base) + '원 · 위 ②에서 보험료·낙찰률을 넣으면 그 계산이 우선합니다.</p></section>' +
+
+      '<section class="sec"><div class="sec-head"><h3>메모</h3><span class="sum">' + p.memo.length + '건</span></div>' + memos +
+      '<label class="f" style="margin-top:9px"><textarea id="m-text" placeholder="현장 메모, 발주처 연락 내용…"></textarea></label>' +
+      '<button class="addbtn" data-act="memo-add">+ 메모 추가</button></section>' +
+      (p.custom ? '<button class="danger" data-act="custom-del">이 공사 삭제</button>' : '') +
+      '<div style="height:8px"></div>';
+  }
   function costFieldChange(p, field, id, raw) {
     var v = Number(digits(raw)) || 0;
     if (field === 'ins') {
@@ -2662,97 +2797,6 @@ button:focus-visible,.chip:focus-visible,.tab:focus-visible,.kind:focus-visible,
     if (!p.settle.date) p.settle.date = todayISO();
   }
 
-  function renderDetail(id) {
-    var p = P.byId[id]; if (!p) return;
-    var b = billed(p), q = paidAmt(p), a = b - q;
-    var c = confOf(p.id), std = stdOf(p), diff = std - c, u = unconfOf(p.id);
-    var rate = std ? c / std : 0;
-    var d = daysLeft(p.end);
-    var dTxt = d === null ? '' : (d < 0 ? '지연 ' + (-d) + '일' : dLabel(d));
-    var wl = WL.byPid[p.id] || [];
-    var recent = wl.slice(0, 5);
-    var phs = phOf(p.id), dn = docDone(p.id);
-    var bills = p.bills.length ? p.bills.map(billRow).join('') : '<p class="bills-empty">청구·수금 기록이 없습니다.</p>';
-    var form = '';
-    if (state.billForm) {
-      form = '<div class="billform"><div class="f2">' +
-        '<label class="f"><span>청구일</span><input type="date" id="b-date" value="' + todayISO() + '"></label>' +
-        '<label class="f"><span>청구금액</span><input type="text" inputmode="numeric" id="b-amount" placeholder="0"></label>' +
-        '<label class="f"><span>입금일</span><input type="date" id="b-pdate"></label>' +
-        '<label class="f"><span>입금액</span><input type="text" inputmode="numeric" id="b-paid" placeholder="0"></label></div>' +
-        '<label class="f"><span>비고</span><input type="text" id="b-note" placeholder="예: 대금청구서 제출"></label>' +
-        '<div class="form-actions"><button class="btn btn-line" data-act="bill-cancel">취소</button><button class="btn btn-solid" data-act="bill-save">저장</button></div></div>';
-    }
-    var memos = p.memo.length ? '<ul class="memos">' + p.memo.map(function (m) {
-      return '<li class="memo"><time>' + esc(m.d || '메모') + '</time><p>' + esc(m.t) + '</p></li>';
-    }).join('') + '</ul>' : '<p class="bills-empty">메모가 없습니다.</p>';
-    var wlHtml = recent.length ? recent.map(function (w) {
-      return '<div class="wl-row" style="padding-left:0;padding-right:0"><div class="wl-l"><div class="wl-t"><span class="kbadge ' + KC[w.kind] + '">' + esc(w.kind) + '</span><b>' + esc(w.item) + '</b>' +
-        (w.conf === '확정' ? '' : '<span class="ubadge">미확정</span>') + '</div><div class="wl-m">' + md(w.date) + (w.vendor ? ' · ' + esc(w.vendor) : '') + '</div></div>' +
-        '<div class="wl-r"><div class="wl-amt">' + fmt(w.amt) + '</div></div></div>';
-    }).join('') : '<p class="bills-empty">이 현장 일보가 아직 없습니다.</p>';
-
-    $('sheet-body').innerHTML =
-      '<div class="d-tags"><span class="tag">' + esc(GL[p.group]) + '</span>' +
-      '<span class="tagtype' + (p.supply === '사급' ? ' sagup' : '') + '">' + esc(p.supply) + '</span>' +
-      '<span class="tag mono">' + esc(p.id) + '</span>' +
-      (p.group === '직영외' && p.partner ? '<span class="tag">' + esc(p.partner) + '</span>' : '') +
-      (hasCost(p) ? '<span class="tag">낙찰 ' + rateTxt(bidRateOf(p)) + '</span>' : (subRate(p) !== 1 ? '<span class="tag">하도급 ' + rateTxt(subRate(p)) + '</span>' : '<span class="tag">직영</span>')) + '</div>' +
-      '<h2 class="d-name" id="sheet-title">' + esc(p.name) + '</h2>' +
-      '<p class="d-client">' + esc(p.client) + (p.contractDate ? ' · 계약 ' + esc(p.contractDate) : '') + '</p>' +
-      '<div class="status-row" role="group" aria-label="진행상태">' + STATUSES.map(function (s) {
-        return '<button class="status-btn" data-act="status" data-s="' + esc(s) + '" aria-pressed="' + (p.status === s) + '">' + esc(s) + '</button>';
-      }).join('') + '</div>' +
-      '<div class="supply-row" role="group" aria-label="공사 구분"><span class="seglab">① 구분</span>' + SUPPLY_TYPES.map(function (t) {
-        return '<button class="status-btn" data-act="supply" data-v="' + t + '" aria-pressed="' + (p.supply === t) + '">' + t + '</button>';
-      }).join('') + '<span class="supply-hint">' + (p.supply === '관급' ? '발주처 관급 계약' : '사급 계약') + '</span></div>' +
-      '<div class="metrics">' +
-      '<div class="metric"><span>계약금액</span><b>' + fmt(p.contract) + '</b></div>' +
-      '<div class="metric"><span>청구</span><b>' + fmt(b) + '</b></div>' +
-      '<div class="metric"><span>수금</span><b>' + fmt(q) + '</b></div>' +
-      '<div class="metric ar"><span>미수금</span><b>' + fmt(a) + '</b></div>' +
-      '</div>' +
-      '<div class="metrics">' +
-      '<div class="metric"><span>적용 기준액</span><b id="m-std">' + fmt(std) + '</b></div>' +
-      '<div class="metric"><span>확정 투입</span><b id="m-conf">' + fmt(c) + '</b></div>' +
-      '<div class="metric"><span>투입률</span><b id="m-rate">' + (c ? rateTxt(rate) : '—') + '</b></div>' +
-      '<div class="metric ' + (diff < 0 ? 'neg' : 'pos') + '"><span>잔액</span><b id="m-bal">' + (c ? fmt(diff) : '—') + '</b></div>' +
-      '</div>' +
-      '<div class="prog" style="margin:4px 0 10px"><i style="width:' + Math.min(100, Math.round(rate * 100)) + '%"></i></div>' +
-      (c ? '' : '<p class="hint" style="margin:-4px 0 10px">투입일보가 없어 투입률·잔액은 비워 있습니다.</p>') +
-      (u ? '<p class="hint" style="margin:-4px 0 10px">미확정 일보 ' + fmt(u) + '원은 투입·잔액에서 제외했습니다.</p>' : '') +
-      '<div class="period"><span>착공 <b>' + esc(p.start) + '</b> → 준공 <b>' + esc(p.end) + '</b></span><b>' + esc(dTxt) + '</b></div>' +
-
-      stepContractHtml(p) +
-      stepEstimateHtml(p) +
-      stepCostHtml(p, c) +
-      stepChangesHtml(p) +
-      stepSettleHtml(p) +
-
-      '<section class="sec"><div class="sec-head"><h3>청구 · 수금 이력</h3><span class="sum">청구 ' + compact(b) + ' · 수금 ' + compact(q) + ' · 미수 ' + compact(a) + '</span></div>' +
-      '<div class="bills">' + bills + '</div>' +
-      (state.billForm ? form : '<button class="addbtn" data-act="bill-new">+ 청구 · 수금 행 추가</button>') + '</section>' +
-
-      '<section class="sec"><div class="sec-head"><h3>투입일보</h3><span class="sum">' + wl.length + '건 · 확정 ' + compact(c) + '</span></div>' +
-      '<div>' + wlHtml + '</div>' +
-      '<div class="form-actions" style="margin-top:8px"><button class="btn btn-line" data-act="dl-wl">일보 전체 보기</button>' +
-      '<button class="btn btn-amber" data-act="go-wl-here">+ 이 현장 일보 입력</button></div></section>' +
-
-      '<section class="sec"><div class="sec-head"><h3>서류 · 공정사진</h3><span class="sum">서류 ' + dn + '/' + DOC_ITEMS.length + ' · 사진 ' + phs.length + '장</span></div>' +
-      '<div class="prog"><i style="width:' + Math.round(dn / DOC_ITEMS.length * 100) + '%"></i></div>' +
-      '<div class="form-actions" style="margin-top:8px"><button class="btn btn-line" data-act="dl-docs">서류·사진 열기</button></div></section>' +
-
-      '<section class="sec"><div class="sec-head"><h3>계약 · 하도급 설정</h3></div>' +
-      '<div class="f2"><label class="f"><span>계약금액 (원)</span><input type="text" inputmode="numeric" id="d-contract" value="' + fmt(p.contract) + '"></label>' +
-      '<label class="f"><span>하도급률 (%)</span><input type="text" inputmode="numeric" id="d-rate" value="' + fmt(subRate(p) * 100) + '"></label></div>' +
-      '<p class="hint" style="margin-top:-4px">변경 전 금액 ' + fmt(p.base) + '원 · 위 ④에서 보험료·낙찰률을 넣으면 그 계산이 우선합니다.</p></section>' +
-
-      '<section class="sec"><div class="sec-head"><h3>메모</h3><span class="sum">' + p.memo.length + '건</span></div>' + memos +
-      '<label class="f" style="margin-top:9px"><textarea id="m-text" placeholder="현장 메모, 발주처 연락 내용…"></textarea></label>' +
-      '<button class="addbtn" data-act="memo-add">+ 메모 추가</button></section>' +
-      (p.custom ? '<button class="danger" data-act="custom-del">이 공사 삭제</button>' : '') +
-      '<div style="height:8px"></div>';
-  }
   function billRow(b, i) {
     var diff = b.amount - b.paid;
     return '<div class="bill"><div class="bill-l">청구 ' + (b.date ? md(b.date) : '—') + ' · <span class="num">' + fmt(b.amount) + '</span>원' +
@@ -3104,11 +3148,16 @@ button:focus-visible,.chip:focus-visible,.tab:focus-visible,.kind:focus-visible,
         break;
       }
       case 'doc-toggle': {
-        if (!state.docPid) break;
+        var dpid = (state.sheet && state.sheet.kind === 'detail') ? state.sheet.id : state.docPid;
+        if (!dpid) break;
         var k = el.getAttribute('data-k');
-        var d = DOC[state.docPid] || (DOC[state.docPid] = {});
+        var d = DOC[dpid] || (DOC[dpid] = {});
         if (d[k]) delete d[k]; else d[k] = 1;
-        if (put('doc:' + state.docPid, { pid: state.docPid, v: d })) { stampSaved(); viewDocs(); }
+        if (put('doc:' + dpid, { pid: dpid, v: d })) {
+          stampSaved();
+          if (state.sheet && state.sheet.kind === 'detail') { renderSheet(); render(); }
+          else viewDocs();
+        }
         break;
       }
       case 'ph-open': openSheet('photo', id); break;
