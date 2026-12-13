@@ -2813,7 +2813,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     var list = state.wlItems || [];
     if (!list.length) {
       box.className = 'wrecs empty';
-      box.innerHTML = '<div class="wrec-empty"><b>아직 담은 품목이 없습니다</b><span>2번에서 항목을 골라 「이 품목 담기」를 누르면 차례로 쌓입니다.</span></div>';
+      box.innerHTML = '<div class="wrec-empty"><b>아직 담은 품목이 없습니다</b><span>위 7개 항목에서 하나를 골라 「이 품목 담기」를 누르면 차례로 쌓입니다.</span></div>';
       updateDayTotal();
       return;
     }
@@ -6893,7 +6893,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     DOC_STEPS.forEach(function (st) {
       var n = stepDoneCount(pid, st), full = n === st.items.length;
       html += '<section class="card step7' + (full ? ' done' : '') + '"><div class="card-h"><h2><span class="stepno">' + st.n + '</span>' + esc(st.t) + '</h2>' +
-        '<span class="r">' + n + '/' + st.items.length + (full ? ' 완료' : ' 확인 필요') + '</span></div><div class="card-b" style="padding-top:4px;padding-bottom:6px">' +
+        '<span class="r">' + n + '/' + st.items.length + (full ? ' 완료' : ' · ' + (st.items.length - n) + ' 확인 필요') + '</span></div><div class="card-b" style="padding-top:4px;padding-bottom:6px">' +
         st.items.map(function (it) {
           var on = docDoneOf(pid, it[0]);
           return '<button class="chk" data-act="doc-toggle" data-k="' + esc(it[0]) + '">' +
