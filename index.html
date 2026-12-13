@@ -751,6 +751,15 @@ button:focus-visible,.chip:focus-visible,.tab:focus-visible,.kind:focus-visible,
 .sec-sub{font-size:10.5px;font-weight:800;color:var(--muted);letter-spacing:.03em;text-transform:uppercase;margin:14px 0 6px;display:flex;align-items:center;gap:7px}
 .sec-sub::after{content:'';flex:1;height:1px;background:var(--line2)}
 
+.setup{background:var(--paper2);border:1px solid var(--line2);border-radius:12px;padding:11px 12px 6px;margin-bottom:10px}
+.setup-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.setup-in{flex:1;min-width:110px;border:1px solid var(--line);border-radius:9px;padding:8px 10px;font-size:13px;background:var(--paper);color:inherit;outline:none}
+.setup-in:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(31,106,168,.14)}
+.setup-hint{display:flex;align-items:flex-end;font-size:10px;color:var(--faint);line-height:1.5;padding-bottom:4px}
+.okline{display:flex;align-items:center;gap:8px;margin:2px 0 8px;flex-wrap:wrap}
+.okbadge{font-size:10.5px;font-weight:800;padding:5px 10px;border-radius:999px;background:var(--emeraldS);color:var(--emerald)}
+.ok-sub{font-family:var(--mono);font-size:10px;color:var(--muted)}
+
 /* ================= responsive ================= */
 @media (min-width:760px){
   :root{--pad:24px}
@@ -909,6 +918,9 @@ button:focus-visible,.chip:focus-visible,.tab:focus-visible,.kind:focus-visible,
   var SUPPLY_TYPES = ['관급', '사급'];
   var INS_ITEMS = [['jae', '산재보험'], ['goyong', '고용보험'], ['health', '건강보험'], ['pension', '국민연금'], ['retire', '퇴직공제'], ['etc', '기타']];
   var CHG_KINDS = ['금액변경', '공기연장', '둘다'];
+  var SUB_TYPES = ['직영', '하도급'];
+  var WASTE_TYPES = ['사급', '관급', '해당없음'];
+  var FEE_ITEMS = [['safety', '산업안전보건관리비'], ['env', '환경보전비'], ['safe', '안전관리비'], ['quality', '품질관리비']];
   /* ② 비목별 세부 품목 칩 — 단가표에 없는 항목은 기본 단가(고쳐 쓸 수 있음) */
   var ITEM_EXTRA = {
     '인건비': [
@@ -1094,6 +1106,13 @@ button:focus-visible,.chip:focus-visible,.tab:focus-visible,.kind:focus-visible,
     out.bidRate = (typeof p.bidRate === 'number' && isFinite(p.bidRate)) ? p.bidRate : null;
     out.changes = Array.isArray(p.changes) ? p.changes.map(normChange) : [];
     out.settle = (p.settle && typeof p.settle === 'object') ? p.settle : null;
+    out.subType = p.subType === '직영' || p.subType === '하도급' ? p.subType : (p.group === '도방직영' ? '직영' : '하도급');
+    out.subPartner = p.subPartner || '';
+    out.agent = (p.agent && typeof p.agent === 'object') ? { name: p.agent.name || '', phone: p.agent.phone || '' } : { name: '', phone: '' };
+    out.fees = (p.fees && typeof p.fees === 'object') ? p.fees : {};
+    out.waste = WASTE_TYPES.indexOf(p.waste) >= 0 ? p.waste : '해당없음';
+    out.startOk = !!p.startOk;
+    out.startDate = p.startDate || '';
     return out;
   }
   function normChange(c) {
@@ -1104,7 +1123,11 @@ button:focus-visible,.chip:focus-visible,.tab:focus-visible,.kind:focus-visible,
       amt: Number(c.amt) || 0,
       end: c.end || '',
       prevEnd: c.prevEnd || '',
-      why: c.why || ''
+      why: c.why || '',
+      prevContract: Number(c.prevContract) || 0,
+      prevIns: (c.prevIns && typeof c.prevIns === 'object') ? c.prevIns : null,
+      prevInsDirect: Number(c.prevInsDirect) || 0,
+      prevFees: (c.prevFees && typeof c.prevFees === 'object') ? c.prevFees : null
     };
   }
   function loadProjects() {
@@ -1136,6 +1159,13 @@ button:focus-visible,.chip:focus-visible,.tab:focus-visible,.kind:focus-visible,
       if (typeof patch.bidRate === 'number') p.bidRate = patch.bidRate;
       if (Array.isArray(patch.changes)) p.changes = patch.changes.map(normChange);
       if (patch.settle && typeof patch.settle === 'object') p.settle = patch.settle;
+      if (patch.subType === '직영' || patch.subType === '하도급') p.subType = patch.subType;
+      if (typeof patch.subPartner === 'string') p.subPartner = patch.subPartner;
+      if (patch.agent && typeof patch.agent === 'object') p.agent = { name: patch.agent.name || '', phone: patch.agent.phone || '' };
+      if (patch.fees && typeof patch.fees === 'object') p.fees = patch.fees;
+      if (WASTE_TYPES.indexOf(patch.waste) >= 0) p.waste = patch.waste;
+      if (typeof patch.startOk === 'boolean') p.startOk = patch.startOk;
+      if (typeof patch.startDate === 'string') p.startDate = patch.startDate;
     });
     return list;
   }
@@ -1144,7 +1174,9 @@ button:focus-visible,.chip:focus-visible,.tab:focus-visible,.kind:focus-visible,
       id: p.id, contract: p.contract, status: p.status, bills: p.bills, memo: p.memo, docs: p.docs,
       supply: p.supply, contractDate: p.contractDate, start: p.start, end: p.end,
       cfile: p.cfile, efile: p.efile,
-      ins: p.ins, insDirect: p.insDirect, bidRate: p.bidRate, changes: p.changes, settle: p.settle
+      ins: p.ins, insDirect: p.insDirect, bidRate: p.bidRate, changes: p.changes, settle: p.settle,
+      subType: p.subType, subPartner: p.subPartner, agent: p.agent, fees: p.fees, waste: p.waste,
+      startOk: p.startOk, startDate: p.startDate
     };
     if (put('p:' + p.id, payload)) stampSaved();
   }
@@ -1258,7 +1290,23 @@ button:focus-visible,.chip:focus-visible,.tab:focus-visible,.kind:focus-visible,
   function bidRateOf(p) {
     return typeof p.bidRate === 'number' ? p.bidRate / 100 : subRate(p);
   }
-  function supplyOf(p) { return Math.max(p.contract - p0Of(p), 0); }
+  function feeSumOf(obj) {
+    var s = 0;
+    FEE_ITEMS.forEach(function (it) { s += Number((obj || {})[it[0]]) || 0; });
+    return s;
+  }
+  function feeSum(p) { return feeSumOf(p.fees); }
+  function settleFeeOf(p) {
+    var st = p.settle;
+    if (!st) return null;
+    var direct = Number(st.feeDirect) || 0;
+    if (direct > 0) return direct;
+    if (st.fees && typeof st.fees === 'object') return feeSumOf(st.fees);
+    return null;
+  }
+  function subTypeOf(p) { return p.subType === '직영' ? '직영' : '하도급'; }
+  /* 공사실행금액(공급가 기준) = 총공사비 − 보험료 합계 − 법정 관리비 합계 */
+  function supplyOf(p) { return Math.max(p.contract - p0Of(p) - feeSum(p), 0); }
   /* 적용 기준금액: 보험료·낙찰률을 넣었으면 (총공사비 − 보험료) × 낙찰률, 아니면 기존 계약 × 하도급률 */
   function stdOf(p) {
     return hasCost(p) ? Math.round(supplyOf(p) * bidRateOf(p)) : Math.round(p.contract * subRate(p));
@@ -1266,7 +1314,8 @@ button:focus-visible,.chip:focus-visible,.tab:focus-visible,.kind:focus-visible,
   /* 최종 대금청구 확정액 = 적용 기준금액 + (실제 정산 보험료 − 당초 보험료) */
   function finalClaimOf(p) {
     var p0 = p0Of(p), p1 = settleInsOf(p);
-    return stdOf(p) + ((p1 === null ? p0 : p1) - p0);
+    var f0 = feeSum(p), f1 = settleFeeOf(p);
+    return stdOf(p) + ((p1 === null ? p0 : p1) - p0) + ((f1 === null ? f0 : f1) - f0);
   }
   function confOf(pid) {
     var a = WL.byPid[pid], s = 0;
@@ -2506,6 +2555,8 @@ button:focus-visible,.chip:focus-visible,.tab:focus-visible,.kind:focus-visible,
   function hideSheet() {
     var s = $('sheet');
     if (s) s.hidden = true;
+    var b = $('sheet-body');
+    if (b) b.innerHTML = '';
     document.body.classList.remove('locked');
     state.sheet = null;
     updateChrome();
@@ -2570,30 +2621,63 @@ button:focus-visible,.chip:focus-visible,.tab:focus-visible,.kind:focus-visible,
       fileBox('cfile', p.cfile) +
       '<p class="hint" style="margin:6px 0 0">외부 서버 연동 시 계약서 PDF 자동 읽기 지원 — 지금은 위 입력칸에 넣고 [계약서 내용 반영]을 누르면 바로 적용됩니다.</p></section>';
   }
-  /* ③ 계산 칸(총공사비 → 보험료 → 공급가 → 낙찰률) */
+  function feeFieldsHtml(obj) {
+    return '<div class="ins-grid">' + FEE_ITEMS.map(function (it) {
+      var v = Number((obj || {})[it[0]]) || 0;
+      return '<label class="f"><span>' + it[1] + '</span><input id="fee-' + it[0] + '" inputmode="numeric" value="' + (v ? fmt(v) : '') + '" placeholder="0"></label>';
+    }).join('') + '</div>';
+  }
+  function feeFieldsSettleHtml(obj) {
+    return '<div class="ins-grid">' + FEE_ITEMS.map(function (it) {
+      var v = Number((obj || {})[it[0]]) || 0;
+      return '<label class="f"><span>' + it[1] + '</span><input id="sf-fee-' + it[0] + '" inputmode="numeric" value="' + (v ? fmt(v) : '') + '" placeholder="0"></label>';
+    }).join('') + '</div>';
+  }
+  /* ③ 계산 칸(총공사비 → 보험료·관리비 → 공사실행금액 → 낙찰률) */
   function costBodyHtml(p, c) {
-    var p0 = p0Of(p), base = supplyOf(p), br = bidRateOf(p), std = stdOf(p);
-    var rate = std ? c / std : 0, bal = std - c;
+    var p0 = p0Of(p), f0 = feeSum(p), run = supplyOf(p), br = bidRateOf(p), std = stdOf(p);
     return '<div class="calc">' +
       '<div class="cl"><span>총공사비 (부가세 포함)</span><b id="cv-total">' + fmt(p.contract) + '</b></div>' +
       insFieldsHtml('is', p.ins) +
       '<div class="cl"><span>공제 보험료 합계</span><b id="cv-ins">' + fmt(p0) + '</b></div>' +
-      '<div class="cl"><span>합계 직접 입력 <em class="mini">비우면 세부 합계</em></span><input id="is-direct" inputmode="numeric" value="' + (p.insDirect ? fmt(p.insDirect) : '') + '" placeholder="0"></div>' +
-      '<div class="cl"><span>공급가 기준 (총공사비 − 보험료)</span><b id="cv-base">' + fmt(base) + '</b></div>' +
+      '<div class="cl"><span>보험료 합계 직접 입력 <em class="mini">비우면 세부 합계</em></span><input id="is-direct" inputmode="numeric" value="' + (p.insDirect ? fmt(p.insDirect) : '') + '" placeholder="0"></div>' +
+      feeFieldsHtml(p.fees) +
+      '<div class="cl"><span>법정 관리비 합계</span><b id="cv-fees">' + fmt(f0) + '</b></div>' +
+      '<div class="cl strong"><span>공사실행금액 (공급가 기준)</span><b id="cv-base">' + fmt(run) + '</b></div>' +
       '<div class="cl"><span>낙찰률 / 하도급 적용률 (%)</span><input id="bid-rate" inputmode="numeric" value="' + (p.bidRate === null ? fmt(Math.round(subRate(p) * 1000) / 10) : fmt(Math.round(p.bidRate * 10) / 10)) + '"></div>' +
       '<div class="cl strong"><span>적용 기준금액</span><b id="cv-std">' + fmt(std) + '</b></div>' +
       '</div>' +
-      '<p class="hint" style="margin:6px 0 0">보험료·낙찰률을 넣으면 이 금액이 ③ 투입률·잔액과 현장 집계에 그대로 쓰입니다. 비워 두면 계약금액 × 하도급률로 계산합니다.</p>';
+      '<p class="hint" style="margin:6px 0 0">보험료·관리비를 뺀 공사실행금액에 낙찰률을 곱해 적용 기준액을 잡습니다. 이 금액이 ③ 투입률·잔액과 현장 집계에 그대로 쓰입니다.</p>';
   }
-  /* ② 착공서류 + 원가계산서(내역서) → 기준액 산정 */
+  /* ② 착공세팅 + 착공서류 + 원가계산서 → 공사실행금액 */
   function estimateSecHtml(p, c) {
     var ef = p.efile, n = docCount(p.id, DOC_START);
-    return '<section class="sec"><div class="sec-head"><h3>② 착공서류 · 원가계산서</h3><span class="sum">착공서류 ' + n + '/' + DOC_START.length + ' · ' + (ef ? esc(ef.name) : '내역서 미등록') + '</span></div>' +
-      '<div class="doc-group"><div class="doc-h"><b>착공서류</b><span>' + n + '/' + DOC_START.length + '</span></div>' + docCheckHtml(p.id, DOC_START) + '</div>' +
+    var sub = subTypeOf(p);
+    var agent = p.agent || { name: '', phone: '' };
+    var partner = p.subPartner || (p.group !== '도방직영' ? (p.partner || '') : '');
+    return '<section class="sec" id="step-setup"><div class="sec-head"><h3>② 착공세팅 · 착공서류 · 원가계산서</h3><span class="sum">' +
+      (p.startOk ? '착공세팅 완료' + (p.startDate ? ' · ' + esc(p.startDate) : '') : '착공세팅 미완료') + '</span></div>' +
+      '<div class="setup">' +
+      '<div class="setup-row"><span class="seglab">하도급</span>' + SUB_TYPES.map(function (t) {
+        return '<button class="status-btn" data-act="subtype" data-v="' + t + '" aria-pressed="' + (sub === t) + '">' + t + '</button>';
+      }).join('') +
+      '<input id="sub-partner" class="setup-in" value="' + esc(partner) + '" placeholder="' + (sub === '직영' ? '직영 (협력사 없음)' : '협력사명') + '" aria-label="협력사명"></div>' +
+      '<div class="f2"><label class="f"><span>현장대리인</span><input id="ag-name" value="' + esc(agent.name) + '" placeholder="성명"></label>' +
+      '<label class="f"><span>연락처</span><input id="ag-phone" inputmode="tel" value="' + esc(agent.phone) + '" placeholder="010-0000-0000"></label></div>' +
+      '<div class="f2"><label class="f"><span>폐기물 구분</span><select id="waste-type">' + WASTE_TYPES.map(function (t) {
+        return '<option value="' + t + '"' + (p.waste === t ? ' selected' : '') + '>' + t + '</option>';
+      }).join('') + '</select></label>' +
+      '<div class="setup-hint"><span>하도급 적용률은 아래 계산 칸의 낙찰률을 씁니다.</span></div></div>' +
+      (p.startOk
+        ? '<div class="okline"><span class="okbadge">✓ 착공세팅 완료</span><span class="ok-sub">' + esc(p.startDate || '') + '</span><button class="bill-x" data-act="start-reset">확정 취소</button></div>'
+        : '<button class="btn btn-solid btn-block" data-act="start-confirm">착공세팅 확정</button>') +
+      '</div>' +
+      '<div class="doc-group" style="margin-top:10px"><div class="doc-h"><b>착공서류</b><span>' + n + '/' + DOC_START.length + '</span></div>' + docCheckHtml(p.id, DOC_START) + '</div>' +
       '<div class="sec-sub">원가계산서(내역서) 등록</div>' +
       fileBox('efile', ef) +
       '<label class="f" style="margin-top:8px"><span>내역서 메모</span><input id="r-enote" value="' + esc(ef && ef.note ? ef.note : '') + '" placeholder="예: 보험료 포함 총액 · 관급자재 별도"></label>' +
       '<p class="hint" style="margin:0 0 8px">외부 서버 연동 시 PDF·엑셀 자동 읽기 지원. 지금은 아래 칸에 금액을 직접 넣으면 바로 적용됩니다.</p>' +
+      '<div class="sec-sub">공사실행금액 산정</div>' +
       costBodyHtml(p, c) +
       '</section>';
   }
@@ -2608,6 +2692,7 @@ button:focus-visible,.chip:focus-visible,.tab:focus-visible,.kind:focus-visible,
         '<div class="wl-r"><div class="wl-amt">' + (w.pend || !w.amt ? '미정' : fmt(w.amt)) + '</div></div></div>';
     }).join('') : '<p class="bills-empty">이 현장 일보가 아직 없습니다.</p>';
     return '<section class="sec"><div class="sec-head"><h3>③ 투입일보 · 현장 집계</h3><span class="sum">' + wl.length + '건 · 확정 ' + compact(c) + '</span></div>' +
+      (p.startOk ? '' : '<p class="hint" style="margin:0 0 8px">② 착공세팅을 확정하면 이 기준액이 확정됩니다.</p>') +
       '<div class="calc">' +
       '<div class="cl"><span>적용 기준금액</span><b id="iv-std">' + fmt(std) + '</b></div>' +
       '<div class="cl"><span>확정 투입</span><b id="iv-conf">' + fmt(c) + '</b></div>' +
@@ -2635,22 +2720,30 @@ button:focus-visible,.chip:focus-visible,.tab:focus-visible,.kind:focus-visible,
       '<div class="f2"><label class="f"><span>변경 금액 (감액은 -)</span><input id="ch-amt" inputmode="numeric" placeholder="예: 12,000,000 / -3,000,000"></label>' +
       '<label class="f"><span>변경 준공일</span><input type="date" id="ch-end"></label></div>' +
       '<label class="f"><span>사유</span><input id="ch-why" placeholder="예: 물량 증가, 우천으로 공기 연장"></label>' +
+      '<label class="pendck"><input type="checkbox" id="ch-fee" checked><span>보험료·법정관리비도 같은 비율로 함께 조정</span></label>' +
       '<button class="btn btn-solid btn-block" data-act="chg-add">변경계약 추가</button></div>' +
-      '<p class="hint" style="margin:8px 0 0">추가하면 이 공사의 총공사비·준공일·적용 기준액·투입률이 바로 갱신됩니다.</p></section>';
+      '<p class="hint" style="margin:8px 0 0">추가하면 총공사비·보험료·법정관리비·공사실행금액·준공일·적용 기준액·투입률이 바로 갱신됩니다.</p></section>';
   }
-  /* ⑤ 보험료 정산 칸 */
+  /* ⑤ 보험료·법정관리비 정산 칸 */
   function settleBodyHtml(p) {
-    var p0 = p0Of(p), std = stdOf(p), bills = billed(p);
-    var st = p.settle, p1 = settleInsOf(p);
-    var diff = (p1 === null ? 0 : p1 - p0);
-    var fin = std + diff;
-    var left = fin - bills;
+    var p0 = p0Of(p), f0 = feeSum(p), std = stdOf(p), bills = billed(p);
+    var st = p.settle;
+    var p1 = settleInsOf(p), f1 = settleFeeOf(p);
+    var di = (p1 === null ? 0 : p1 - p0), df = (f1 === null ? 0 : f1 - f0);
+    var diff = di + df, fin = std + diff, left = fin - bills;
     return '<div class="calc">' +
       '<div class="cl"><span>당초 보험료 (계약 시 공제)</span><b>' + fmt(p0) + '</b></div>' +
+      '<div class="cl"><span>당초 법정관리비</span><b>' + fmt(f0) + '</b></div>' +
+      '<div class="sec-sub" style="margin:12px 0 4px">실제 사용 · 정산액</div>' +
       insFieldsHtml('sf', st ? st.ins : null) +
-      '<div class="cl"><span>실제 정산 보험료 합계 <em class="mini">직접 입력 시 우선</em></span><input id="sf-direct" inputmode="numeric" value="' + (st && st.direct ? fmt(st.direct) : '') + '" placeholder="0"></div>' +
-      '<div class="cl"><span>실제 정산 보험료</span><b id="sv-ins">' + (p1 === null ? '—' : fmt(p1)) + '</b></div>' +
-      '<div class="cl"><span>정산 차액 (실제 − 당초)</span><b id="sv-diff" class="' + (diff > 0 ? 'plus' : (diff < 0 ? 'neg' : '')) + '">' + (diff > 0 ? '+' : '') + fmt(diff) + '</b></div>' +
+      '<div class="cl"><span>보험료 정산 합계 <em class="mini">직접 입력 시 우선</em></span><input id="sf-direct" inputmode="numeric" value="' + (st && st.direct ? fmt(st.direct) : '') + '" placeholder="0"></div>' +
+      feeFieldsSettleHtml(st ? st.fees : null) +
+      '<div class="cl"><span>관리비 정산 합계 <em class="mini">직접 입력 시 우선</em></span><input id="sf-fee-direct" inputmode="numeric" value="' + (st && st.feeDirect ? fmt(st.feeDirect) : '') + '" placeholder="0"></div>' +
+      '<div class="cl"><span>실제 보험료</span><b id="sv-ins">' + (p1 === null ? '—' : fmt(p1)) + '</b></div>' +
+      '<div class="cl"><span>실제 법정관리비</span><b id="sv-fees">' + (f1 === null ? '—' : fmt(f1)) + '</b></div>' +
+      '<div class="cl"><span>보험료 정산 차액</span><b id="sv-diff-ins" class="' + (di > 0 ? 'plus' : (di < 0 ? 'neg' : '')) + '">' + (di > 0 ? '+' : '') + fmt(di) + '</b></div>' +
+      '<div class="cl"><span>관리비 정산 차액</span><b id="sv-diff-fees" class="' + (df > 0 ? 'plus' : (df < 0 ? 'neg' : '')) + '">' + (df > 0 ? '+' : '') + fmt(df) + '</b></div>' +
+      '<div class="cl"><span>정산 차액 합계 (감액·증액)</span><b id="sv-diff" class="' + (diff > 0 ? 'plus' : (diff < 0 ? 'neg' : '')) + '">' + (diff > 0 ? '+' : '') + fmt(diff) + '</b></div>' +
       '<div class="cl"><span>적용 기준금액</span><b id="sv-std">' + fmt(std) + '</b></div>' +
       '<div class="cl strong"><span>최종 대금청구 확정액</span><b id="sv-final">' + fmt(fin) + '</b></div>' +
       '<div class="cl"><span>이미 청구한 금액</span><b id="sv-billed">' + fmt(bills) + '</b></div>' +
@@ -2692,6 +2785,7 @@ button:focus-visible,.chip:focus-visible,.tab:focus-visible,.kind:focus-visible,
     var rate = std ? c / std : 0;
     set('cv-total', fmt(p.contract));
     set('cv-ins', fmt(p0));
+    set('cv-fees', fmt(feeSum(p)));
     set('cv-base', fmt(base));
     set('cv-std', fmt(std));
     set('m-std', fmt(std));
@@ -2703,9 +2797,16 @@ button:focus-visible,.chip:focus-visible,.tab:focus-visible,.kind:focus-visible,
     set('iv-bal', fmt(std - c));
     set('iv-rate', rateTxt(rate));
     var iv = $('iv-prog'); if (iv) iv.style.width = Math.min(100, Math.round(rate * 100)) + '%';
-    var st = p.settle, p1 = settleInsOf(p);
-    var diff = (p1 === null ? 0 : p1 - p0), fin = std + diff, bills = billed(p), left = fin - bills;
+    var st = p.settle, p1 = settleInsOf(p), f1 = settleFeeOf(p);
+    var f0 = feeSum(p);
+    var di = (p1 === null ? 0 : p1 - p0), df = (f1 === null ? 0 : f1 - f0);
+    var diff = di + df, fin = std + diff, bills = billed(p), left = fin - bills;
     set('sv-ins', p1 === null ? '—' : fmt(p1));
+    set('sv-fees', f1 === null ? '—' : fmt(f1));
+    var diEl = $('sv-diff-ins');
+    if (diEl) { diEl.textContent = (di > 0 ? '+' : '') + fmt(di); diEl.className = di > 0 ? 'plus' : (di < 0 ? 'neg' : ''); }
+    var dfEl = $('sv-diff-fees');
+    if (dfEl) { dfEl.textContent = (df > 0 ? '+' : '') + fmt(df); dfEl.className = df > 0 ? 'plus' : (df < 0 ? 'neg' : ''); }
     var dEl = $('sv-diff');
     if (dEl) { dEl.textContent = (diff > 0 ? '+' : '') + fmt(diff); dEl.className = diff > 0 ? 'plus' : (diff < 0 ? 'neg' : ''); }
     set('sv-std', fmt(std));
@@ -2788,11 +2889,15 @@ button:focus-visible,.chip:focus-visible,.tab:focus-visible,.kind:focus-visible,
       return;
     }
     p.settle = p.settle || {};
-    if (id === 'sf-direct') { p.settle.direct = v; }
+    if (id === 'sf-fee-direct') { p.settle.feeDirect = v; }
+    else if (id.indexOf('sf-fee-') === 0) {
+      var fk2 = id.slice(7);
+      p.settle.fees = p.settle.fees || {};
+      p.settle.fees[fk2] = v;
+    } else if (id === 'sf-direct') { p.settle.direct = v; }
     else {
-      var k2 = id.slice(3);
       p.settle.ins = p.settle.ins || {};
-      p.settle.ins[k2] = v;
+      p.settle.ins[id.slice(3)] = v;
     }
     if (!p.settle.date) p.settle.date = todayISO();
   }
@@ -3169,6 +3274,32 @@ button:focus-visible,.chip:focus-visible,.tab:focus-visible,.kind:focus-visible,
         });
         break;
       }
+      case 'subtype': {
+        if (!p) break;
+        var stv = el.getAttribute('data-v') === '직영' ? '직영' : '하도급';
+        p.subType = stv;
+        if (stv === '직영') p.bidRate = 100;
+        else if (p.bidRate === null || p.bidRate >= 100) p.bidRate = 95;
+        saveProject(p); renderSheet(); render();
+        toast('하도급 여부 · ' + stv + (stv === '하도급' ? ' (적용률 ' + rateTxt((p.bidRate || 95) / 100) + ')' : ''));
+        break;
+      }
+      case 'start-confirm': {
+        if (!p) break;
+        p.agent = p.agent || { name: '', phone: '' };
+        if (!p.agent.name) { toast('현장대리인 성명을 넣고 확정해 주세요'); var an = $('ag-name'); if (an) an.focus(); break; }
+        p.startOk = true; p.startDate = todayISO();
+        saveProject(p); renderSheet(); render();
+        toast('착공세팅 완료 · 공사실행금액 ' + fmt(supplyOf(p)) + '원');
+        break;
+      }
+      case 'start-reset': {
+        if (!p) break;
+        p.startOk = false;
+        saveProject(p); renderSheet(); render();
+        toast('착공세팅 확정을 풀었어요');
+        break;
+      }
       case 'supply': {
         if (!p) break;
         p.supply = el.getAttribute('data-v') === '사급' ? '사급' : '관급';
@@ -3214,17 +3345,39 @@ button:focus-visible,.chip:focus-visible,.tab:focus-visible,.kind:focus-visible,
         var chEnd = $('ch-end').value || '';
         var chWhy = $('ch-why').value.trim();
         var useAmt = (chKind === '금액변경' || chKind === '둘다') && chAmt;
-        var useEnd = (chKind === '공기연장' || chKind === '둘다') && chEnd;
+        var useEnd = !!chEnd;
         if (!useAmt && !useEnd) { toast('변경 금액이나 변경 준공일을 넣어 주세요'); break; }
         var prevEnd = p.end;
+        var prevContract = p.contract;
+        var prevIns = JSON.parse(JSON.stringify(p.ins || {}));
+        var prevInsDirect = Number(p.insDirect) || 0;
+        var prevFees = JSON.parse(JSON.stringify(p.fees || {}));
+        if (useAmt) {
+          p.contract += chAmt;
+          p.change = (Number(p.change) || 0) + chAmt;
+          var scaleFee = $('ch-fee') && $('ch-fee').checked;
+          if (scaleFee && prevContract > 0 && p.contract > 0) {
+            var ratio = p.contract / prevContract;
+            var scaled = function (o) {
+              var out = {};
+              Object.keys(o || {}).forEach(function (k) {
+                out[k] = Math.round((Number(o[k]) || 0) * ratio / 10) * 10;
+              });
+              return out;
+            };
+            p.ins = scaled(p.ins);
+            if (p.insDirect) p.insDirect = Math.round(p.insDirect * ratio / 10) * 10;
+            p.fees = scaled(p.fees);
+          }
+        }
+        if (useEnd) p.end = chEnd;
         p.changes.push(normChange({
           d: chDate, kind: chKind, amt: useAmt ? chAmt : 0, end: useEnd ? chEnd : '',
-          prevEnd: useEnd ? prevEnd : '', why: chWhy
+          prevEnd: useEnd ? prevEnd : '', why: chWhy,
+          prevContract: prevContract, prevIns: prevIns, prevInsDirect: prevInsDirect, prevFees: prevFees
         }));
-        if (useAmt) { p.contract += chAmt; p.change = (Number(p.change) || 0) + chAmt; }
-        if (useEnd) p.end = chEnd;
         saveProject(p); renderSheet(); render();
-        toast('변경계약 이력을 넣었어요 · 총공사비 ' + fmt(p.contract) + '원');
+        toast('변경계약 이력을 넣었어요 · 총공사비 ' + fmt(p.contract) + '원 · 실행금액 ' + fmt(supplyOf(p)) + '원');
         break;
       }
       case 'chg-del': {
@@ -3234,7 +3387,10 @@ button:focus-visible,.chip:focus-visible,.tab:focus-visible,.kind:focus-visible,
         if (!ch) break;
         confirmTap(el, 'chgdel-' + p.id + '-' + ci, function () {
           if (ch.kind === '금액변경' || ch.kind === '둘다') { p.contract -= ch.amt; p.change = (Number(p.change) || 0) - ch.amt; }
-          if ((ch.kind === '공기연장' || ch.kind === '둘다') && ch.prevEnd) p.end = ch.prevEnd;
+          if (ch.prevIns) p.ins = ch.prevIns;
+          if (typeof ch.prevInsDirect === 'number' && ch.prevInsDirect) p.insDirect = ch.prevInsDirect;
+          if (ch.prevFees) p.fees = ch.prevFees;
+          if (ch.prevEnd) p.end = ch.prevEnd;
           p.changes.splice(ci, 1);
           saveProject(p); renderSheet(); render();
           toast('변경 이력을 지웠어요');
@@ -3243,7 +3399,7 @@ button:focus-visible,.chip:focus-visible,.tab:focus-visible,.kind:focus-visible,
       }
       case 'claim-apply': {
         if (!p) break;
-        if (!p.settle) { toast('⑥에서 실제 정산 보험료를 먼저 넣어 주세요'); break; }
+        if (!p.settle) { toast('⑤에서 실제 사용·정산액을 먼저 넣어 주세요'); break; }
         var fin = finalClaimOf(p);
         var left = fin - billed(p);
         if (left <= 0) { toast('이미 청구한 금액이 최종 확정액 ' + fmt(fin) + '원을 넘습니다'); break; }
@@ -3399,6 +3555,23 @@ button:focus-visible,.chip:focus-visible,.tab:focus-visible,.kind:focus-visible,
         p.bidRate = isNaN(br) || br <= 0 ? null : br;
         saveProject(p); updateCostView(p); render();
         toast(p.bidRate === null ? '낙찰률을 비워 하도급률로 계산합니다' : '낙찰률 ' + rateTxt(p.bidRate / 100) + ' 적용');
+      } else if (/^fee-/.test(tid)) {
+        var feeKey = tid.slice(4);
+        p.fees = p.fees || {};
+        p.fees[feeKey] = Number(digits(e.target.value)) || 0;
+        saveProject(p); updateCostView(p); render();
+      } else if (tid === 'ag-name' || tid === 'ag-phone') {
+        p.agent = p.agent || { name: '', phone: '' };
+        if (tid === 'ag-name') p.agent.name = e.target.value.trim();
+        else p.agent.phone = e.target.value.trim();
+        saveProject(p);
+      } else if (tid === 'sub-partner') {
+        p.subPartner = e.target.value.trim();
+        saveProject(p);
+      } else if (tid === 'waste-type') {
+        p.waste = WASTE_TYPES.indexOf(e.target.value) >= 0 ? e.target.value : '해당없음';
+        saveProject(p);
+        toast('폐기물 구분을 ' + p.waste + '(으)로 저장했어요');
       } else if (/^is-/.test(tid)) {
         costFieldChange(p, 'ins', tid, e.target.value);
         saveProject(p); updateCostView(p); render();
