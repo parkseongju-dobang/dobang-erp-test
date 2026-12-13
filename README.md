@@ -27,6 +27,7 @@
   엑셀·글자 PDF는 브라우저에서 바로, 사진·스캔 PDF는 AI가 읽어 **법정관리비 4종(산업안전보건·환경보전·안전·품질관리비) · 보험료(산재·고용·퇴직공제 등) · 낙찰률 · 폐기물 구분(관급/사급/해당없음) · 현장대리인 성명·연락처 · 하도급/직영 · 협력사명**을 채우고 **공사실행금액(공급가)을 바로 다시 계산**합니다.
   올린 파일명은 공사에 기록되고, 같은 서류를 다시 올려도 값이 겹치지 않습니다.
 - **⑤ 준공정산 — 정산내역 자동 읽기**: 보험료·법정관리비 정산내역서(엑셀/PDF/사진, 여러 장)나 붙여넣은 표에서 **실사용 관리비·보험료**를 읽어 채우고 **감액/증액 차액과 최종 대금청구액을 바로 계산**합니다. 표에 「당초·실사용·정산」 칸이 있으면 실사용 칸을 씁니다.
+- **④ 변경계약 — 변경계약서 자동 읽기**: 「변경계약서 올리고 자동 읽기」에 변경계약서(엑셀 · 글자 PDF · 붙여넣기, 사진·스캔 PDF는 AI)를 올리면 **변경 후 계약금액·증감액(+/-)·변경 준공일·변경일자·변경사유**를 읽어 채우고 **변경 구분(금액변경/공기연장/둘다)** 까지 골라 줍니다. 채운 칸에는 「자동」 배지가 붙습니다. **변경 후 총액을 넣으면 공급가·부가세·증감액을 바로 보여 주고**, 추가하면 기존처럼 보험료·법정관리비 비례 조정과 공사실행금액·적용 기준액·투입률이 함께 갱신됩니다. 올린 변경계약서 파일명은 **변경 이력 카드**에 남습니다.
 - **일보 내역 = 하루 묶음**: 낱개 행 대신 **「날짜 × 현장」 하루 묶음 카드**로 보여 줍니다. 카드 머리에 작업일(요일)·현장명·품목 N건·하루 합계(공급가)·확정/미확정 배지와 「하루치 확정」 버튼이 있고, 머리를 누르면 그날 품목이 접히고 펼쳐집니다.
 - **단가표 추가**: 거래처 지급·미지급·단가 → 「단가표 추가·수정」 → 품명·규격·단가·항목(일보 7종)을 넣으면, 그 품목이 일보 「자주 쓰는 품목」 칩에 바로 뜹니다.
 - **+ 인력 추가**: 일보 → 직영/외주 인력 → 「+ 인력 추가」로 이름과 일당을 넣으면 이름 칩으로 저장됩니다(이 기기에만).
@@ -38,6 +39,7 @@
 |---|---|---|
 | ① 새 공사 등록 | `.xlsx` `.xls` `.csv` `.pdf` `.txt` `.json` · 사진·스캔 PDF(AI) | 공사명·발주처·관급/사급·계약금액·계약일·착공일·준공일 |
 | ② 착공세팅 | `.xlsx` `.xls` `.csv` `.pdf` · 사진·스캔 PDF(AI) · 붙여넣기 · 여러 파일 | 법정관리비 4종·보험료·낙찰률·폐기물 구분·현장대리인·하도급/직영·협력사 |
+| ④ 변경계약 | `.xlsx` `.xls` `.csv` `.pdf` `.txt` `.json` · 사진·스캔 PDF(AI) · 붙여넣기 | 변경 후 계약금액(또는 증감액)·변경 준공일·변경일자·변경사유·변경 구분 |
 | ⑤ 준공정산 | `.xlsx` `.xls` `.csv` `.pdf` · 사진·스캔 PDF(AI) · 붙여넣기 · 여러 파일 | 실사용 관리비 4종·실사용 보험료·정산 차액 대조 |
 
 - 엑셀은 SheetJS(Apache-2.0)로 **페이지 안에서** 읽습니다 — 서버에 올리지 않습니다.
@@ -64,9 +66,9 @@ python3 build_empty_site.py test     # dobang-erp-test/index.html (가명·누�
 ```
 
 테스트 빌드는 실제 협력사 이름을 가명(협력사A/B)으로 바꾸고, 실제 공사명·발주처·거래처·계약 총액이 들어 있지 않은지 빌드 때 점검합니다.
-검증: `node .test/empty_state_test.js draft` (또는 `test`) — 0건 초기화, 예전 시드 정리, 새 공사 등록(① 계약서 유무 · ② 계약서 자동 읽기) → 착공세팅 → 일보 → 변경 → 정산 → 청구 흐름 **117개 검사**(일보 날짜×현장 하루 묶음 카드·접기/펼치기·하루치 확정 포함).
-자동 읽기는 붙여넣기·TXT·JSON·PDF(압축 스트림·ToUnicode 글꼴·UTF-16 문자)에 더해 **엑셀 계약서(.xlsx)·원가계산서(.xlsx/.xls)·정산내역서(.xlsx) → 관리비·보험료·낙찰률·현장대리인·실사용액 채움과 즉시 재계산**, 스캔본 AI OCR(계약/착공/정산 모드·호출 본문·여러 장 묶음·네트워크 차단 안내)까지 시험합니다.
-테스트용 엑셀은 `.test/make_xlsx_fixtures.py` 로 만듭니다(전부 가상 자료).
+검증: `node .test/empty_state_test.js draft` (또는 `test`) — 0건 초기화, 예전 시드 정리, 새 공사 등록(① 계약서 유무 · ② 계약서 자동 읽기) → 착공세팅 → 일보 → 변경 → 정산 → 청구 흐름 **138개 검사**(일보 날짜×현장 하루 묶음 카드·접기/펼치기·하루치 확정 포함).
+자동 읽기는 붙여넣기·TXT·JSON·PDF(압축 스트림·ToUnicode 글꼴·UTF-16 문자)에 더해 **엑셀 계약서(.xlsx)·원가계산서(.xlsx/.xls)·정산내역서(.xlsx)·변경계약서(.xlsx) → 관리비·보험료·낙찰률·현장대리인·실사용액·변경금액 채움과 즉시 재계산**, 스캔본 AI OCR(계약/착공/정산/변경 모드·호출 본문·여러 장 묶음·네트워크 차단 안내)까지 시험합니다.
+테스트용 엑셀·PDF는 `.test/make_xlsx_fixtures.py` · `.test/make_pdf_fixtures.py` 로 만듭니다(전부 가상 자료).
 
 ## AI OCR 서버 (Supabase Edge Function)
 
@@ -75,4 +77,5 @@ python3 build_empty_site.py test     # dobang-erp-test/index.html (가명·누�
   - `mode: "contract"`(기본) → `{ name, client, type, contract, contractDate, start, end }`
   - `mode: "cost"` → `{ totalCost, bidRate, safetyCost, envCost, safeMgmtCost, qualityCost, otherInsurance, wasteType, siteManagerName, siteManagerPhone, subcontract, partnerName }`
   - `mode: "settlement"` → `{ usedSafetyCost, usedEnvCost, usedSafeMgmtCost, usedQualityCost, usedOtherInsurance, settledAmount, note }`
+  - `mode: "amendment"` → `{ beforeContract, afterContract, changeAmount, beforeEnd, changeEnd, amendDate, reason, kind }`
 - Gemini API 키는 Supabase Edge Function 시크릿(`GEMINI_API_KEY`)에만 있고, 이 페이지에는 URL 외에 아무 키도 들어 있지 않습니다.

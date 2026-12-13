@@ -1339,6 +1339,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     docPid: '', phTag: '시공중',
     costText: '', costMsg: '', costMsgKind: '', costAuto: false,
     settleText: '', settleMsg: '', settleMsgKind: '', settleAuto: false,
+    chgFile: null, chgText: '', chgMsg: '', chgMsgKind: '', chgAuto: false,
     docSeq: 0,
     sheet: null
   };
@@ -1392,7 +1393,10 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
       prevContract: Number(c.prevContract) || 0,
       prevIns: (c.prevIns && typeof c.prevIns === 'object') ? c.prevIns : null,
       prevInsDirect: Number(c.prevInsDirect) || 0,
-      prevFees: (c.prevFees && typeof c.prevFees === 'object') ? c.prevFees : null
+      prevFees: (c.prevFees && typeof c.prevFees === 'object') ? c.prevFees : null,
+      file: (c.file && typeof c.file === 'object' && c.file.name)
+        ? { name: String(c.file.name), date: c.file.date || '', size: Number(c.file.size) || 0 }
+        : null
     };
   }
   function loadProjects() {
@@ -3208,6 +3212,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
         state.docPid = s.id;
         state.costText = ''; state.costMsg = ''; state.costMsgKind = ''; state.costAuto = false;
         state.settleText = ''; state.settleMsg = ''; state.settleMsgKind = ''; state.settleAuto = false;
+        chgClearForm();
         state.docSeq++;
       }
       renderDetail(s.id);
@@ -3375,21 +3380,39 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
       '<button class="btn btn-amber" data-act="go-wl-here">+ 이 현장 일보 입력</button></div></section>';
   }
   /* ④ 변경계약 이력 */
+  function chgBadge(k) { return '<span class="ct-b" id="cb-' + k + '" hidden>자동</span>'; }
   function stepChangesHtml(p) {
     var rows = p.changes.length ? p.changes.map(function (c, i) {
       return '<div class="chg"><div class="chg-l"><b>' + esc(c.d || '—') + '</b><span class="chg-k">' + esc(c.kind) + '</span>' +
         '<span class="chg-m">' + (c.amt ? (c.amt > 0 ? '증액 ' : '감액 ') + fmt(Math.abs(c.amt)) + '원' : '') +
-        (c.end ? (c.amt ? ' · ' : '') + '준공 ' + esc(c.end) : '') + (c.why ? ' · ' + esc(c.why) : '') + '</span></div>' +
+        (c.end ? (c.amt ? ' · ' : '') + '준공 ' + esc(c.end) : '') + (c.why ? ' · ' + esc(c.why) : '') +
+        (c.file ? '<span class="chg-file">📄 ' + esc(c.file.name) + '</span>' : '') + '</span></div>' +
         '<button class="bill-x" data-act="chg-del" data-i="' + i + '">삭제</button></div>';
     }).join('') : '<p class="bills-empty">변경계약 이력이 없습니다.</p>';
+    var cfile = state.chgFile;
     return '<section class="sec"><div class="sec-head"><h3>④ 변경계약 이력</h3><span class="sum">공기 연장 · 금액 변경</span></div>' +
       '<div class="chgs">' + rows + '</div>' +
       '<div class="billform" style="margin-top:8px">' +
-      '<div class="f2"><label class="f"><span>변경일</span><input type="date" id="ch-date" value="' + todayISO() + '"></label>' +
-      '<label class="f"><span>구분</span><select id="ch-kind">' + CHG_KINDS.map(function (k) { return '<option>' + k + '</option>'; }).join('') + '</select></label></div>' +
-      '<div class="f2"><label class="f"><span>변경 금액 (감액은 -)</span><input id="ch-amt" inputmode="numeric" placeholder="예: 12,000,000 / -3,000,000"></label>' +
-      '<label class="f"><span>변경 준공일</span><input type="date" id="ch-end"></label></div>' +
-      '<label class="f"><span>사유</span><input id="ch-why" placeholder="예: 물량 증가, 우천으로 공기 연장"></label>' +
+      '<div class="sec-sub">변경계약서 올리고 자동 읽기' + (state.chgAuto ? '<span class="ct-b">자동</span>' : '') + '</div>' +
+      '<div class="ct-drop">' +
+      '<div class="filebox" style="margin-top:0">' +
+      '<span id="ch-file-name">' + (cfile ? '📄 ' + esc(cfile.name) : '변경계약서를 올리면 변경금액·준공일·사유를 읽어 아래 칸을 채웁니다.') + '</span>' +
+      '<button class="bill-x" id="ch-file-del" data-act="chg-file-del"' + (cfile ? '' : ' hidden') + '>지우기</button>' +
+      '<label class="filebtn" for="ch-file">' + (cfile ? '다른 파일' : '변경계약서 파일 선택') + '</label>' +
+      '<input type="file" id="ch-file" accept=".pdf,.txt,.json,.csv,.xlsx,.xls,application/pdf,text/plain,application/json,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,image/*" class="filenative">' +
+      '</div>' +
+      '<label class="f" style="margin:10px 0 0"><span>변경계약서 내용 붙여넣기 (파일이 안 읽히면 여기에 복사해 붙여넣으세요)</span>' +
+      '<textarea id="ch-paste" placeholder="변경 후 계약금액: 132,000,000원&#10;변경 준공일: 2027.08.31&#10;변경일자: 2027.06.20&#10;변경사유: 물량 증가">' + esc(state.chgText || '') + '</textarea></label>' +
+      '<button class="btn btn-line btn-block" style="margin-top:9px" data-act="chg-parse">변경계약서에서 자동 읽기</button>' +
+      '<div class="ct-msg' + (state.chgMsgKind ? ' ' + state.chgMsgKind : '') + '" id="ch-msg"' + (state.chgMsg ? '' : ' hidden') + '>' + (state.chgMsg || '') + '</div>' +
+      '</div>' +
+      '<div class="f2"><label class="f"><span>변경일' + chgBadge('date') + '</span><input type="date" id="ch-date" value="' + todayISO() + '"></label>' +
+      '<label class="f"><span>구분' + chgBadge('kind') + '</span><select id="ch-kind">' + CHG_KINDS.map(function (k) { return '<option>' + k + '</option>'; }).join('') + '</select></label></div>' +
+      '<label class="f"><span>변경 후 계약금액 (원, 부가세 포함)' + chgBadge('amt') + '</span><input id="ch-after" inputmode="numeric" placeholder="예: 132,000,000"></label>' +
+      '<div class="f2"><label class="f"><span>변경 금액 · 증감액 (감액은 -)</span><input id="ch-amt" inputmode="numeric" placeholder="예: 12,000,000 / -3,000,000"></label>' +
+      '<label class="f"><span>변경 준공일' + chgBadge('end') + '</span><input type="date" id="ch-end"></label></div>' +
+      '<p class="hint ct-split" id="ch-split"></p>' +
+      '<label class="f"><span>사유' + chgBadge('why') + '</span><input id="ch-why" placeholder="예: 물량 증가, 우천으로 공기 연장"></label>' +
       '<label class="pendck"><input type="checkbox" id="ch-fee" checked><span>보험료·법정관리비도 같은 비율로 함께 조정</span></label>' +
       '<button class="btn btn-solid btn-block" data-act="chg-add">변경계약 추가</button></div>' +
       '<p class="hint" style="margin:8px 0 0">추가하면 총공사비·보험료·법정관리비·공사실행금액·준공일·적용 기준액·투입률이 바로 갱신됩니다.</p></section>';
@@ -3555,6 +3578,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
       '<button class="addbtn" data-act="memo-add">+ 메모 추가</button></section>' +
       (p.custom ? '<button class="danger" data-act="custom-del">이 공사 삭제</button>' : '') +
       '<div style="height:8px"></div>';
+    updateChgSplit();
   }
   function costFieldChange(p, field, id, raw) {
     var v = Number(digits(raw)) || 0;
@@ -4388,6 +4412,327 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
       return out;
     }
 
+    /* ---- ④ 변경계약서 (변경계약서 · 변경계약 내역서 · 증액/감액 합의서) ----
+       변경 후 계약금액(총액) 또는 증감액, 변경 준공일, 변경일자, 변경사유를 읽는다.
+       금액은 '변경 후'가 적혀 있으면 그 총액을, 없으면 증감액을 쓴다. */
+    var CHG_AFTER = ['변경후계약금액', '변경후도급금액', '변경후총공사비', '변경후공사금액', '변경후총액', '변경후금액', '변경계약금액', '변경된계약금액', '최종계약금액', '정산계약금액'];
+    var CHG_BEFORE = ['변경전계약금액', '변경전도급금액', '변경전금액', '당초계약금액', '당초도급금액', '당초금액', '기존계약금액', '종전계약금액', '원계약금액'];
+    var CHG_DELTA = ['변경증감액', '증감금액', '증감액', '금액증감', '변경차액', '증액금액', '감액금액', '증액분', '감액분', '증액', '감액', '차액'];
+    var CHG_DATE = ['변경일자', '변경계약일자', '변경계약일', '변경체결일', '변경협약일', '변경일'];
+    var CHG_END = ['변경후준공일', '변경준공일자', '변경준공일', '변경후완료일', '변경완료일', '최종준공일'];
+    var CHG_WHY = ['변경사유', '변경원인', '증감사유', '변경근거', '변경내용', '사유'];
+
+    function chgMoneyIn(s) {
+      var v = bigMoney(s);
+      if (!v) v = amountIn(s);
+      return v;
+    }
+    /* 증감액: -/△/감액 이면 음수, 증액 이면 양수 */
+    function chgSignedIn(s) {
+      var t = String(s == null ? '' : s);
+      var v = chgMoneyIn(t);
+      if (!v) return 0;
+      if (/[-−△▲]/.test(t)) return -v;
+      if (/감액|감소/.test(t) && !/증액/.test(t)) return -v;
+      return v;
+    }
+    function chgCutAfter(s) { return String(s == null ? '' : s).split(/변경전|변경\s*전|당초|기존|종전|원계약/)[0]; }
+    function chgCutBefore(s) { return String(s == null ? '' : s).split(/변경후|변경\s*후|→|->|증액|감액/)[0]; }
+
+    /* 라벨-값 짝: 같은 줄(칸)의 라벨 뒤, 옆 칸, 아래 줄 순서로 찾는다 */
+    function chgPair(rows, labels, signed, cutFn) {
+      for (var i = 0; i < rows.length; i++) {
+        var row = rows[i] || [];
+        for (var c = 0; c < row.length; c++) {
+          var cell = nospace(row[c]);
+          if (!cell || cell.length > 30) continue;
+          var hit = '';
+          for (var j = 0; j < labels.length; j++) {
+            if (cell.indexOf(labels[j]) >= 0) { hit = labels[j]; break; }
+          }
+          if (!hit) continue;
+          var rest = cell.slice(cell.indexOf(hit) + hit.length);
+          if (cutFn) rest = cutFn(rest);
+          var v = signed ? chgSignedIn(rest) : chgMoneyIn(rest);
+          if (!v) {
+            for (var cc = c + 1; cc < Math.min(row.length, c + 4); cc++) {
+              var cellv = String(row[cc] == null ? '' : row[cc]);
+              var x = signed ? chgSignedIn(cellv) : chgMoneyIn(cellv);
+              if (x) { v = x; break; }
+            }
+          }
+          if (!v) {
+            for (var rr = i + 1; rr < Math.min(rows.length, i + 3); rr++) {
+              var nx = String((rows[rr] || [])[c] == null ? '' : (rows[rr] || [])[c]);
+              var y = signed ? chgSignedIn(nx) : chgMoneyIn(nx);
+              if (y) { v = y; break; }
+            }
+          }
+          if (v) return v;
+        }
+      }
+      return 0;
+    }
+    function chgDateNear(rows, lines, labels) {
+      for (var i = 0; i < rows.length; i++) {
+        var row = rows[i] || [];
+        for (var c = 0; c < row.length; c++) {
+          var cell = nospace(row[c]);
+          if (!cell || cell.length > 30) continue;
+          var hit = '';
+          for (var j = 0; j < labels.length; j++) {
+            if (cell.indexOf(labels[j]) >= 0) { hit = labels[j]; break; }
+          }
+          if (!hit) continue;
+          var d = datesIn(cell.slice(cell.indexOf(hit) + hit.length));
+          if (!d.length) {
+            for (var cc = c + 1; cc < Math.min(row.length, c + 4); cc++) { d = datesIn(String(row[cc] == null ? '' : row[cc])); if (d.length) break; }
+          }
+          if (!d.length) {
+            for (var rr = i + 1; rr < Math.min(rows.length, i + 3); rr++) { d = datesIn(String((rows[rr] || [])[c] == null ? '' : (rows[rr] || [])[c])); if (d.length) break; }
+          }
+          if (d.length) return d[0];
+        }
+      }
+      return '';
+    }
+    function chgTextNear(rows, labels) {
+      for (var i = 0; i < rows.length; i++) {
+        var row = rows[i] || [];
+        for (var c = 0; c < row.length; c++) {
+          var cell = String(row[c] == null ? '' : row[c]).replace(/\s+/g, ' ').trim();
+          if (!cell || cell.length > 60) continue;
+          var hit = '';
+          for (var j = 0; j < labels.length; j++) {
+            if (nospace(cell).indexOf(labels[j]) >= 0) { hit = labels[j]; break; }
+          }
+          if (!hit) continue;
+          var at = nospace(cell).indexOf(hit);
+          /* 원문에서 라벨이 끝나는 자리를 찾아 뒤쪽 글자를 값으로 쓴다 */
+          var seen = 0, cut = 0;
+          for (var k = 0; k < cell.length; k++) {
+            if (/\s/.test(cell.charAt(k))) continue;
+            seen++;
+            if (seen === at + hit.length) { cut = k + 1; break; }
+          }
+          var rest = cell.slice(cut).replace(/^[\s:：\-–—·,]+/, '').trim();
+          if (rest && rest.length >= 2 && !/^[\d,.]+$/.test(rest)) return rest.slice(0, 100);
+          for (var cc = c + 1; cc < Math.min(row.length, c + 4); cc++) {
+            var v = String(row[cc] == null ? '' : row[cc]).replace(/\s+/g, ' ').trim();
+            if (v && v.length >= 2 && /[가-힣A-Za-z]/.test(v) && !/^[\d,.]+$/.test(v)) return v.slice(0, 100);
+          }
+        }
+      }
+      return '';
+    }
+    /* 라벨 뒤 값을 잘라 준다 — 한 줄로 뭉쳐 나온 PDF 글자에서도 찾을 수 있게 */
+    var CHG_STOP = ['증감금액', '증감액', '변경준공일자', '변경후준공일', '변경준공일', '변경일자', '변경계약일', '변경일', '변경사유', '변경원인', '변경내용', '변경전', '변경후', '공사명', '계약명', '발주처', '수요기관', '계약금액', '도급금액'];
+    function chgLabelSeg(text, labels, skipRe) {
+      var s = nospace(text);
+      var from = 0;
+      while (from < s.length) {
+        var best = -1, bestLen = 0;
+        for (var i = 0; i < labels.length; i++) {
+          var p = s.indexOf(labels[i], from);
+          if (p >= 0 && (best < 0 || p < best)) { best = p; bestLen = labels[i].length; }
+        }
+        if (best < 0) return '';
+        var seg = s.slice(best + bestLen);
+        if (skipRe && skipRe.test(seg)) { from = best + bestLen; continue; }
+        var cut = seg.length;
+        for (var j = 0; j < CHG_STOP.length; j++) {
+          var q = seg.indexOf(CHG_STOP[j]);
+          if (q >= 0 && q < cut) cut = q;
+        }
+        return seg.slice(0, cut);
+      }
+      return '';
+    }
+    /* 띄어쓰기를 살린 원문에서 라벨 뒤 글자(사유)를 잘라 준다 */
+    function chgTextAfterRaw(text, labels) {
+      var t = String(text || '');
+      for (var i = 0; i < labels.length; i++) {
+        var re = new RegExp(labels[i].split('').join('\\s*') + '\\s*[:：]?\\s*([\\s\\S]{2,140})');
+        var m = t.match(re);
+        if (!m) continue;
+        var v = m[1].replace(/\s+/g, ' ');
+        var cut = v.length;
+        for (var j = 0; j < CHG_STOP.length; j++) {
+          var q = v.indexOf(CHG_STOP[j]);
+          if (q > 0 && q < cut) cut = q;
+        }
+        v = v.slice(0, cut).trim().replace(/^[\s:：\-–—·,]+/, '');
+        if (v.length >= 2) return v.slice(0, 100);
+      }
+      return '';
+    }
+    function chgKindOf(hasAmt, hasEnd) {
+      if (hasAmt && hasEnd) return '둘다';
+      if (hasAmt) return '금액변경';
+      if (hasEnd) return '공기연장';
+      return '';
+    }
+    function chgFinish(out) {
+      if (!out.delta && out.after && out.before) out.delta = out.after - out.before;
+      out.kind = chgKindOf(!!(out.after || out.delta), !!out.end);
+      if (out.after || out.delta) out.hits.push('amt');
+      if (out.end) out.hits.push('end');
+      if (out.date) out.hits.push('date');
+      if (out.why) out.hits.push('why');
+      if (out.kind) out.hits.push('kind');
+      return out;
+    }
+
+    /* 표(엑셀)의 '변경 전 | 변경 후 | 증감액' 열을 찾아 계약금액·준공일 줄에서 읽는다 */
+    function chgFromCols(rows, out) {
+      var cBefore = -1, cAfter = -1, cDelta = -1;
+      for (var r = 0; r < Math.min(rows.length, 12); r++) {
+        var row = rows[r] || [];
+        for (var c = 0; c < row.length; c++) {
+          var s = nospace(row[c]);
+          if (!s || s.length > 16) continue;
+          if (cAfter < 0 && /^(변경후|변경후금액|변경후계약금액|변경후총액|변경후도급금액|변경금액)$/.test(s)) cAfter = c;
+          else if (cBefore < 0 && /^(변경전|변경전금액|변경전계약금액|당초|당초금액|기존)$/.test(s)) cBefore = c;
+          else if (cDelta < 0 && /^(증감액|증감금액|차액|변경증감액|증감)$/.test(s)) cDelta = c;
+        }
+      }
+      if (cAfter < 0 && cBefore < 0 && cDelta < 0) return out;
+      for (var i = 0; i < rows.length; i++) {
+        var row2 = rows[i] || [];
+        var head = nospace(row2.slice(0, 3).join(' '));
+        var isAmt = /계약금액|도급금액|계약총액|공사금액|계약금/.test(head) && !/준공|기간|보험|관리비/.test(head);
+        var isEnd = /준공일|준공기한|공사기간|완료일/.test(head) && !/변경전|당초|기존|종전/.test(head);
+        if (!isAmt && !isEnd) continue;
+        var sign = /감액|△|▲/.test(head) ? -1 : 1;
+        if (isAmt) {
+          if (!out.after && cAfter >= 0) { var av = cellNum(row2[cAfter]); if (av && Math.abs(av) >= 10000) out.after = Math.abs(av); }
+          if (!out.before && cBefore >= 0) { var bv = cellNum(row2[cBefore]); if (bv && Math.abs(bv) >= 10000) out.before = Math.abs(bv); }
+          if (!out.delta && cDelta >= 0) { var dv = cellNum(row2[cDelta]); if (dv) out.delta = dv * sign; }
+        }
+        if (isEnd && !out.end && cAfter >= 0) {
+          var ed = datesIn(String(row2[cAfter] == null ? '' : row2[cAfter]));
+          if (ed.length) out.end = ed[0];
+        }
+        if (isEnd && !out.end && cBefore >= 0 && cAfter < 0 && cDelta < 0) {
+          var ed2 = datesIn(String(row2[row2.length - 1] == null ? '' : row2[row2.length - 1]));
+          if (ed2.length) out.end = ed2[ed2.length - 1];
+        }
+      }
+      return out;
+    }
+
+    function parseAmend(src) {
+      src = src || {};
+      var lines = src.lines || [];
+      var rows = rowsOf(src);
+      var out = { before: 0, after: 0, delta: 0, end: '', date: '', why: '', kind: '', hits: [] };
+
+      if ((src.grids || []).length) chgFromCols(rows, out);
+
+      if (!out.after) out.after = chgPair(rows, CHG_AFTER, false, chgCutAfter);
+      if (!out.before) out.before = chgPair(rows, CHG_BEFORE, false, chgCutBefore);
+      if (!out.delta) out.delta = chgPair(rows, CHG_DELTA, true, null);
+
+      /* '계약금액: 변경 전 121,000,000원 → 변경 후 132,000,000원' 모양 (한 줄로 뭉친 PDF 포함) */
+      var flow = lines.join(' ');
+      if (!out.after) {
+        var sa = chgLabelSeg(flow, ['변경후'], /^준공|^완료|^공기|^기간/);
+        sa = sa.replace(/^계약금액|^금액|^총액/, '');
+        var v1 = chgMoneyIn(sa);
+        if (v1 >= 10000) out.after = v1;
+      }
+      if (!out.before) {
+        var sb = chgLabelSeg(flow, ['변경전', '당초', '기존', '종전'], /^준공|^완료|^공기|^기간/);
+        sb = sb.replace(/^계약금액|^금액|^총액/, '');
+        var v2 = chgMoneyIn(sb);
+        if (v2 >= 10000) out.before = v2;
+      }
+      if (!out.delta) {
+        var v3 = chgSignedIn(chgLabelSeg(flow, CHG_DELTA));
+        if (v3) out.delta = v3;
+      }
+
+      out.date = chgDateNear(rows, lines, CHG_DATE);
+      if (!out.date) {
+        var sd = datesIn(chgLabelSeg(flow, CHG_DATE));
+        if (sd.length) out.date = sd[0];
+      }
+      out.end = chgDateNear(rows, lines, CHG_END);
+      if (!out.end) {
+        var se = datesIn(chgLabelSeg(flow, CHG_END));
+        if (se.length) out.end = se[0];
+      }
+      if (!out.end) {
+        /* 변경계약서의 '준공일'은 변경 후 준공일이다(변경 전/당초 줄은 건너뛴다) */
+        for (var j = 0; j < lines.length; j++) {
+          var t = nospace(lines[j]);
+          if (!/준공일|준공기한|완료일/.test(t) || /변경전|당초|기존|종전/.test(t)) continue;
+          var ds = datesIn(lines[j]);
+          if (ds.length) { out.end = ds[ds.length - 1]; break; }
+        }
+      }
+      out.why = chgTextNear(rows, CHG_WHY);
+      if (!out.why) out.why = chgTextAfterRaw(flow, ['변경사유', '변경원인', '증감사유', '사유']);
+      return chgFinish(out);
+    }
+
+    var CHG_JK = {
+      after: ['변경후계약금액', '변경계약금액', '변경후금액', '변경후총액', 'aftercontract', 'changedcontract', 'afteramount', 'newcontract', '계약금액', '금액', 'contract', 'amount'],
+      before: ['변경전계약금액', '변경전금액', '당초계약금액', 'beforecontract', 'prevcontract', 'oldcontract', '당초', 'base'],
+      delta: ['증감액', '변경증감액', '증감금액', '차액', 'changeamount', 'delta', 'amt', '증감'],
+      end: ['변경준공일', '변경후준공일', 'changedend', 'newend', '준공일', 'end'],
+      date: ['변경일자', '변경계약일', '변경일', 'amenddate', 'amendmentdate', 'date'],
+      why: ['변경사유', '사유', 'reason', 'why'],
+      kind: ['변경구분', '구분', 'kind', 'type']
+    };
+    function parseAmendJSON(text) {
+      var obj;
+      try { obj = JSON.parse(String(text)); } catch (e) { return null; }
+      if (!obj || typeof obj !== 'object') return null;
+      var pairs = flatPairs(obj, [], 0);
+      function find(keys) {
+        for (var i = 0; i < pairs.length; i++) {
+          if (keys.indexOf(pairs[i][0]) < 0) continue;
+          var v = pairs[i][1];
+          if (v === null || v === undefined || v === '') continue;
+          return v;
+        }
+        return '';
+      }
+      var out = { before: 0, after: 0, delta: 0, end: '', date: '', why: '', kind: '', hits: [] };
+      var av = find(CHG_JK.after);
+      out.after = typeof av === 'number' ? Math.round(av) : chgMoneyIn(String(av || ''));
+      if (out.after < 10000) out.after = 0;
+      var bv = find(CHG_JK.before);
+      out.before = typeof bv === 'number' ? Math.round(bv) : chgMoneyIn(String(bv || ''));
+      if (out.before < 10000) out.before = 0;
+      var dv = find(CHG_JK.delta);
+      out.delta = typeof dv === 'number' ? Math.round(dv) : chgSignedIn(String(dv || ''));
+      out.end = firstDate([String(find(CHG_JK.end) || '')]);
+      out.date = firstDate([String(find(CHG_JK.date) || '')]);
+      out.why = String(find(CHG_JK.why) || '').trim().slice(0, 100);
+      return chgFinish(out);
+    }
+
+    /* AI(ocr-contract mode=amendment) 응답 → 변경계약 값 */
+    function fromOcrAmend(f) {
+      f = f || {};
+      var out = { before: 0, after: 0, delta: 0, end: '', date: '', why: '', kind: '', hits: [] };
+      out.before = Math.round(Number(f.beforeContract) || 0);
+      if (out.before < 10000) out.before = 0;
+      out.after = Math.round(Number(f.afterContract) || 0);
+      if (out.after < 10000) out.after = 0;
+      out.delta = Math.round(Number(f.changeAmount) || 0);
+      out.end = firstDate([String(f.changeEnd || '')]);
+      out.date = firstDate([String(f.amendDate || '')]);
+      out.why = String(f.reason || '').trim().slice(0, 100);
+      var k = String(f.kind || '');
+      if (/둘/.test(k)) out.kind = '둘다';
+      else if (/공기|기간|준공/.test(k)) out.kind = '공기연장';
+      else if (/금액|증액|감액/.test(k)) out.kind = '금액변경';
+      return chgFinish(out);
+    }
+
     /* ---- AI 응답 → 착공·정산 값 ---- */
     function fromCost(f) {
       f = f || {};
@@ -4592,6 +4937,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
       amountIn: amountIn, decodeBytes: decodeBytes, pdfText: pdfText, read: read,
       ocr: ocr, fromOcr: fromOcr,
       parseCost: parseCost, parseSettle: parseSettle, fromCost: fromCost, fromSettle: fromSettle,
+      parseAmend: parseAmend, parseAmendJSON: parseAmendJSON, fromOcrAmend: fromOcrAmend,
       hasXLSX: hasXLSX, sheetGrids: sheetGrids, gridLines: gridLines,
       labels: { name: LBL_NAME, client: LBL_CLIENT, amount: LBL_AMOUNT, cdate: LBL_CDATE, start: LBL_START, end: LBL_END }
     };
@@ -4781,6 +5127,232 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     state.newText = val;
     clearTimeout(ctTimer);
     ctTimer = setTimeout(function () { ctParse(state.newText, false); }, 600);
+  }
+
+  /* ================= ④ 변경계약서 자동 읽기 =================
+     변경계약서(엑셀·글자 PDF·붙여넣기)는 브라우저에서 바로, 사진·스캔 PDF는
+     Supabase AI(ocr-contract, mode=amendment)가 읽어 변경금액·준공일·일자·사유를 채운다. */
+  var CB_LABELS = { amt: '변경 후 계약금액', end: '변경 준공일', date: '변경일자', why: '사유', kind: '변경 구분' };
+  var chTimer = null, chSeq = 0;
+
+  function chgMsgSet(kind, html) {
+    state.chgMsg = html || '';
+    state.chgMsgKind = kind || '';
+    var box = $('ch-msg');
+    if (!box) return;
+    box.hidden = !html;
+    box.className = 'ct-msg' + (kind ? ' ' + kind : '');
+    box.innerHTML = html || '';
+  }
+
+  function chgClearForm() {
+    state.chgFile = null;
+    state.chgText = '';
+    state.chgMsg = '';
+    state.chgMsgKind = '';
+    state.chgAuto = false;
+    chSeq++;
+    clearTimeout(chTimer);
+  }
+
+  function chgFileRec() {
+    return state.chgFile
+      ? { name: state.chgFile.name, date: todayISO(), size: state.chgFile.size || 0 }
+      : null;
+  }
+
+  /* 변경 후 금액·증감액을 서로 맞춰 넣고 공급가·부가세·증감을 보여 준다 */
+  function updateChgSplit() {
+    var el = $('ch-split');
+    if (!el) return;
+    var p = (state.sheet && state.sheet.kind === 'detail') ? P.byId[state.sheet.id] : null;
+    if (!p) { el.textContent = ''; return; }
+    var afterEl = $('ch-after'), amtEl = $('ch-amt');
+    var afterRaw = afterEl ? String(afterEl.value || '') : '';
+    var amtRaw = amtEl ? String(amtEl.value || '') : '';
+    var after = Number(digits(afterRaw)) || 0;
+    var amt = Number(digits(amtRaw)) || 0;
+    if (/-|−/.test(amtRaw)) amt = -amt;
+    var total = 0, delta = 0;
+    if (afterRaw.trim() && after) { total = after; delta = after - p.contract; }
+    else if (amtRaw.trim()) { delta = amt; total = p.contract + delta; }
+    else {
+      el.innerHTML = '변경 후 금액이나 증감액을 넣으면 공급가·부가세·증감액을 함께 보여줍니다.';
+      return;
+    }
+    var supply = Math.round(total / 1.1);
+    el.innerHTML = '변경 후 총액 <b>' + fmt(total) + '</b>원 · 공급가 <b>' + fmt(supply) + '</b>원 · 부가세 <b>' + fmt(total - supply) + '</b>원 · 증감 <b>' +
+      (delta > 0 ? '+' : (delta < 0 ? '-' : '')) + fmt(Math.abs(delta)) + '</b>원' + (delta === 0 ? ' (금액 변화 없음)' : '');
+  }
+
+  /* 한 칸을 고치면 다른 칸(총액 ↔ 증감액)도 같이 맞춘다 */
+  function chgFieldChanged(id) {
+    var p = (state.sheet && state.sheet.kind === 'detail') ? P.byId[state.sheet.id] : null;
+    if (!p) return;
+    var afterEl = $('ch-after'), amtEl = $('ch-amt');
+    if (id === 'ch-after' && afterEl && amtEl) {
+      var after = Number(digits(afterEl.value || '')) || 0;
+      if (after) {
+        var d = after - p.contract;
+        amtEl.value = d === 0 ? '' : (d < 0 ? '-' : '') + fmt(Math.abs(d));
+      } else amtEl.value = '';
+    } else if (id === 'ch-amt' && afterEl && amtEl) {
+      var raw = String(amtEl.value || '');
+      var amt = Number(digits(raw)) || 0;
+      if (/-|−/.test(raw)) amt = -amt;
+      afterEl.value = raw.trim() ? fmt(p.contract + amt) : '';
+    }
+    updateChgSplit();
+  }
+
+  /* 읽은 값을 ④ 입력칸에 넣고 「자동」 배지·안내줄을 붙인다 */
+  function applyAmend(a, src) {
+    if (!a) return false;
+    var p = (state.sheet && state.sheet.kind === 'detail') ? P.byId[state.sheet.id] : null;
+    if (!p) return false;
+    var ai = src === 'ai';
+    ['amt', 'end', 'date', 'why', 'kind'].forEach(function (k) {
+      var b = $('cb-' + k);
+      if (b) b.hidden = true;
+    });
+    var filled = [], empty = [];
+    var total = Number(a.after) || 0, delta = Number(a.delta) || 0;
+    if (total || delta) {
+      var afterEl = $('ch-after'), amtEl = $('ch-amt');
+      var after = total || (p.contract + delta);
+      var diff = total ? (total - p.contract) : delta;
+      if (afterEl) afterEl.value = fmt(after);
+      if (amtEl) amtEl.value = diff === 0 ? '' : (diff < 0 ? '-' : '') + fmt(Math.abs(diff));
+      if ($('cb-amt')) $('cb-amt').hidden = false;
+      filled.push('amt');
+    } else empty.push('amt');
+    if (a.end) {
+      if ($('ch-end')) $('ch-end').value = a.end;
+      if ($('cb-end')) $('cb-end').hidden = false;
+      filled.push('end');
+    } else empty.push('end');
+    if (a.date) {
+      if ($('ch-date')) $('ch-date').value = a.date;
+      if ($('cb-date')) $('cb-date').hidden = false;
+      filled.push('date');
+    } else empty.push('date');
+    if (a.why) {
+      if ($('ch-why')) $('ch-why').value = a.why;
+      if ($('cb-why')) $('cb-why').hidden = false;
+      filled.push('why');
+    } else empty.push('why');
+    if (a.kind) {
+      if ($('ch-kind')) $('ch-kind').value = a.kind;
+      if ($('cb-kind')) $('cb-kind').hidden = false;
+      filled.push('kind');
+    } else empty.push('kind');
+    updateChgSplit();
+    if (!filled.length) {
+      chgMsgSet('warn', '변경계약서에서 항목을 찾지 못했습니다. 아래 칸에 직접 입력하거나 변경계약서 내용을 복사해 붙여넣어 주세요.');
+      return false;
+    }
+    state.chgAuto = true;
+    var msg = '<b>' + (ai ? '🤖 AI가 스캔 변경계약서에서 ' : '') + filled.length + '개 항목을 ' + (ai ? '' : '자동으로 ') + '채웠습니다</b> — ' +
+      esc(filled.map(function (k) { return CB_LABELS[k]; }).join(' · ')) +
+      '. 눈으로 확인하고 다른 부분만 고쳐 주세요.';
+    if (empty.length) {
+      msg += '<br>못 읽은 항목(' + esc(empty.map(function (k) { return CB_LABELS[k]; }).join(' · ')) + ')은 직접 넣어 주세요.';
+    }
+    if (a.before && total && a.before !== p.contract) {
+      msg += '<br>문서의 변경 전 금액 ' + fmt(a.before) + '원이 이 공사의 계약금액 ' + fmt(p.contract) + '원과 다릅니다. 변경 후 총액 기준으로 증감을 계산했습니다.';
+    }
+    chgMsgSet(empty.length ? 'info' : 'ok', msg);
+    return true;
+  }
+
+  function chgParseText(text, fromFile, grids) {
+    var t = String(text || '');
+    if (t.replace(/\s/g, '').length < 4) {
+      if (fromFile) chgMsgSet('warn', '파일에서 글자를 읽지 못했습니다. 스캔 이미지라면 아래 칸에 직접 입력하거나 내용을 복사해 붙여넣어 주세요.');
+      else chgMsgSet('info', '변경계약서 내용을 붙여넣거나 파일을 먼저 올려 주세요.');
+      return null;
+    }
+    var a = null;
+    if (/^\s*[{[]/.test(t)) a = CT.parseAmendJSON(t);
+    if (!a || !a.hits.length) a = CT.parseAmend({ lines: t.split('\n'), grids: grids || null });
+    if (!a || !a.hits.length) {
+      if (fromFile) chgMsgSet('warn', '변경계약서에서 항목을 찾지 못했습니다. 내용을 복사해 아래 칸에 붙여넣어 주세요.');
+      else chgMsgSet('warn', '붙여넣은 내용에서 변경 항목을 찾지 못했습니다. 항목명(변경 후 계약금액·변경 준공일·변경일자·변경사유)이 같이 적혀 있어야 읽습니다.');
+      return null;
+    }
+    applyAmend(a);
+    return a;
+  }
+
+  /* 사진·스캔 PDF → 서버 AI(mode=amendment). 실패해도 직접 입력 안내가 그대로 남는다. */
+  function chgAiRead(file, seq, attempt) {
+    attempt = attempt || 1;
+    chgMsgSet('loading', '<span class="sp"></span><b>🤖 AI가 스캔 변경계약서를 읽는 중...</b><br>' +
+      (attempt > 1 ? 'AI가 붐벼서 다시 읽는 중입니다. ' : '') + '사진·스캔 PDF는 보통 10~30초 걸립니다. 창을 닫지 말아 주세요.');
+    CT.ocr(file, 'amendment').then(function (r) {
+      if (seq !== chSeq) return;
+      if (r && r.ok) {
+        var a = CT.fromOcrAmend(r.fields);
+        if (a && a.hits.length) { applyAmend(a, 'ai'); return; }
+        chgMsgSet('warn', 'AI가 변경계약서에서 항목을 찾지 못했습니다. 아래 칸에 직접 입력하거나 내용을 복사해 붙여넣어 주세요.');
+        return;
+      }
+      var kind = (r && r.kind) || 'error';
+      if (kind === 'failed' && attempt < 2) {
+        setTimeout(function () { if (seq === chSeq) chgAiRead(file, seq, attempt + 1); }, 1500);
+        return;
+      }
+      if (kind === 'network') {
+        chgMsgSet('warn', 'AI 서버에 연결하지 못했습니다. 스캔 파일은 PC 웹 버전에서 AI로 읽을 수 있습니다.<br>아래 칸에 직접 입력하거나 내용을 복사해 붙여넣어 주세요.');
+      } else if (kind === 'too_large') {
+        chgMsgSet('warn', '파일이 너무 큽니다(AI 읽기는 약 9MB까지). 사진을 줄이거나 나눠서 올리고, 그래도 안 되면 아래 칸에 직접 입력해 주세요.');
+      } else if (kind === 'failed') {
+        chgMsgSet('warn', 'AI가 변경계약서를 읽지 못했습니다. 잠시 뒤 다시 올려 보시고, 안 되면 아래 칸에 직접 입력해 주세요.');
+      } else {
+        chgMsgSet('warn', '이 파일은 AI로 읽을 수 없습니다. 계약서 내용을 복사해 아래 칸에 붙여넣어 주세요.');
+      }
+    })['catch'](function () {
+      if (seq !== chSeq) return;
+      chgMsgSet('warn', 'AI 서버에 연결하지 못했습니다. 스캔 파일은 PC 웹 버전에서 AI로 읽을 수 있습니다.<br>아래 칸에 직접 입력하거나 내용을 복사해 붙여넣어 주세요.');
+    });
+  }
+
+  function chgFileChosen(file) {
+    if (!file) return;
+    clearTimeout(chTimer);
+    var seq = ++chSeq;
+    state.chgFile = { name: file.name || '변경계약서', size: file.size || 0 };
+    var nameEl = $('ch-file-name');
+    if (nameEl) nameEl.textContent = '📄 ' + state.chgFile.name;
+    var delEl = $('ch-file-del');
+    if (delEl) delEl.hidden = false;
+    chgMsgSet('info', '변경계약서에서 글자를 읽는 중입니다…');
+    CT.read(file).then(function (res) {
+      if (seq !== chSeq) return;
+      if (res && res.ok) {
+        var a = chgParseText(res.text, true, res.grids || null);
+        if (a && a.hits.length) return;
+        if (canAiFile(file)) { chgAiRead(file, seq); return; }
+        var fname = String(file.name || '').toLowerCase();
+        if (/\.(xlsx|xlsm|xlsb|xls|csv|json)$/.test(fname)) {
+          chgMsgSet('warn', '엑셀·문서에서 변경 항목을 찾지 못했습니다. 항목명(변경 후 계약금액·변경 준공일·변경일자)이 적힌 칸이 있는지 보고, 내용을 복사해 아래 칸에 붙여넣어 주세요.');
+          return;
+        }
+        chgMsgSet('warn', '변경계약서에서 항목을 찾지 못했습니다. 내용을 복사해 아래 칸에 붙여넣어 주세요.');
+        return;
+      }
+      if (canAiFile(file)) { chgAiRead(file, seq); return; }
+      chgMsgSet('warn', '스캔 이미지 파일이라 텍스트를 못 읽었습니다. 아래 칸에 직접 입력하거나 내용을 복사해 붙여넣어 주세요.');
+    })['catch'](function () {
+      if (seq !== chSeq) return;
+      chgMsgSet('warn', '변경계약서 파일을 읽지 못했습니다. 내용을 복사해 아래 칸에 붙여넣어 주세요.');
+    });
+  }
+
+  function chgPasteChanged(val) {
+    state.chgText = val;
+    clearTimeout(chTimer);
+    chTimer = setTimeout(function () { chgParseText(state.chgText, false); }, 600);
   }
 
   /* ================= ② 착공서류 · ⑤ 정산내역 자동 읽기 =================
@@ -5529,13 +6101,28 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
       }
       case 'cost-parse': if (p) parseDocText(p, state.costText, 'cost'); break;
       case 'settle-parse': if (p) parseDocText(p, state.settleText, 'settle'); break;
+      case 'chg-parse': if (p) chgParseText($('ch-paste') ? $('ch-paste').value : state.chgText, false); break;
+      case 'chg-file-del': {
+        if (!p) break;
+        state.chgFile = null;
+        state.chgMsg = ''; state.chgMsgKind = '';
+        chSeq++;
+        clearTimeout(chTimer);
+        renderSheet();
+        toast('변경계약서 기록을 지웠어요');
+        break;
+      }
       case 'chg-add': {
         if (!p) break;
         var chKind = $('ch-kind').value;
         if (CHG_KINDS.indexOf(chKind) < 0) chKind = '금액변경';
+        var chAfterRaw = $('ch-after') ? String($('ch-after').value || '') : '';
         var chRaw = $('ch-amt').value || '';
         var chAmt = Number(digits(chRaw)) || 0;
-        if (/-/.test(chRaw)) chAmt = -chAmt;
+        if (/-|−/.test(chRaw)) chAmt = -chAmt;
+        var chAfter = Number(digits(chAfterRaw)) || 0;
+        /* 변경 후 총액을 넣었으면 그 차액을, 아니면 증감액을 쓴다 */
+        if (chAfterRaw.trim() && chAfter) chAmt = chAfter - p.contract;
         var chDate = $('ch-date').value || todayISO();
         var chEnd = $('ch-end').value || '';
         var chWhy = $('ch-why').value.trim();
@@ -5566,13 +6153,16 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
           }
         }
         if (useEnd) p.end = chEnd;
+        var chFile = chgFileRec();
         p.changes.push(normChange({
           d: chDate, kind: chKind, amt: useAmt ? chAmt : 0, end: useEnd ? chEnd : '',
           prevEnd: useEnd ? prevEnd : '', why: chWhy,
-          prevContract: prevContract, prevIns: prevIns, prevInsDirect: prevInsDirect, prevFees: prevFees
+          prevContract: prevContract, prevIns: prevIns, prevInsDirect: prevInsDirect, prevFees: prevFees,
+          file: chFile
         }));
+        chgClearForm();
         saveProject(p); renderSheet(); render();
-        toast('변경계약 이력을 넣었어요 · 총공사비 ' + fmt(p.contract) + '원 · 실행금액 ' + fmt(supplyOf(p)) + '원');
+        toast('변경계약 이력을 넣었어요 · 총공사비 ' + fmt(p.contract) + '원 · 실행금액 ' + fmt(supplyOf(p)) + '원' + (chFile ? ' · 변경계약서 첨부' : ''));
         break;
       }
       case 'chg-del': {
@@ -5826,6 +6416,12 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
       }
       if (state.sheet.kind !== 'detail') return;
       var tid2 = e.target.id;
+      if (tid2 === 'ch-file') {
+        var cf = e.target.files && e.target.files[0];
+        if (cf) chgFileChosen(cf);
+        e.target.value = '';
+        return;
+      }
       if (tid2 !== 'r-efile' && tid2 !== 'r-sfile') return;
       var pj = P.byId[state.sheet.id];
       if (!pj) return;
@@ -5849,6 +6445,8 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
       if (!p) return;
       if (e.target.id === 'r-epaste') { state.costText = e.target.value; return; }
       if (e.target.id === 'r-spaste') { state.settleText = e.target.value; return; }
+      if (e.target.id === 'ch-paste') { chgPasteChanged(e.target.value); return; }
+      if (e.target.id === 'ch-after' || e.target.id === 'ch-amt') { chgFieldChanged(e.target.id); return; }
       if (e.target.id === 'd-contract') {
         p.contract = Number(digits(e.target.value)) || 0;
       }
